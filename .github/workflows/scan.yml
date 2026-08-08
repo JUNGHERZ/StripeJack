@@ -1,5 +1,8 @@
 # Guards against a credential or a customer record reaching the public history.
 # The repository ships an anonymised fixture; the real reference material is gitignored.
+#
+# Runs the gitleaks binary directly rather than gitleaks-action, which requires a paid
+# licence for organisation-owned repositories. The scanner itself is MIT-licensed.
 name: Secret scan
 
 on:
@@ -8,13 +11,24 @@ on:
   schedule:
     - cron: '0 5 * * 1'
 
+permissions:
+  contents: read
+
 jobs:
   gitleaks:
+    name: Scan history for secrets
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0 # the whole history, not just the tip
+
+      - name: Install gitleaks
+        run: |
+          VERSION=8.29.0
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" \
+            | tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Scan
+        run: gitleaks git --redact --verbose --exit-code 1
