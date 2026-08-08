@@ -1,0 +1,20 @@
+# Guards against a credential or a customer record reaching the public history.
+# The repository ships an anonymised fixture; the real reference material is gitignored.
+name: Secret scan
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 5 * * 1'
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

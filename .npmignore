@@ -1,0 +1,13 @@
+src/
+test/
+scripts/
+.github/
+*.tsbuildinfo
+tsconfig*.json
+vitest.config.ts
+eslint.config.js
+.editorconfig
+.nvmrc
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md

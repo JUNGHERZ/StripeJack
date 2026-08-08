@@ -1,0 +1,4108 @@
+{
+ "account": {
+  "id": "acct_14f6oJj1UUj7z5lz",
+  "object": "account",
+  "country": "DE",
+  "default_currency": "eur"
+ },
+ "balanceTransactions": [
+  {
+   "id": "txn_1RqZgQNF2XYgR231ogQPgcdh",
+   "object": "balance_transaction",
+   "amount": -17518,
+   "available_on": 1785372417,
+   "balance_type": "payments",
+   "created": 1785372417,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -17518,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1Ty4PIWcn1bbJq35M61v02aA",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1pNmTMDpAyQVbmUN74Prkywk",
+   "object": "balance_transaction",
+   "amount": -5000,
+   "available_on": 1785372416,
+   "balance_type": "payments",
+   "created": 1785372416,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -5000,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1xzeKF6aQwEsbcaCnd6gu0uA",
+   "object": "balance_transaction",
+   "amount": 5000,
+   "available_on": 1785372416,
+   "balance_type": "payments",
+   "created": 1785372416,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 5000,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1zRzls9buoctu7vEFhNrEovE",
+   "object": "balance_transaction",
+   "amount": 0,
+   "available_on": 1785285279,
+   "balance_type": "payments",
+   "created": 1785285279,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 0,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1SxElHUcaf2SQEojm61ynNrZ",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1PZttsWdDTODS1z1VzC28oMR",
+   "object": "balance_transaction",
+   "amount": 4876,
+   "available_on": 1785285279,
+   "balance_type": "payments",
+   "created": 1785285279,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4876,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1BH7xjMJeR4AvKviW2hailQZ",
+   "object": "balance_transaction",
+   "amount": -4876,
+   "available_on": 1785285279,
+   "balance_type": "payments",
+   "created": 1785285279,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4876,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1bntLgpNJu6ggg6jPim9SigO",
+   "object": "balance_transaction",
+   "amount": -124,
+   "available_on": 1785230204,
+   "balance_type": "payments",
+   "created": 1785230204,
+   "currency": "eur",
+   "description": "Billing - Usage Fee (2026-07-27)",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -124,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_1mphu5I9L7W0uj4eMiCHcAS4",
+   "object": "balance_transaction",
+   "amount": -28341,
+   "available_on": 1785199353,
+   "balance_type": "payments",
+   "created": 1785199353,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -28341,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1JA78YoiiBHtyTckzrzoITcn",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_10wYfui0jpyNBRx1uexJTekY",
+   "object": "balance_transaction",
+   "amount": -5000,
+   "available_on": 1785199352,
+   "balance_type": "payments",
+   "created": 1785199352,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -5000,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1KKbLVei2W8qIGgTojtMHI6W",
+   "object": "balance_transaction",
+   "amount": 5000,
+   "available_on": 1785199352,
+   "balance_type": "payments",
+   "created": 1785199352,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 5000,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_3yC7A3NGqAJOPdjIHOJufL5T",
+   "object": "balance_transaction",
+   "amount": 17731,
+   "available_on": 1785369600,
+   "balance_type": "payments",
+   "created": 1785149538,
+   "currency": "eur",
+   "description": "Subscription update",
+   "exchange_rate": null,
+   "fee": 89,
+   "fee_details": [
+    {
+     "amount": 89,
+     "application": null,
+     "currency": "eur",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 17642,
+   "reporting_category": "charge",
+   "source": {
+    "id": "py_3gh8KL2SJARaJUoZcneCrgKb",
+    "object": "charge",
+    "description": "Subscription update",
+    "destination": null
+   },
+   "status": "available",
+   "type": "payment"
+  },
+  {
+   "id": "txn_1RcHbRoDJJjQJURjA5AKEnqe",
+   "object": "balance_transaction",
+   "amount": -89,
+   "available_on": 1785128450,
+   "balance_type": "payments",
+   "created": 1785128450,
+   "currency": "eur",
+   "description": "Automatic Taxes (2026-07-26): Automatic tax",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -89,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_1BehuDBBDq5gweJv1lHE28Wr",
+   "object": "balance_transaction",
+   "amount": 0,
+   "available_on": 1785111723,
+   "balance_type": "payments",
+   "created": 1785111723,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 0,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1hsaNn0BkaixeZc8TKBPLIQk",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1V9fVSCBvQA1IwHBfwe5H6Na",
+   "object": "balance_transaction",
+   "amount": -4793,
+   "available_on": 1785111723,
+   "balance_type": "payments",
+   "created": 1785111723,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4793,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1gjFYjt1uANvlKkoSOFI8dQN",
+   "object": "balance_transaction",
+   "amount": 4793,
+   "available_on": 1785111723,
+   "balance_type": "payments",
+   "created": 1785111723,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4793,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_12VGhktsZQsjyURSQE59deyI",
+   "object": "balance_transaction",
+   "amount": -4793,
+   "available_on": 1785032540,
+   "balance_type": "payments",
+   "created": 1785032540,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4793,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1t0Kifst1dCMTgDiDFt4Fm91",
+   "object": "balance_transaction",
+   "amount": 4793,
+   "available_on": 1785032540,
+   "balance_type": "payments",
+   "created": 1785032540,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4793,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_16jE43ZOmZRDt64jfb2jK0rH",
+   "object": "balance_transaction",
+   "amount": -4793,
+   "available_on": 1784945023,
+   "balance_type": "payments",
+   "created": 1784945023,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4793,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1RNvn74dEEfdS5WEXYF9glq8",
+   "object": "balance_transaction",
+   "amount": 4793,
+   "available_on": 1784945023,
+   "balance_type": "payments",
+   "created": 1784945023,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4793,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1orcuY04wXo6mkAJWegfeWqI",
+   "object": "balance_transaction",
+   "amount": -207,
+   "available_on": 1784859518,
+   "balance_type": "payments",
+   "created": 1784859518,
+   "currency": "eur",
+   "description": "Billing - Usage Fee (2026-07-23)",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -207,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_3l3ZeRClAYdrvUFFh2W93WPV",
+   "object": "balance_transaction",
+   "amount": 29631,
+   "available_on": 1785196800,
+   "balance_type": "payments",
+   "created": 1784765640,
+   "currency": "eur",
+   "description": "Subscription update",
+   "exchange_rate": null,
+   "fee": 994,
+   "fee_details": [
+    {
+     "amount": 925,
+     "application": null,
+     "currency": "eur",
+     "description": "PayPal fees",
+     "type": "payment_method_passthrough_fee"
+    },
+    {
+     "amount": 69,
+     "application": null,
+     "currency": "eur",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 28637,
+   "reporting_category": "charge",
+   "source": {
+    "id": "py_3femCYo4ZezaNqdT0kxBpU9n",
+    "object": "charge",
+    "description": "Subscription update",
+    "destination": null
+   },
+   "status": "available",
+   "type": "payment"
+  },
+  {
+   "id": "txn_1ruHut0MqXruYD84YAVEKW9L",
+   "object": "balance_transaction",
+   "amount": -29335,
+   "available_on": 1784247411,
+   "balance_type": "payments",
+   "created": 1784247411,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -29335,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_15ORH49QTRlvjqVSgWASXfGX",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1shPiYysvGlsa5bQkcc7Pekb",
+   "object": "balance_transaction",
+   "amount": -5000,
+   "available_on": 1784247410,
+   "balance_type": "payments",
+   "created": 1784247410,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -5000,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1lVfacnIIyAF4PS56fbdaqZW",
+   "object": "balance_transaction",
+   "amount": 5000,
+   "available_on": 1784247410,
+   "balance_type": "payments",
+   "created": 1784247410,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 5000,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1vTZHYAWIjfaFHGpiQrFhkqS",
+   "object": "balance_transaction",
+   "amount": -148,
+   "available_on": 1784179564,
+   "balance_type": "payments",
+   "created": 1784179564,
+   "currency": "eur",
+   "description": "Automatic Taxes (2026-07-15): Automatic tax",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -148,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_1iZP4xZE44LaWRRmcO5lWrvq",
+   "object": "balance_transaction",
+   "amount": -11381,
+   "available_on": 1784162492,
+   "balance_type": "payments",
+   "created": 1784162492,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -11381,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1CpzpN1RInc97M2mscShdsbl",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1Qtv0jafRsqf9mZeBvfgURAk",
+   "object": "balance_transaction",
+   "amount": -5000,
+   "available_on": 1784162491,
+   "balance_type": "payments",
+   "created": 1784162491,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -5000,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1F5wESge7dnKojWNFpTA0Nlk",
+   "object": "balance_transaction",
+   "amount": 5000,
+   "available_on": 1784162491,
+   "balance_type": "payments",
+   "created": 1784162491,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 5000,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1rHtBEQABpDBIl3iw66gqtDH",
+   "object": "balance_transaction",
+   "amount": -207,
+   "available_on": 1784081938,
+   "balance_type": "payments",
+   "created": 1784081938,
+   "currency": "eur",
+   "description": "Billing - Usage Fee (2026-07-14)",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -207,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_1mdblKoTJc2Oz9YHlGFpGEzJ",
+   "object": "balance_transaction",
+   "amount": 0,
+   "available_on": 1784074285,
+   "balance_type": "payments",
+   "created": 1784074285,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 0,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1xSTk6ADiQm124nyILFlocb4",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1aNSCOBuNZglsFUfRYhYUUb5",
+   "object": "balance_transaction",
+   "amount": -4892,
+   "available_on": 1784074284,
+   "balance_type": "payments",
+   "created": 1784074284,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4892,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1f091cGSf9hAFM8JJWYjwEIe",
+   "object": "balance_transaction",
+   "amount": 4892,
+   "available_on": 1784074284,
+   "balance_type": "payments",
+   "created": 1784074284,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4892,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_3m6khMndbdPu6HK1N4hiaPFU",
+   "object": "balance_transaction",
+   "amount": 29631,
+   "available_on": 1784246400,
+   "balance_type": "payments",
+   "created": 1784037013,
+   "currency": "eur",
+   "description": "Subscription update",
+   "exchange_rate": null,
+   "fee": 148,
+   "fee_details": [
+    {
+     "amount": 148,
+     "application": null,
+     "currency": "eur",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 29483,
+   "reporting_category": "charge",
+   "source": {
+    "id": "py_38ylUAhg1dZuF9tWEvxpUlGK",
+    "object": "charge",
+    "description": "Subscription update",
+    "destination": null
+   },
+   "status": "available",
+   "type": "payment"
+  },
+  {
+   "id": "txn_1Zfsfm3BR362odnc3Bg2SuCj",
+   "object": "balance_transaction",
+   "amount": -60,
+   "available_on": 1784019418,
+   "balance_type": "payments",
+   "created": 1784019418,
+   "currency": "eur",
+   "description": "Automatic Taxes (2026-07-13): Automatic tax",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -60,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_1bQrbiRxtNgpmazBH5ukTBxb",
+   "object": "balance_transaction",
+   "amount": -48,
+   "available_on": 1784013369,
+   "balance_type": "payments",
+   "created": 1784013369,
+   "currency": "eur",
+   "description": "Post Payment Invoices (2026-07-13)",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -48,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_1iOuiJimxOBHN5uo5Sx6nZgf",
+   "object": "balance_transaction",
+   "amount": -29128,
+   "available_on": 1783989622,
+   "balance_type": "payments",
+   "created": 1783989622,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -29128,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1oKdmFQCXJLX4SvaqrmTr2Ni",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1qAoC4cJ2QDEhi1x6nN2K6dm",
+   "object": "balance_transaction",
+   "amount": 5000,
+   "available_on": 1783989621,
+   "balance_type": "payments",
+   "created": 1783989621,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 5000,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1lWReTf69wCfquvFWBO7T7SV",
+   "object": "balance_transaction",
+   "amount": -5000,
+   "available_on": 1783989621,
+   "balance_type": "payments",
+   "created": 1783989621,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -5000,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_3CIZd3F5VqgJM571OalYlQ9O",
+   "object": "balance_transaction",
+   "amount": 11900,
+   "available_on": 1784160000,
+   "balance_type": "payments",
+   "created": 1783929833,
+   "currency": "eur",
+   "description": null,
+   "exchange_rate": null,
+   "fee": 204,
+   "fee_details": [
+    {
+     "amount": 204,
+     "application": null,
+     "currency": "eur",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 11696,
+   "reporting_category": "charge",
+   "source": {
+    "id": "ch_3dK7eg4vNxeLd6yzMjj7KWYl",
+    "object": "charge",
+    "description": null,
+    "destination": null
+   },
+   "status": "available",
+   "type": "charge"
+  },
+  {
+   "id": "txn_1LJCLa9haWfGuDkiNPxne6Jk",
+   "object": "balance_transaction",
+   "amount": 0,
+   "available_on": 1783901939,
+   "balance_type": "payments",
+   "created": 1783901939,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 0,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_11hvpZvq4va5LOh64rMYLQev",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1BZj37O7dXUdIjmygAhDzOpk",
+   "object": "balance_transaction",
+   "amount": -4645,
+   "available_on": 1783901939,
+   "balance_type": "payments",
+   "created": 1783901939,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4645,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1hv5RtEwzLYEZgeRFAHlxEL4",
+   "object": "balance_transaction",
+   "amount": 4645,
+   "available_on": 1783901939,
+   "balance_type": "payments",
+   "created": 1783901939,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4645,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1CW4q1X5JbBPHMu0P11gL6UQ",
+   "object": "balance_transaction",
+   "amount": 4645,
+   "available_on": 1783822717,
+   "balance_type": "payments",
+   "created": 1783822717,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4645,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1bzqmImod4ccfBQjItJQCkwB",
+   "object": "balance_transaction",
+   "amount": -4645,
+   "available_on": 1783822717,
+   "balance_type": "payments",
+   "created": 1783822717,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4645,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1a7S5e57bbwgkJ14AIlwmoP1",
+   "object": "balance_transaction",
+   "amount": 4645,
+   "available_on": 1783736693,
+   "balance_type": "payments",
+   "created": 1783736693,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4645,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1QfG7ReccHWV5ONco8cgSD3I",
+   "object": "balance_transaction",
+   "amount": -4645,
+   "available_on": 1783736693,
+   "balance_type": "payments",
+   "created": 1783736693,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4645,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1aVAxHnNqFAxClviAphMaOc0",
+   "object": "balance_transaction",
+   "amount": -148,
+   "available_on": 1783661068,
+   "balance_type": "payments",
+   "created": 1783661068,
+   "currency": "eur",
+   "description": "Automatic Taxes (2026-07-09): Automatic tax",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -148,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_1ipGdv71Ydk4YVpqrkGTZJKQ",
+   "object": "balance_transaction",
+   "amount": -207,
+   "available_on": 1783650174,
+   "balance_type": "payments",
+   "created": 1783650174,
+   "currency": "eur",
+   "description": "Billing - Usage Fee (2026-07-09)",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -207,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_3EJEQnxaKfWNrq5w5Nuhcp6K",
+   "object": "balance_transaction",
+   "amount": 29631,
+   "available_on": 1783987200,
+   "balance_type": "payments",
+   "created": 1783599406,
+   "currency": "eur",
+   "description": "Subscription update",
+   "exchange_rate": null,
+   "fee": 148,
+   "fee_details": [
+    {
+     "amount": 148,
+     "application": null,
+     "currency": "eur",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 29483,
+   "reporting_category": "charge",
+   "source": {
+    "id": "py_3bIZgbpzR5tchNSlVe0L49vx",
+    "object": "charge",
+    "description": "Subscription update",
+    "destination": null
+   },
+   "status": "available",
+   "type": "payment"
+  },
+  {
+   "id": "txn_1zlCoPF6HottEnuHaIEyZLtl",
+   "object": "balance_transaction",
+   "amount": -34799,
+   "available_on": 1783557633,
+   "balance_type": "payments",
+   "created": 1783557633,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -34799,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1AwVCkozdE3KD5URBOsbc2GL",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1r3wgHH8mQ8azDEFdfxsPrst",
+   "object": "balance_transaction",
+   "amount": 5000,
+   "available_on": 1783557632,
+   "balance_type": "payments",
+   "created": 1783557632,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 5000,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1BZ6eP4ssG7gqV7RhdRrw3fA",
+   "object": "balance_transaction",
+   "amount": -5000,
+   "available_on": 1783557632,
+   "balance_type": "payments",
+   "created": 1783557632,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -5000,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1dt4aarq3PeBZANTF5bjYTO3",
+   "object": "balance_transaction",
+   "amount": 0,
+   "available_on": 1783470112,
+   "balance_type": "payments",
+   "created": 1783470112,
+   "currency": "eur",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 0,
+   "reporting_category": "payout",
+   "source": {
+    "id": "po_1pV3Q0YDQ645gSZ3mtON1x6b",
+    "object": "payout",
+    "description": "STRIPE PAYOUT",
+    "destination": "ba_1dpGsUsLaTm3oqGdsdMhtZwJ"
+   },
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_1Mtoe1SIr1AoSpFSiv3G6c1U",
+   "object": "balance_transaction",
+   "amount": 4515,
+   "available_on": 1783470112,
+   "balance_type": "payments",
+   "created": 1783470112,
+   "currency": "eur",
+   "description": "Minimum balance released after a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": 4515,
+   "reporting_category": "payout_minimum_balance_release",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_release"
+  },
+  {
+   "id": "txn_1Vxzc74pM0bdVGfMYVbdS6SA",
+   "object": "balance_transaction",
+   "amount": -4515,
+   "available_on": 1783470112,
+   "balance_type": "payments",
+   "created": 1783470112,
+   "currency": "eur",
+   "description": "Minimum balance held from a payout",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -4515,
+   "reporting_category": "payout_minimum_balance_hold",
+   "source": null,
+   "status": "available",
+   "type": "payout_minimum_balance_hold"
+  },
+  {
+   "id": "txn_1o7T6YVHBpG9jguCP8dFjynZ",
+   "object": "balance_transaction",
+   "amount": -248,
+   "available_on": 1783392009,
+   "balance_type": "payments",
+   "created": 1783392009,
+   "currency": "eur",
+   "description": "Billing - Usage Fee (2026-07-06)",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -248,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_3EMU3JQHAVu4bk7lIdDs9faU",
+   "object": "balance_transaction",
+   "amount": 17731,
+   "available_on": 1783555200,
+   "balance_type": "payments",
+   "created": 1783337262,
+   "currency": "eur",
+   "description": "Subscription update",
+   "exchange_rate": null,
+   "fee": 89,
+   "fee_details": [
+    {
+     "amount": 89,
+     "application": null,
+     "currency": "eur",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 17642,
+   "reporting_category": "charge",
+   "source": {
+    "id": "py_3evesl9Mlza80m0DkA6kxhUK",
+    "object": "charge",
+    "description": "Subscription update",
+    "destination": null
+   },
+   "status": "available",
+   "type": "payment"
+  },
+  {
+   "id": "txn_3U2Lje9aKrbsvklbPraeuQho",
+   "object": "balance_transaction",
+   "amount": 17731,
+   "available_on": 1783555200,
+   "balance_type": "payments",
+   "created": 1783337193,
+   "currency": "eur",
+   "description": "Subscription update",
+   "exchange_rate": null,
+   "fee": 89,
+   "fee_details": [
+    {
+     "amount": 89,
+     "application": null,
+     "currency": "eur",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 17642,
+   "reporting_category": "charge",
+   "source": {
+    "id": "py_3mvGFxhzt63sr0qjrD2nankH",
+    "object": "charge",
+    "description": "Subscription update",
+    "destination": null
+   },
+   "status": "available",
+   "type": "payment"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "in_1zi6DhkiUybrsGdWMnOIYA7i",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 17731,
+   "amount_overpaid": 0,
+   "amount_paid": 17731,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_cycle",
+   "collection_method": "send_invoice",
+   "created": 1785055873,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_nJEeE2LS5nXV8D",
+    "object": "customer",
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "line2": null,
+     "postal_code": "04707",
+     "state": null
+    },
+    "balance": 0,
+    "created": 1727353718,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+    "invoice_prefix": "5972728E",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Xfwrdsf",
+      "country": "DE",
+      "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+      "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+      "postal_code": "04707",
+      "state": ""
+     },
+     "name": "Qjjujudenddaqs Gvfhlck",
+     "phone": "+493512847014"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Xfwrdsf",
+    "country": "DE",
+    "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+    "line2": null,
+    "postal_code": "04707",
+    "state": null
+   },
+   "customer_email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+   "customer_name": "Qjjujudenddaqs Gvfhlck",
+   "customer_phone": "+493512847014",
+   "customer_shipping": {
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+     "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "postal_code": "04707",
+     "state": ""
+    },
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "eu_vat",
+     "value": "JU023119496"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1785487855,
+   "effective_at": 1785059504,
+   "ending_balance": 0,
+   "footer": "Zusätzliche Minuten lassen sich ab 0,25 EUR / Min. dazu buchen. Gespräche unter 10 Sekunden kostenfrei.",
+   "from_invoice": null,
+   "hosted_invoice_url": "pjlrq://fkjugfp.uozhfu.kwc/z/jwpj_5qhzafkj2gfpn6oz/fupk_clzijw3jlrqhzafkjugfpnuozhfupk2clzijwpjlrqhzafkjugfpnuozhfupkw4lzij0pjlrqhz2fkj2gfp9uo3970pkwcl7ij?p=lr",
+   "invoice_pdf": "tcolj://dtl.mhiqkz.svg/exyztfd/tcol_8nhdtlrm3iqkz7sv/nexy_tfdgtc8ljanhdtlrmhiqkzpsvgnexy9tfdgtcoljanhdtlrmhiqkzpsvgnexyz5fdgt8oljanhd7lrm3iqk7ps7892xyztf9gt/olj?n=dt",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_11wKXPAwPRX4vm3k3FSbwJDj",
+      "object": "line_item",
+      "amount": 14900,
+      "currency": "eur",
+      "description": "1 U KtgwXihxij Rxkeegpt - Eabtfdvvku Fguktgwxih (xijr. 200 Xkeegpteabt / Fdvvk) (uf €149.00 / guktg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_1zi6DhkiUybrsGdWMnOIYA7i",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN",
+        "subscription_item": "si_6kpUfKsQhwAAdP"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1787734255,
+       "start": 1785055855
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_15q3jfRxavR896Srh0YDl4oK",
+        "product": "prod_5tI2xtRX8Phvcf"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "14900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 14900,
+      "taxes": [
+       {
+        "amount": 2831,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 14900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1zi6DhkiUybrsGdWMnOIYA7i/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "GFBY972N-2720",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": null,
+    "payment_method_types": null
+   },
+   "period_end": 1785055855,
+   "period_start": 1782463855,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": "2315-5538",
+   "rendering": {
+    "amount_tax_display": null,
+    "pdf": null,
+    "template": null,
+    "template_version": null
+   },
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1785059504,
+    "marked_uncollectible_at": null,
+    "paid_at": 1785149540,
+    "voided_at": null
+   },
+   "subtotal": 14900,
+   "subtotal_excluding_tax": 14900,
+   "test_clock": null,
+   "total": 17731,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 14900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 2831,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 14900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1785055873
+  },
+  {
+   "id": "in_19PA2vpVd72f2rDzXLA9QgHE",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 29631,
+   "amount_overpaid": 0,
+   "amount_paid": 29631,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_update",
+   "collection_method": "send_invoice",
+   "created": 1784130542,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_lvAgBEHnq7xdB5",
+    "object": "customer",
+    "address": {
+     "city": "Fzvnvwenbgni TF Ocnqnd",
+     "country": "DE",
+     "line1": "Chlhes Hudoihi",
+     "line2": "Druktqktrqs 92",
+     "postal_code": "16365",
+     "state": ""
+    },
+    "balance": 0,
+    "created": 1740149185,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "oivuzkcy@xxx.xx",
+    "invoice_prefix": "BAFA2F4A",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+    "phone": "+491723805546",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Fzvnvwenbgni TF Ocnqnd",
+      "country": "DE",
+      "line1": "Chlhes Hudoihi",
+      "line2": "Druktqktrqs 92",
+      "postal_code": "16365",
+      "state": ""
+     },
+     "name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+     "phone": "+491723805546"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Fzvnvwenbgni TF Ocnqnd",
+    "country": "DE",
+    "line1": "Chlhes Hudoihi",
+    "line2": "Druktqktrqs 92",
+    "postal_code": "16365",
+    "state": ""
+   },
+   "customer_email": "oivuzkcy@xxx.xx",
+   "customer_name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+   "customer_phone": "+491723805546",
+   "customer_shipping": {
+    "address": {
+     "city": "Fzvnvwenbgni TF Ocnqnd",
+     "country": "DE",
+     "line1": "Chlhes Hudoihi",
+     "line2": "Druktqktrqs 92",
+     "postal_code": "16365",
+     "state": ""
+    },
+    "name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+    "phone": "+491723805546"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "de_stn",
+     "value": "13811991220"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1784152799,
+   "effective_at": 1784134183,
+   "ending_balance": 0,
+   "footer": null,
+   "from_invoice": null,
+   "hosted_invoice_url": "ulfke://cifnzzi.orlfrb.mxy/r/znul_8eyrgcif5zzik2rl/rbim_yhrmzn0lfkeyrgcifnzzikorlfrbim5yhrmznulfke0rgcifnzzikorlf7b2mxyhrmz3ulf8eyr8cif5zzi0or95772mxy9r89?u=fk",
+   "invoice_pdf": "omyfk://deu.bdmzir.bwn/fovpeng/omyf_9xudeuob9mzir4bw/efov_engzom0fktxudeuobdmzirybwnefov3engzomyfktx0deuobdmzirybwn6f4vpengzo0yfk9xud4uob9mzi3yb25614vpe7g10/yfk?x=de",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_1oIVqmgXrKEZvswoak5LIob3",
+      "object": "line_item",
+      "amount": 24900,
+      "currency": "eur",
+      "description": "1 V NpyqAtdgte Zbszhasx - Gdggbddhzo Kbvnpyqatd (gtezbszhas xgd- & ggbddhzok Bvnpyqatd - Gtez-Bsz 1000) (ha €249.00 / sxgdg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_19PA2vpVd72f2rDzXLA9QgHE",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1ZYB8fqv0ilRbsfpFez7P9L9",
+        "subscription_item": "si_NGfOzmY6PsBj9O"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1786808942,
+       "start": 1784130542
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_12M3yuYF3XlfR3jOEtdNSEGz",
+        "product": "prod_yssOanevXq7PmQ"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "24900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 24900,
+      "taxes": [
+       {
+        "amount": 4731,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 24900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_19PA2vpVd72f2rDzXLA9QgHE/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "SYXP880G-6451",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1ZYB8fqv0ilRbsfpFez7P9L9"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": {
+     "acss_debit": null,
+     "bancontact": null,
+     "card": null,
+     "customer_balance": {
+      "bank_transfer": {
+       "eu_bank_transfer": {
+        "country": "DE"
+       },
+       "type": "eu_bank_transfer"
+      },
+      "funding_type": "bank_transfer"
+     },
+     "konbini": null,
+     "payto": null,
+     "pix": null,
+     "sepa_debit": null,
+     "upi": null,
+     "us_bank_account": null
+    },
+    "payment_method_types": [
+     "card",
+     "link",
+     "paypal"
+    ]
+   },
+   "period_end": 1784130542,
+   "period_start": 1784130542,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": "2107-8449",
+   "rendering": null,
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1784134183,
+    "marked_uncollectible_at": null,
+    "paid_at": 1784765640,
+    "voided_at": null
+   },
+   "subtotal": 24900,
+   "subtotal_excluding_tax": 24900,
+   "test_clock": null,
+   "total": 29631,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 24900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 4731,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 24900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1784130544
+  },
+  {
+   "id": "in_1oFBmPmb91Kyc10eSxaSDR3a",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 11900,
+   "amount_overpaid": 0,
+   "amount_paid": 11900,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "manual",
+   "collection_method": "send_invoice",
+   "created": 1783929833,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_A5p0o5PhcIDG23",
+    "object": "customer",
+    "address": {
+     "city": "Dqcnowem",
+     "country": "DE",
+     "line1": "Wdzdfbwzk Mfnrvi 115",
+     "line2": null,
+     "postal_code": "22572",
+     "state": null
+    },
+    "balance": 0,
+    "created": 1741790125,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "ssfstcpxhqduqnfz@xxxxxxxxxxxxxxxxxx.xx",
+    "invoice_prefix": "C7EB1E30",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": "pm_1PpnCIdACfsGUD29SWe3TN33",
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+    "phone": "+492319753430",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Dqcnowem",
+      "country": "DE",
+      "line1": "Iqlebp Gsmrzilrr",
+      "line2": "Ypmeivmydwosqen 2",
+      "postal_code": "22572",
+      "state": ""
+     },
+     "name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+     "phone": "+492319753430"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Dqcnowem",
+    "country": "DE",
+    "line1": "Wdzdfbwzk Mfnrvi 115",
+    "line2": null,
+    "postal_code": "22572",
+    "state": null
+   },
+   "customer_email": "ssfstcpxhqduqnfz@xxxxxxxxxxxxxxxxxx.xx",
+   "customer_name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+   "customer_phone": null,
+   "customer_shipping": {
+    "address": {
+     "city": "Dqcnowem",
+     "country": "DE",
+     "line1": "Iqlebp Gsmrzilrr",
+     "line2": "Ypmeivmydwosqen 2",
+     "postal_code": "22572",
+     "state": ""
+    },
+    "name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+    "phone": "+492319753430"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "eu_vat",
+     "value": "ME713614253"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1783929833,
+   "effective_at": 1783929833,
+   "ending_balance": 0,
+   "footer": null,
+   "from_invoice": null,
+   "hosted_invoice_url": "difib://msqnwtd.vfcxjw.wgu/d/rjdi_4brftmsq9wtdg5fc/jwdw_upddrj3ifibrftmsqnwtdgvfcxjwdw4up5drjdi7ibrft4sqnwtdgvfcxjwdwgu3ddrjdif4brf5msq9wtd6vf4570dwgupddr?d=fi",
+   "invoice_pdf": "yqinp://rdu.acfwpu.byv/edffwyo/yqin_6pcrduta8fwpu8by/fedf_wyofyq2npmpcrdutacfwpukbyvfedf3wy4fyqin7mpcrd2tacfwpukbyvfedffw6ofyqinp6pcr5uta8fwp0kb0536dffwyofy/inp?p=rd",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_16hjVy8J41fYdtweIxDafWAE",
+      "object": "line_item",
+      "amount": 10000,
+      "currency": "eur",
+      "description": "SHO - Opzgvmm - 100 NVN Nfsrvhpbwhclsfrbk",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_1oFBmPmb91Kyc10eSxaSDR3a",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": {
+        "invoice_item": "ii_1RGqN3M30Nrhc2ec6QBS9fkg",
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": null
+       },
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": null,
+       "type": "invoice_item_details"
+      },
+      "period": {
+       "end": 1783929835,
+       "start": 1783929835
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_16AQmAq6cxvqnbUvc1UIstRU",
+        "product": "prod_upqRVJLYyqcta1"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "10000"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 10000,
+      "taxes": [
+       {
+        "amount": 1900,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 10000,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1oFBmPmb91Kyc10eSxaSDR3a/lines"
+   },
+   "livemode": true,
+   "metadata": {
+    "assistant_id": "67f3e28c2821b6098606d062"
+   },
+   "next_payment_attempt": null,
+   "number": "UBUA682E-8349",
+   "on_behalf_of": null,
+   "parent": null,
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": null,
+    "payment_method_types": null
+   },
+   "period_end": 1783929833,
+   "period_start": 1783929833,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": null,
+   "rendering": {
+    "amount_tax_display": null,
+    "pdf": {
+     "page_size": "letter"
+    },
+    "template": null,
+    "template_version": null
+   },
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1783929833,
+    "marked_uncollectible_at": null,
+    "paid_at": 1783929833,
+    "voided_at": null
+   },
+   "subtotal": 10000,
+   "subtotal_excluding_tax": 10000,
+   "test_clock": null,
+   "total": 11900,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 10000,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 1900,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 10000,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1783929840
+  },
+  {
+   "id": "in_1aUBHlXqQerXX3JOVBy2LdFg",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 29631,
+   "amount_overpaid": 0,
+   "amount_paid": 29631,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_cycle",
+   "collection_method": "send_invoice",
+   "created": 1783634434,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_IIpHw7D29jDqIx",
+    "object": "customer",
+    "address": null,
+    "balance": 0,
+    "created": 1738829731,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "dkhc@xxxxxxxxxxx.xx",
+    "invoice_prefix": "A6EA314F",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "HqddgLgiopt OnnV",
+    "phone": "+4917622312922",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Cghxbojy",
+      "country": "DE",
+      "line1": "Ubnkvjhb Xzfu",
+      "line2": "Dnrhstejqwcqt Ndd. 171",
+      "postal_code": "87428",
+      "state": ""
+     },
+     "name": "HqddgLgiopt OnnV",
+     "phone": ""
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": null,
+   "customer_email": "dkhc@xxxxxxxxxxx.xx",
+   "customer_name": "HqddgLgiopt OnnV",
+   "customer_phone": "+4917622312922",
+   "customer_shipping": {
+    "address": {
+     "city": "Cghxbojy",
+     "country": "DE",
+     "line1": "Ubnkvjhb Xzfu",
+     "line2": "Dnrhstejqwcqt Ndd. 171",
+     "postal_code": "87428",
+     "state": ""
+    },
+    "name": "HqddgLgiopt OnnV",
+    "phone": ""
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1784152800,
+   "effective_at": 1783638078,
+   "ending_balance": 0,
+   "footer": null,
+   "from_invoice": null,
+   "hosted_invoice_url": "oavzj://qacydue.ykgpwf.lon/k/dzoa_1jvvsqac4duet2kg/wfpl_nlkhdz8avzjvvsqacyduetykgpwfpl8nlkhdzoavzjvvsqacyduetyk2pwfplonlkhdzo0v1jvv6qac4due7yk2143p98nlk5d?o=vz",
+   "invoice_pdf": "xqwbk://cjw.lwegve.lek/vjlfpvn/xqwb_9eacjwol2egve4le/hvjl_pvnaxq2bkfeacjwolwegveklekhvjl5pvnaxqwbkfeacjwolwegvekl4khvjlfpvnaxqw5k9eac3wol2egv4kl4499j95pvn8x/wbk?e=cj",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_1yAscHKsZVPPOnTKgDNiChu9",
+      "object": "line_item",
+      "amount": 24900,
+      "currency": "eur",
+      "description": "1 V NpyqAtdgte Zbszhasx - Gdggbddhzo Kbvnpyqatd (gtezbszhas xgd- & ggbddhzok Bvnpyqatd - Gtez-Bsz 1000) (ha €249.00 / sxgdg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_1aUBHlXqQerXX3JOVBy2LdFg",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1Y82Naw08p16sshx8970O3Hu",
+        "subscription_item": "si_pfWBF5OaPopEDS"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1786312800,
+       "start": 1783634400
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_12M3yuYF3XlfR3jOEtdNSEGz",
+        "product": "prod_yssOanevXq7PmQ"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "24900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 24900,
+      "taxes": [
+       {
+        "amount": 4731,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 24900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1aUBHlXqQerXX3JOVBy2LdFg/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "JQGS984E-7024",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1Y82Naw08p16sshx8970O3Hu"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": {
+     "acss_debit": null,
+     "bancontact": null,
+     "card": null,
+     "customer_balance": {
+      "bank_transfer": {
+       "eu_bank_transfer": {
+        "country": "DE"
+       },
+       "type": "eu_bank_transfer"
+      },
+      "funding_type": "bank_transfer"
+     },
+     "konbini": null,
+     "payto": null,
+     "pix": null,
+     "sepa_debit": null,
+     "upi": null,
+     "us_bank_account": null
+    },
+    "payment_method_types": [
+     "bancontact",
+     "card",
+     "customer_balance",
+     "eps",
+     "ideal",
+     "klarna",
+     "link",
+     "p24",
+     "paypal",
+     "sepa_debit"
+    ]
+   },
+   "period_end": 1783634400,
+   "period_start": 1781042400,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": null,
+   "rendering": null,
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1783638078,
+    "marked_uncollectible_at": null,
+    "paid_at": 1784037016,
+    "voided_at": null
+   },
+   "subtotal": 24900,
+   "subtotal_excluding_tax": 24900,
+   "test_clock": null,
+   "total": 29631,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 24900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 4731,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 24900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1783634437
+  }
+ ],
+ "creditNotes": [],
+ "invoicesById": {
+  "in_1zi6DhkiUybrsGdWMnOIYA7i": {
+   "id": "in_1zi6DhkiUybrsGdWMnOIYA7i",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 17731,
+   "amount_overpaid": 0,
+   "amount_paid": 17731,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_cycle",
+   "collection_method": "send_invoice",
+   "created": 1785055873,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_nJEeE2LS5nXV8D",
+    "object": "customer",
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "line2": null,
+     "postal_code": "04707",
+     "state": null
+    },
+    "balance": 0,
+    "created": 1727353718,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+    "invoice_prefix": "5972728E",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Xfwrdsf",
+      "country": "DE",
+      "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+      "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+      "postal_code": "04707",
+      "state": ""
+     },
+     "name": "Qjjujudenddaqs Gvfhlck",
+     "phone": "+493512847014"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Xfwrdsf",
+    "country": "DE",
+    "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+    "line2": null,
+    "postal_code": "04707",
+    "state": null
+   },
+   "customer_email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+   "customer_name": "Qjjujudenddaqs Gvfhlck",
+   "customer_phone": "+493512847014",
+   "customer_shipping": {
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+     "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "postal_code": "04707",
+     "state": ""
+    },
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "eu_vat",
+     "value": "JU023119496"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1785487855,
+   "effective_at": 1785059504,
+   "ending_balance": 0,
+   "footer": "Zusätzliche Minuten lassen sich ab 0,25 EUR / Min. dazu buchen. Gespräche unter 10 Sekunden kostenfrei.",
+   "from_invoice": null,
+   "hosted_invoice_url": "pjlrq://fkjugfp.uozhfu.kwc/z/jwpj_5qhzafkj2gfpn6oz/fupk_clzijw3jlrqhzafkjugfpnuozhfupk2clzijwpjlrqhzafkjugfpnuozhfupkw4lzij0pjlrqhz2fkj2gfp9uo3970pkwcl7ij?p=lr",
+   "invoice_pdf": "tcolj://dtl.mhiqkz.svg/exyztfd/tcol_8nhdtlrm3iqkz7sv/nexy_tfdgtc8ljanhdtlrmhiqkzpsvgnexy9tfdgtcoljanhdtlrmhiqkzpsvgnexyz5fdgt8oljanhd7lrm3iqk7ps7892xyztf9gt/olj?n=dt",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_11wKXPAwPRX4vm3k3FSbwJDj",
+      "object": "line_item",
+      "amount": 14900,
+      "currency": "eur",
+      "description": "1 U KtgwXihxij Rxkeegpt - Eabtfdvvku Fguktgwxih (xijr. 200 Xkeegpteabt / Fdvvk) (uf €149.00 / guktg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_1zi6DhkiUybrsGdWMnOIYA7i",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN",
+        "subscription_item": "si_6kpUfKsQhwAAdP"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1787734255,
+       "start": 1785055855
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_15q3jfRxavR896Srh0YDl4oK",
+        "product": "prod_5tI2xtRX8Phvcf"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "14900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 14900,
+      "taxes": [
+       {
+        "amount": 2831,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 14900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1zi6DhkiUybrsGdWMnOIYA7i/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "GFBY972N-2720",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": null,
+    "payment_method_types": null
+   },
+   "period_end": 1785055855,
+   "period_start": 1782463855,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": "2315-5538",
+   "rendering": {
+    "amount_tax_display": null,
+    "pdf": null,
+    "template": null,
+    "template_version": null
+   },
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1785059504,
+    "marked_uncollectible_at": null,
+    "paid_at": 1785149540,
+    "voided_at": null
+   },
+   "subtotal": 14900,
+   "subtotal_excluding_tax": 14900,
+   "test_clock": null,
+   "total": 17731,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 14900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 2831,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 14900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1785055873
+  },
+  "in_19PA2vpVd72f2rDzXLA9QgHE": {
+   "id": "in_19PA2vpVd72f2rDzXLA9QgHE",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 29631,
+   "amount_overpaid": 0,
+   "amount_paid": 29631,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_update",
+   "collection_method": "send_invoice",
+   "created": 1784130542,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_lvAgBEHnq7xdB5",
+    "object": "customer",
+    "address": {
+     "city": "Fzvnvwenbgni TF Ocnqnd",
+     "country": "DE",
+     "line1": "Chlhes Hudoihi",
+     "line2": "Druktqktrqs 92",
+     "postal_code": "16365",
+     "state": ""
+    },
+    "balance": 0,
+    "created": 1740149185,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "oivuzkcy@xxx.xx",
+    "invoice_prefix": "BAFA2F4A",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+    "phone": "+491723805546",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Fzvnvwenbgni TF Ocnqnd",
+      "country": "DE",
+      "line1": "Chlhes Hudoihi",
+      "line2": "Druktqktrqs 92",
+      "postal_code": "16365",
+      "state": ""
+     },
+     "name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+     "phone": "+491723805546"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Fzvnvwenbgni TF Ocnqnd",
+    "country": "DE",
+    "line1": "Chlhes Hudoihi",
+    "line2": "Druktqktrqs 92",
+    "postal_code": "16365",
+    "state": ""
+   },
+   "customer_email": "oivuzkcy@xxx.xx",
+   "customer_name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+   "customer_phone": "+491723805546",
+   "customer_shipping": {
+    "address": {
+     "city": "Fzvnvwenbgni TF Ocnqnd",
+     "country": "DE",
+     "line1": "Chlhes Hudoihi",
+     "line2": "Druktqktrqs 92",
+     "postal_code": "16365",
+     "state": ""
+    },
+    "name": "Azlhhafuwgufzoiu Y.H.J.N.Z. i.Q.",
+    "phone": "+491723805546"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "de_stn",
+     "value": "13811991220"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1784152799,
+   "effective_at": 1784134183,
+   "ending_balance": 0,
+   "footer": null,
+   "from_invoice": null,
+   "hosted_invoice_url": "ulfke://cifnzzi.orlfrb.mxy/r/znul_8eyrgcif5zzik2rl/rbim_yhrmzn0lfkeyrgcifnzzikorlfrbim5yhrmznulfke0rgcifnzzikorlf7b2mxyhrmz3ulf8eyr8cif5zzi0or95772mxy9r89?u=fk",
+   "invoice_pdf": "omyfk://deu.bdmzir.bwn/fovpeng/omyf_9xudeuob9mzir4bw/efov_engzom0fktxudeuobdmzirybwnefov3engzomyfktx0deuobdmzirybwn6f4vpengzo0yfk9xud4uob9mzi3yb25614vpe7g10/yfk?x=de",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_1oIVqmgXrKEZvswoak5LIob3",
+      "object": "line_item",
+      "amount": 24900,
+      "currency": "eur",
+      "description": "1 V NpyqAtdgte Zbszhasx - Gdggbddhzo Kbvnpyqatd (gtezbszhas xgd- & ggbddhzok Bvnpyqatd - Gtez-Bsz 1000) (ha €249.00 / sxgdg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_19PA2vpVd72f2rDzXLA9QgHE",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1ZYB8fqv0ilRbsfpFez7P9L9",
+        "subscription_item": "si_NGfOzmY6PsBj9O"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1786808942,
+       "start": 1784130542
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_12M3yuYF3XlfR3jOEtdNSEGz",
+        "product": "prod_yssOanevXq7PmQ"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "24900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 24900,
+      "taxes": [
+       {
+        "amount": 4731,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 24900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_19PA2vpVd72f2rDzXLA9QgHE/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "SYXP880G-6451",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1ZYB8fqv0ilRbsfpFez7P9L9"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": {
+     "acss_debit": null,
+     "bancontact": null,
+     "card": null,
+     "customer_balance": {
+      "bank_transfer": {
+       "eu_bank_transfer": {
+        "country": "DE"
+       },
+       "type": "eu_bank_transfer"
+      },
+      "funding_type": "bank_transfer"
+     },
+     "konbini": null,
+     "payto": null,
+     "pix": null,
+     "sepa_debit": null,
+     "upi": null,
+     "us_bank_account": null
+    },
+    "payment_method_types": [
+     "card",
+     "link",
+     "paypal"
+    ]
+   },
+   "period_end": 1784130542,
+   "period_start": 1784130542,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": "2107-8449",
+   "rendering": null,
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1784134183,
+    "marked_uncollectible_at": null,
+    "paid_at": 1784765640,
+    "voided_at": null
+   },
+   "subtotal": 24900,
+   "subtotal_excluding_tax": 24900,
+   "test_clock": null,
+   "total": 29631,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 24900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 4731,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 24900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1784130544
+  },
+  "in_1oFBmPmb91Kyc10eSxaSDR3a": {
+   "id": "in_1oFBmPmb91Kyc10eSxaSDR3a",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 11900,
+   "amount_overpaid": 0,
+   "amount_paid": 11900,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "manual",
+   "collection_method": "send_invoice",
+   "created": 1783929833,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_A5p0o5PhcIDG23",
+    "object": "customer",
+    "address": {
+     "city": "Dqcnowem",
+     "country": "DE",
+     "line1": "Wdzdfbwzk Mfnrvi 115",
+     "line2": null,
+     "postal_code": "22572",
+     "state": null
+    },
+    "balance": 0,
+    "created": 1741790125,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "ssfstcpxhqduqnfz@xxxxxxxxxxxxxxxxxx.xx",
+    "invoice_prefix": "C7EB1E30",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": "pm_1PpnCIdACfsGUD29SWe3TN33",
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+    "phone": "+492319753430",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Dqcnowem",
+      "country": "DE",
+      "line1": "Iqlebp Gsmrzilrr",
+      "line2": "Ypmeivmydwosqen 2",
+      "postal_code": "22572",
+      "state": ""
+     },
+     "name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+     "phone": "+492319753430"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Dqcnowem",
+    "country": "DE",
+    "line1": "Wdzdfbwzk Mfnrvi 115",
+    "line2": null,
+    "postal_code": "22572",
+    "state": null
+   },
+   "customer_email": "ssfstcpxhqduqnfz@xxxxxxxxxxxxxxxxxx.xx",
+   "customer_name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+   "customer_phone": null,
+   "customer_shipping": {
+    "address": {
+     "city": "Dqcnowem",
+     "country": "DE",
+     "line1": "Iqlebp Gsmrzilrr",
+     "line2": "Ypmeivmydwosqen 2",
+     "postal_code": "22572",
+     "state": ""
+    },
+    "name": "Cxqnhtrbn & Kfktjuuz - FhRV PhzfA frQ",
+    "phone": "+492319753430"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "eu_vat",
+     "value": "ME713614253"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1783929833,
+   "effective_at": 1783929833,
+   "ending_balance": 0,
+   "footer": null,
+   "from_invoice": null,
+   "hosted_invoice_url": "difib://msqnwtd.vfcxjw.wgu/d/rjdi_4brftmsq9wtdg5fc/jwdw_upddrj3ifibrftmsqnwtdgvfcxjwdw4up5drjdi7ibrft4sqnwtdgvfcxjwdwgu3ddrjdif4brf5msq9wtd6vf4570dwgupddr?d=fi",
+   "invoice_pdf": "yqinp://rdu.acfwpu.byv/edffwyo/yqin_6pcrduta8fwpu8by/fedf_wyofyq2npmpcrdutacfwpukbyvfedf3wy4fyqin7mpcrd2tacfwpukbyvfedffw6ofyqinp6pcr5uta8fwp0kb0536dffwyofy/inp?p=rd",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_16hjVy8J41fYdtweIxDafWAE",
+      "object": "line_item",
+      "amount": 10000,
+      "currency": "eur",
+      "description": "SHO - Opzgvmm - 100 NVN Nfsrvhpbwhclsfrbk",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_1oFBmPmb91Kyc10eSxaSDR3a",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": {
+        "invoice_item": "ii_1RGqN3M30Nrhc2ec6QBS9fkg",
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": null
+       },
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": null,
+       "type": "invoice_item_details"
+      },
+      "period": {
+       "end": 1783929835,
+       "start": 1783929835
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_16AQmAq6cxvqnbUvc1UIstRU",
+        "product": "prod_upqRVJLYyqcta1"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "10000"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 10000,
+      "taxes": [
+       {
+        "amount": 1900,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 10000,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1oFBmPmb91Kyc10eSxaSDR3a/lines"
+   },
+   "livemode": true,
+   "metadata": {
+    "assistant_id": "67f3e28c2821b6098606d062"
+   },
+   "next_payment_attempt": null,
+   "number": "UBUA682E-8349",
+   "on_behalf_of": null,
+   "parent": null,
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": null,
+    "payment_method_types": null
+   },
+   "period_end": 1783929833,
+   "period_start": 1783929833,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": null,
+   "rendering": {
+    "amount_tax_display": null,
+    "pdf": {
+     "page_size": "letter"
+    },
+    "template": null,
+    "template_version": null
+   },
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1783929833,
+    "marked_uncollectible_at": null,
+    "paid_at": 1783929833,
+    "voided_at": null
+   },
+   "subtotal": 10000,
+   "subtotal_excluding_tax": 10000,
+   "test_clock": null,
+   "total": 11900,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 10000,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 1900,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 10000,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1783929840
+  },
+  "in_1aUBHlXqQerXX3JOVBy2LdFg": {
+   "id": "in_1aUBHlXqQerXX3JOVBy2LdFg",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 29631,
+   "amount_overpaid": 0,
+   "amount_paid": 29631,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_cycle",
+   "collection_method": "send_invoice",
+   "created": 1783634434,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_IIpHw7D29jDqIx",
+    "object": "customer",
+    "address": null,
+    "balance": 0,
+    "created": 1738829731,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "dkhc@xxxxxxxxxxx.xx",
+    "invoice_prefix": "A6EA314F",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "HqddgLgiopt OnnV",
+    "phone": "+4917622312922",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Cghxbojy",
+      "country": "DE",
+      "line1": "Ubnkvjhb Xzfu",
+      "line2": "Dnrhstejqwcqt Ndd. 171",
+      "postal_code": "87428",
+      "state": ""
+     },
+     "name": "HqddgLgiopt OnnV",
+     "phone": ""
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": null,
+   "customer_email": "dkhc@xxxxxxxxxxx.xx",
+   "customer_name": "HqddgLgiopt OnnV",
+   "customer_phone": "+4917622312922",
+   "customer_shipping": {
+    "address": {
+     "city": "Cghxbojy",
+     "country": "DE",
+     "line1": "Ubnkvjhb Xzfu",
+     "line2": "Dnrhstejqwcqt Ndd. 171",
+     "postal_code": "87428",
+     "state": ""
+    },
+    "name": "HqddgLgiopt OnnV",
+    "phone": ""
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1784152800,
+   "effective_at": 1783638078,
+   "ending_balance": 0,
+   "footer": null,
+   "from_invoice": null,
+   "hosted_invoice_url": "oavzj://qacydue.ykgpwf.lon/k/dzoa_1jvvsqac4duet2kg/wfpl_nlkhdz8avzjvvsqacyduetykgpwfpl8nlkhdzoavzjvvsqacyduetyk2pwfplonlkhdzo0v1jvv6qac4due7yk2143p98nlk5d?o=vz",
+   "invoice_pdf": "xqwbk://cjw.lwegve.lek/vjlfpvn/xqwb_9eacjwol2egve4le/hvjl_pvnaxq2bkfeacjwolwegveklekhvjl5pvnaxqwbkfeacjwolwegvekl4khvjlfpvnaxqw5k9eac3wol2egv4kl4499j95pvn8x/wbk?e=cj",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_1yAscHKsZVPPOnTKgDNiChu9",
+      "object": "line_item",
+      "amount": 24900,
+      "currency": "eur",
+      "description": "1 V NpyqAtdgte Zbszhasx - Gdggbddhzo Kbvnpyqatd (gtezbszhas xgd- & ggbddhzok Bvnpyqatd - Gtez-Bsz 1000) (ha €249.00 / sxgdg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_1aUBHlXqQerXX3JOVBy2LdFg",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1Y82Naw08p16sshx8970O3Hu",
+        "subscription_item": "si_pfWBF5OaPopEDS"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1786312800,
+       "start": 1783634400
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_12M3yuYF3XlfR3jOEtdNSEGz",
+        "product": "prod_yssOanevXq7PmQ"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "24900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 24900,
+      "taxes": [
+       {
+        "amount": 4731,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 24900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1aUBHlXqQerXX3JOVBy2LdFg/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "JQGS984E-7024",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1Y82Naw08p16sshx8970O3Hu"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": {
+     "acss_debit": null,
+     "bancontact": null,
+     "card": null,
+     "customer_balance": {
+      "bank_transfer": {
+       "eu_bank_transfer": {
+        "country": "DE"
+       },
+       "type": "eu_bank_transfer"
+      },
+      "funding_type": "bank_transfer"
+     },
+     "konbini": null,
+     "payto": null,
+     "pix": null,
+     "sepa_debit": null,
+     "upi": null,
+     "us_bank_account": null
+    },
+    "payment_method_types": [
+     "bancontact",
+     "card",
+     "customer_balance",
+     "eps",
+     "ideal",
+     "klarna",
+     "link",
+     "p24",
+     "paypal",
+     "sepa_debit"
+    ]
+   },
+   "period_end": 1783634400,
+   "period_start": 1781042400,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": null,
+   "rendering": null,
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1783638078,
+    "marked_uncollectible_at": null,
+    "paid_at": 1784037016,
+    "voided_at": null
+   },
+   "subtotal": 24900,
+   "subtotal_excluding_tax": 24900,
+   "test_clock": null,
+   "total": 29631,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 24900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 4731,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 24900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1783634437
+  },
+  "in_19Qi7L8ZzeVzPz3fjCgfwou6": {
+   "id": "in_19Qi7L8ZzeVzPz3fjCgfwou6",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 29631,
+   "amount_overpaid": 0,
+   "amount_paid": 29631,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_cycle",
+   "collection_method": "send_invoice",
+   "created": 1781042532,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_IIpHw7D29jDqIx",
+    "object": "customer",
+    "address": null,
+    "balance": 0,
+    "created": 1738829731,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "dkhc@xxxxxxxxxxx.xx",
+    "invoice_prefix": "A6EA314F",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "HqddgLgiopt OnnV",
+    "phone": "+4917622312922",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Cghxbojy",
+      "country": "DE",
+      "line1": "Ubnkvjhb Xzfu",
+      "line2": "Dnrhstejqwcqt Ndd. 171",
+      "postal_code": "87428",
+      "state": ""
+     },
+     "name": "HqddgLgiopt OnnV",
+     "phone": ""
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": null,
+   "customer_email": "dkhc@xxxxxxxxxxx.xx",
+   "customer_name": "HqddgLgiopt OnnV",
+   "customer_phone": "+4917622312922",
+   "customer_shipping": {
+    "address": {
+     "city": "Cghxbojy",
+     "country": "DE",
+     "line1": "Ubnkvjhb Xzfu",
+     "line2": "Dnrhstejqwcqt Ndd. 171",
+     "postal_code": "87428",
+     "state": ""
+    },
+    "name": "HqddgLgiopt OnnV",
+    "phone": ""
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1781560800,
+   "effective_at": 1781046179,
+   "ending_balance": 0,
+   "footer": null,
+   "from_invoice": null,
+   "hosted_invoice_url": "dtkie://kydokxs.dprgej.ita/f/ltdt_0ehcjkyd0kxsd9pr/ejni_aafdlt3tkiehcjkydokxsddprgejni7aafdltdtkiehcj6ydokx2ddp1gej9itaafdltd9kiehc7kyd0kxs9dp1403nitaafdl?d=ki",
+   "invoice_pdf": "izaut://xpn.sojrym.xtd/gthqpas/izau_7cyxpnds2jrym7xt/kgth_pasliz0utbcyxpndsojrymlxtdkgth2paslizautbcyxp9dsojr2mlx1dkg3hqpasliza0tbcyx7nds2jry8lx1180thqpasli/aut?c=xp",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_1c5jQVua0ajfKOXbgyMfQovf",
+      "object": "line_item",
+      "amount": 24900,
+      "currency": "eur",
+      "description": "1 V NpyqAtdgte Zbszhasx - Gdggbddhzo Kbvnpyqatd (gtezbszhas xgd- & ggbddhzok Bvnpyqatd - Gtez-Bsz 1000) (ha €249.00 / sxgdg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_19Qi7L8ZzeVzPz3fjCgfwou6",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1Y82Naw08p16sshx8970O3Hu",
+        "subscription_item": "si_pfWBF5OaPopEDS"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1783634400,
+       "start": 1781042400
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_12M3yuYF3XlfR3jOEtdNSEGz",
+        "product": "prod_yssOanevXq7PmQ"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "24900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 24900,
+      "taxes": [
+       {
+        "amount": 4731,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 24900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_19Qi7L8ZzeVzPz3fjCgfwou6/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "GUFG826Y-0914",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1Y82Naw08p16sshx8970O3Hu"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": {
+     "acss_debit": null,
+     "bancontact": null,
+     "card": null,
+     "customer_balance": {
+      "bank_transfer": {
+       "eu_bank_transfer": {
+        "country": "DE"
+       },
+       "type": "eu_bank_transfer"
+      },
+      "funding_type": "bank_transfer"
+     },
+     "konbini": null,
+     "payto": null,
+     "pix": null,
+     "sepa_debit": null,
+     "upi": null,
+     "us_bank_account": null
+    },
+    "payment_method_types": [
+     "bancontact",
+     "card",
+     "customer_balance",
+     "eps",
+     "ideal",
+     "klarna",
+     "link",
+     "p24",
+     "paypal",
+     "sepa_debit"
+    ]
+   },
+   "period_end": 1781042400,
+   "period_start": 1778364000,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": null,
+   "rendering": null,
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1781046179,
+    "marked_uncollectible_at": null,
+    "paid_at": 1783599409,
+    "voided_at": null
+   },
+   "subtotal": 24900,
+   "subtotal_excluding_tax": 24900,
+   "test_clock": null,
+   "total": 29631,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 24900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 4731,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 24900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1781042535
+  },
+  "in_1Eln9dgsBeVZS1WY3O86dMIE": {
+   "id": "in_1Eln9dgsBeVZS1WY3O86dMIE",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 17731,
+   "amount_overpaid": 0,
+   "amount_paid": 17731,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_cycle",
+   "collection_method": "send_invoice",
+   "created": 1782463858,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_nJEeE2LS5nXV8D",
+    "object": "customer",
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "line2": null,
+     "postal_code": "04707",
+     "state": null
+    },
+    "balance": 0,
+    "created": 1727353718,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+    "invoice_prefix": "5972728E",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Xfwrdsf",
+      "country": "DE",
+      "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+      "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+      "postal_code": "04707",
+      "state": ""
+     },
+     "name": "Qjjujudenddaqs Gvfhlck",
+     "phone": "+493512847014"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Xfwrdsf",
+    "country": "DE",
+    "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+    "line2": null,
+    "postal_code": "04707",
+    "state": null
+   },
+   "customer_email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+   "customer_name": "Qjjujudenddaqs Gvfhlck",
+   "customer_phone": "+493512847014",
+   "customer_shipping": {
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+     "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "postal_code": "04707",
+     "state": ""
+    },
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "eu_vat",
+     "value": "JU023119496"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1782895855,
+   "effective_at": 1782467471,
+   "ending_balance": 0,
+   "footer": "Zusätzliche Minuten lassen sich ab 0,25 EUR / Min. dazu buchen. Gespräche unter 10 Sekunden kostenfrei.",
+   "from_invoice": null,
+   "hosted_invoice_url": "fcvvd://dibxpph.liflol.xsf/s/cjfc_1daxldib1pphe9if/olnx_fhshcj1cvvdaxldibxppheliflolnx4fhshcjfcvvda3ld29xpp5eliflolnxsfhshcjfcv1dax9dib1pph0li7983nx4fhshc?f=vv",
+   "invoice_pdf": "mtljw://end.qrzbfr.gya/xbpmrcz/mtlj_7tdendmq3zbfr0gy/jxbp_rczqmt7jwdtdendmqrzbfrogyajxbp8rczqmtljwdtd0nd88rzb1rogyajxbpmrczqmtljw7tde7dmq3zbf5og8859bp8rczqm/ljw?t=en",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_1WEadyewAdetCRTofFiustaC",
+      "object": "line_item",
+      "amount": 14900,
+      "currency": "eur",
+      "description": "1 U KtgwXihxij Rxkeegpt - Eabtfdvvku Fguktgwxih (xijr. 200 Xkeegpteabt / Fdvvk) (uf €149.00 / guktg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_1Eln9dgsBeVZS1WY3O86dMIE",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN",
+        "subscription_item": "si_6kpUfKsQhwAAdP"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1785055855,
+       "start": 1782463855
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_15q3jfRxavR896Srh0YDl4oK",
+        "product": "prod_5tI2xtRX8Phvcf"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "14900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 14900,
+      "taxes": [
+       {
+        "amount": 2831,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 14900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1Eln9dgsBeVZS1WY3O86dMIE/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "QLZH078M-7546",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": null,
+    "payment_method_types": null
+   },
+   "period_end": 1782463855,
+   "period_start": 1779785455,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": null,
+   "rendering": {
+    "amount_tax_display": null,
+    "pdf": null,
+    "template": null,
+    "template_version": null
+   },
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1782467471,
+    "marked_uncollectible_at": null,
+    "paid_at": 1783337264,
+    "voided_at": null
+   },
+   "subtotal": 14900,
+   "subtotal_excluding_tax": 14900,
+   "test_clock": null,
+   "total": 17731,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 14900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 2831,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 14900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1782463861
+  },
+  "in_17uYg6ViTMj8eWL9UfjyZhib": {
+   "id": "in_17uYg6ViTMj8eWL9UfjyZhib",
+   "object": "invoice",
+   "account_country": "DE",
+   "account_name": "ZoraGvoje.xc (j/i Iemlverv NmoF)",
+   "account_tax_ids": null,
+   "amount_due": 17731,
+   "amount_overpaid": 0,
+   "amount_paid": 17731,
+   "amount_remaining": 0,
+   "amount_shipping": 0,
+   "application": null,
+   "attempt_count": 1,
+   "attempted": true,
+   "auto_advance": false,
+   "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": true,
+    "liability": {
+     "type": "self"
+    },
+    "provider": "stripe",
+    "status": "complete"
+   },
+   "automatically_finalizes_at": null,
+   "billing_reason": "subscription_cycle",
+   "collection_method": "send_invoice",
+   "created": 1779785493,
+   "currency": "eur",
+   "custom_fields": null,
+   "customer": {
+    "id": "cus_nJEeE2LS5nXV8D",
+    "object": "customer",
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "line2": null,
+     "postal_code": "04707",
+     "state": null
+    },
+    "balance": 0,
+    "created": 1727353718,
+    "currency": "eur",
+    "customer_account": null,
+    "default_source": null,
+    "delinquent": false,
+    "description": null,
+    "discount": null,
+    "email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+    "invoice_prefix": "5972728E",
+    "invoice_settings": {
+     "custom_fields": null,
+     "default_payment_method": null,
+     "footer": null,
+     "rendering_options": null
+    },
+    "livemode": true,
+    "metadata": {},
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014",
+    "preferred_locales": [
+     "de-DE"
+    ],
+    "shipping": {
+     "address": {
+      "city": "Xfwrdsf",
+      "country": "DE",
+      "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+      "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+      "postal_code": "04707",
+      "state": ""
+     },
+     "name": "Qjjujudenddaqs Gvfhlck",
+     "phone": "+493512847014"
+    },
+    "tax_exempt": "none",
+    "test_clock": null
+   },
+   "customer_account": null,
+   "customer_address": {
+    "city": "Xfwrdsf",
+    "country": "DE",
+    "line1": "Elfkz-Qscvxzpsc-Hnjufg 12",
+    "line2": null,
+    "postal_code": "04707",
+    "state": null
+   },
+   "customer_email": "iaqasdzepzasvzsxbrled@xxxxxxxxxxxxxxxxxxxxxx.xx",
+   "customer_name": "Qjjujudenddaqs Gvfhlck",
+   "customer_phone": "+493512847014",
+   "customer_shipping": {
+    "address": {
+     "city": "Xfwrdsf",
+     "country": "DE",
+     "line1": "Xmvp Rzq Vbnnvpzjy-Iynupiv",
+     "line2": "Elfkz-Qscvxzpsc-Hnjufg 12",
+     "postal_code": "04707",
+     "state": ""
+    },
+    "name": "Qjjujudenddaqs Gvfhlck",
+    "phone": "+493512847014"
+   },
+   "customer_tax_exempt": "none",
+   "customer_tax_ids": [
+    {
+     "type": "eu_vat",
+     "value": "JU023119496"
+    }
+   ],
+   "default_payment_method": null,
+   "default_source": null,
+   "default_tax_rates": [],
+   "description": null,
+   "discounts": [],
+   "due_date": 1780217455,
+   "effective_at": 1779789107,
+   "ending_balance": 0,
+   "footer": "Zusätzliche Minuten lassen sich ab 0,25 EUR / Min. dazu buchen. Gespräche unter 10 Sekunden kostenfrei.",
+   "from_invoice": null,
+   "hosted_invoice_url": "hervy://bpfbrrn.vohzcb.zua/d/kuhe_5ybbabpf9rrnz7oh/cbfz_aydnku7ervybbabpfbrrnzvohzcbfz6aydnkuhervyb1abpfbrrnzvohz6bfzuaydnkuhervybb4bpf9rrn1vo7369f3uaydnk?h=rv",
+   "invoice_pdf": "dmlxh://oyr.rgiqdl.ach/lppwzps/dmlx_7lzoyrir0iqdl9ac/ulpp_zpsfdm3xhjlzoyrirgiqdlxachulpp8zpsfdmlxhjlz0yrirgiqdlxach4lppwzpsfdmlxhjlzo8rir0iqd9xa6349p7wzpsfd/lxh?l=oy",
+   "issuer": {
+    "type": "self"
+   },
+   "last_finalization_error": null,
+   "latest_revision": null,
+   "lines": {
+    "object": "list",
+    "data": [
+     {
+      "id": "il_1pQazJjGQhe787Y1dL3sWvY4",
+      "object": "line_item",
+      "amount": 14900,
+      "currency": "eur",
+      "description": "1 U KtgwXihxij Rxkeegpt - Eabtfdvvku Fguktgwxih (xijr. 200 Xkeegpteabt / Fdvvk) (uf €149.00 / guktg)",
+      "discount_amounts": [],
+      "discountable": true,
+      "discounts": [],
+      "invoice": "in_17uYg6ViTMj8eWL9UfjyZhib",
+      "livemode": true,
+      "metadata": {},
+      "parent": {
+       "invoice_item_details": null,
+       "license_fee_yS3BQzWBB3hd_details": null,
+       "subscription_item_details": {
+        "invoice_item": null,
+        "proration": false,
+        "proration_details": {
+         "credited_items": null
+        },
+        "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN",
+        "subscription_item": "si_6kpUfKsQhwAAdP"
+       },
+       "type": "subscription_item_details"
+      },
+      "period": {
+       "end": 1782463855,
+       "start": 1779785455
+      },
+      "pretax_credit_amounts": [],
+      "pricing": {
+       "price_details": {
+        "price": "price_15q3jfRxavR896Srh0YDl4oK",
+        "product": "prod_5tI2xtRX8Phvcf"
+       },
+       "type": "price_details",
+       "unit_amount_decimal": "14900"
+      },
+      "quantity": 1,
+      "quantity_decimal": "1",
+      "subtotal": 14900,
+      "taxes": [
+       {
+        "amount": 2831,
+        "tax_behavior": "exclusive",
+        "tax_rate_details": {
+         "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+        },
+        "taxability_reason": "standard_rated",
+        "taxable_amount": 14900,
+        "type": "tax_rate_details"
+       }
+      ]
+     }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_17uYg6ViTMj8eWL9UfjyZhib/lines"
+   },
+   "livemode": true,
+   "metadata": {},
+   "next_payment_attempt": null,
+   "number": "ILEP705M-3316",
+   "on_behalf_of": null,
+   "parent": {
+    "quote_details": null,
+    "subscription_details": {
+     "metadata": {},
+     "subscription": "sub_1DmWXvQRWfy276NoGPzFEThN"
+    },
+    "type": "subscription_details"
+   },
+   "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": null,
+    "payment_method_types": null
+   },
+   "period_end": 1779785455,
+   "period_start": 1777193455,
+   "post_payment_credit_notes_amount": 0,
+   "pre_payment_credit_notes_amount": 0,
+   "receipt_number": null,
+   "rendering": {
+    "amount_tax_display": null,
+    "pdf": null,
+    "template": null,
+    "template_version": null
+   },
+   "shipping_cost": null,
+   "shipping_details": null,
+   "starting_balance": 0,
+   "statement_descriptor": null,
+   "status": "paid",
+   "status_transitions": {
+    "finalized_at": 1779789107,
+    "marked_uncollectible_at": null,
+    "paid_at": 1783337196,
+    "voided_at": null
+   },
+   "subtotal": 14900,
+   "subtotal_excluding_tax": 14900,
+   "test_clock": null,
+   "total": 17731,
+   "total_discount_amounts": [],
+   "total_excluding_tax": 14900,
+   "total_pretax_credit_amounts": [],
+   "total_taxes": [
+    {
+     "amount": 2831,
+     "tax_behavior": "exclusive",
+     "tax_rate_details": {
+      "tax_rate": "txr_1SBjKFLUaYHWtlnrTcs2Rc8B"
+     },
+     "taxability_reason": "standard_rated",
+     "taxable_amount": 14900,
+     "type": "tax_rate_details"
+    }
+   ],
+   "webhooks_delivered_at": 1779785495
+  }
+ },
+ "pricesById": {
+  "price_15q3jfRxavR896Srh0YDl4oK": {
+   "id": "price_15q3jfRxavR896Srh0YDl4oK",
+   "object": "price",
+   "active": true,
+   "billing_scheme": "per_unit",
+   "created": 1740559589,
+   "currency": "eur",
+   "custom_unit_amount": null,
+   "livemode": true,
+   "lookup_key": null,
+   "metadata": {},
+   "nickname": null,
+   "product": "prod_5tI2xtRX8Phvcf",
+   "recurring": {
+    "interval": "month",
+    "interval_count": 1,
+    "meter": null,
+    "trial_period_days": null,
+    "usage_type": "licensed"
+   },
+   "tax_behavior": "exclusive",
+   "tiers_mode": null,
+   "transform_quantity": null,
+   "type": "recurring",
+   "unit_amount": 14900,
+   "unit_amount_decimal": "14900"
+  },
+  "price_12M3yuYF3XlfR3jOEtdNSEGz": {
+   "id": "price_12M3yuYF3XlfR3jOEtdNSEGz",
+   "object": "price",
+   "active": true,
+   "billing_scheme": "per_unit",
+   "created": 1738829959,
+   "currency": "eur",
+   "custom_unit_amount": null,
+   "livemode": true,
+   "lookup_key": null,
+   "metadata": {},
+   "nickname": null,
+   "product": "prod_yssOanevXq7PmQ",
+   "recurring": {
+    "interval": "month",
+    "interval_count": 1,
+    "meter": null,
+    "trial_period_days": null,
+    "usage_type": "licensed"
+   },
+   "tax_behavior": "exclusive",
+   "tiers_mode": null,
+   "transform_quantity": null,
+   "type": "recurring",
+   "unit_amount": 24900,
+   "unit_amount_decimal": "24900"
+  },
+  "price_16AQmAq6cxvqnbUvc1UIstRU": {
+   "id": "price_16AQmAq6cxvqnbUvc1UIstRU",
+   "object": "price",
+   "active": true,
+   "billing_scheme": "per_unit",
+   "created": 1725454270,
+   "currency": "eur",
+   "custom_unit_amount": null,
+   "livemode": true,
+   "lookup_key": null,
+   "metadata": {
+    "amount": "100",
+    "type": "charge_balance"
+   },
+   "nickname": null,
+   "product": "prod_upqRVJLYyqcta1",
+   "recurring": null,
+   "tax_behavior": "unspecified",
+   "tiers_mode": null,
+   "transform_quantity": null,
+   "type": "one_time",
+   "unit_amount": 10000,
+   "unit_amount_decimal": "10000"
+  }
+ },
+ "invoiceIdByTransaction": {
+  "txn_3yC7A3NGqAJOPdjIHOJufL5T": "in_1zi6DhkiUybrsGdWMnOIYA7i",
+  "txn_3l3ZeRClAYdrvUFFh2W93WPV": "in_19PA2vpVd72f2rDzXLA9QgHE",
+  "txn_3m6khMndbdPu6HK1N4hiaPFU": "in_1aUBHlXqQerXX3JOVBy2LdFg",
+  "txn_3CIZd3F5VqgJM571OalYlQ9O": "in_1oFBmPmb91Kyc10eSxaSDR3a",
+  "txn_3EJEQnxaKfWNrq5w5Nuhcp6K": "in_19Qi7L8ZzeVzPz3fjCgfwou6",
+  "txn_3EMU3JQHAVu4bk7lIdDs9faU": "in_1Eln9dgsBeVZS1WY3O86dMIE",
+  "txn_3U2Lje9aKrbsvklbPraeuQho": "in_17uYg6ViTMj8eWL9UfjyZhib"
+ }
+}

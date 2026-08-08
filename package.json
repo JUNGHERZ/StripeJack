@@ -1,0 +1,90 @@
+{
+  "name": "@jungherz-de/stripe-jack",
+  "version": "0.1.0",
+  "description": "Export Stripe transactions to DATEV (EXTF Buchungsstapel, BEDI documents, PRAP) \u2014 German accounting, cron-ready.",
+  "type": "module",
+  "bin": {
+    "stripe-jack": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    ".env.example",
+    "LICENSE",
+    "README.md",
+    "README.de.md",
+    "CHANGELOG.md",
+    "SKILL.md",
+    "docs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "author": "Jungherz GmbH <info@jungherz.com> (https://www.jungherz.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JUNGHERZ/StripeJack.git"
+  },
+  "homepage": "https://github.com/JUNGHERZ/StripeJack",
+  "bugs": {
+    "url": "https://github.com/JUNGHERZ/StripeJack/issues"
+  },
+  "keywords": [
+    "accounting",
+    "bedi",
+    "buchhaltung",
+    "buchungsstapel",
+    "cli",
+    "datev",
+    "dsgvo",
+    "export",
+    "extf",
+    "gdpr",
+    "germany",
+    "prap",
+    "self-hosted",
+    "skr03",
+    "skr04",
+    "stripe"
+  ],
+  "dependencies": {
+    "adm-zip": "^0.6.0",
+    "archiver": "^7.0.1",
+    "commander": "^14.0.2",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "nodemailer": "^7.0.9",
+    "stripe": "^19.2.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/adm-zip": "^0.5.8",
+    "@types/archiver": "^6.0.3",
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^7.0.4",
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "@typescript-eslint/parser": "^8.46.2",
+    "eslint": "^9.38.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
