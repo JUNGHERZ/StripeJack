@@ -1,14 +1,20 @@
 # ============================================================
 # StripeJack – Release Pipeline
 #
-# Trigger:  Tag-Push mit v* Pattern (z.B. v0.2.0)
+# Trigger:  Tag-Push mit v* Pattern (z.B. v1.0.1)
 # Steps:    1. Typecheck, Lint und Tests als Gate
 #           2. TypeScript nach dist/ bauen
 #           3. GitHub Release automatisch erstellen
-#           4. Auf npm veröffentlichen (mit Provenance)
+#           4. Auf npm veröffentlichen — per Trusted Publishing (OIDC)
 #
-# Usage:    git tag v0.2.0 && git push origin v0.2.0
-# Secrets:  NPM_TOKEN – npm Automation Token (Repository Settings → Secrets)
+# Usage:    git tag v1.0.1 && git push origin v1.0.1
+#
+# Kein Secret nötig: die Veröffentlichung läuft über OIDC.
+# Voraussetzung dafür ist eine einmalige Einrichtung auf npmjs.com unter
+#   Package → Settings → Trusted Publisher → GitHub Actions
+#   Organization: JUNGHERZ · Repository: StripeJack · Workflow: release.yml
+# Solange das nicht eingerichtet ist, schlägt der Publish-Schritt fehl; der
+# GitHub Release entsteht trotzdem.
 # ============================================================
 
 name: Release & Publish
@@ -20,7 +26,7 @@ on:
 
 permissions:
   contents: write
-  id-token: write # npm provenance
+  id-token: write # Trusted Publishing (OIDC) und Provenance
 
 jobs:
   build-and-publish:
@@ -33,12 +39,18 @@ jobs:
         uses: actions/checkout@v5
 
       # ---- Node.js Setup ----
+      # Trusted Publishing verlangt Node >= 22.14 und npm >= 11.5.1.
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
+
+      - name: Ensure npm supports trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
 
       # ---- Dependencies installieren ----
       - name: Install dependencies
@@ -55,6 +67,16 @@ jobs:
       - name: Build
         run: npm run build
 
+      # ---- Tag und package.json müssen zusammenpassen ----
+      - name: Verify tag matches package version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "$PKG" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $PKG" >&2
+            exit 1
+          fi
+
       # ---- Paketinhalt protokollieren ----
       - name: Log package contents
         run: npm pack --dry-run
@@ -66,8 +88,25 @@ jobs:
           name: ${{ github.ref_name }} – StripeJack Release
           generate_release_notes: true
 
+      # ---- Bereits veröffentlichte Versionen nicht erneut publizieren ----
+      # Die erste Version wird von Hand veröffentlicht, weil npm einen Trusted
+      # Publisher erst für ein existierendes Paket zulässt. Ohne diese Prüfung
+      # würde genau dieser Tag am Konflikt scheitern.
+      - name: Check whether this version is already on npm
+        id: published
+        run: |
+          NAME="$(node -p 'require("./package.json").name')"
+          VERSION="$(node -p 'require("./package.json").version')"
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "already=true" >> "$GITHUB_OUTPUT"
+            echo "$NAME@$VERSION is already published — skipping."
+          else
+            echo "already=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # ---- npm veröffentlichen ----
+      # Provenance entsteht bei Trusted Publishing automatisch; --provenance
+      # wäre hier überflüssig.
       - name: Publish to npm
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        if: steps.published.outputs.already == 'false'
+        run: npm publish --access public
