@@ -88,25 +88,28 @@ jobs:
           name: ${{ github.ref_name }} – StripeJack Release
           generate_release_notes: true
 
-      # ---- Bereits veröffentlichte Versionen nicht erneut publizieren ----
-      # Die erste Version wird von Hand veröffentlicht, weil npm einen Trusted
-      # Publisher erst für ein existierendes Paket zulässt. Ohne diese Prüfung
-      # würde genau dieser Tag am Konflikt scheitern.
-      - name: Check whether this version is already on npm
-        id: published
-        run: |
-          NAME="$(node -p 'require("./package.json").name')"
-          VERSION="$(node -p 'require("./package.json").version')"
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            echo "already=true" >> "$GITHUB_OUTPUT"
-            echo "$NAME@$VERSION is already published — skipping."
-          else
-            echo "already=false" >> "$GITHUB_OUTPUT"
-          fi
-
       # ---- npm veröffentlichen ----
-      # Provenance entsteht bei Trusted Publishing automatisch; --provenance
-      # wäre hier überflüssig.
+      # Provenance entsteht bei Trusted Publishing automatisch; --provenance wäre hier
+      # überflüssig.
+      #
+      # Die erste Version wird von Hand veröffentlicht, weil npm einen Trusted Publisher
+      # erst für ein existierendes Paket zulässt — dieser Tag träfe sonst auf eine
+      # Version, die es schon gibt. Genau dieser eine Fehler wird deshalb toleriert.
+      #
+      # Vorher per `npm view` zu prüfen wäre naheliegend, aber unzuverlässig: kurz nach
+      # einer Veröffentlichung antwortet die Registry noch mit 404, und ein
+      # fehlgeschlagener Lesezugriff ließe sich nicht von "noch nicht veröffentlicht"
+      # unterscheiden.
       - name: Publish to npm
-        if: steps.published.outputs.already == 'false'
-        run: npm publish --access public
+        run: |
+          set +e
+          OUTPUT="$(npm publish --access public 2>&1)"
+          STATUS=$?
+          printf '%s\n' "$OUTPUT"
+          if [ $STATUS -ne 0 ]; then
+            if printf '%s' "$OUTPUT" | grep -qi "cannot publish over the previously published versions"; then
+              echo "::notice::Version is already on npm — nothing to publish."
+              exit 0
+            fi
+            exit $STATUS
+          fi
