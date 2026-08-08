@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Project website at https://stripe-jack.jungherz.com, in German and English, deployed from `site/` to GitHub Pages.
+
 ## [0.1.0] - 2026-08-08
 
 Initial release.

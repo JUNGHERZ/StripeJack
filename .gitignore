@@ -25,3 +25,6 @@ test/fixtures/real/
 .DS_Store
 .idea/
 *.swp
+
+# Browser automation artefacts
+.playwright-cli/

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum – StripeJack</title>
+<meta name="description" content="Impressum und Anbieterkennzeichnung nach § 5 DDG für stripe-jack.jungherz.com.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c1a24">
+<link rel="canonical" href="https://stripe-jack.jungherz.com/impressum/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/*
+ * StripeJack site styles.
+ *
+ * Inlined into every page rather than linked: these are landing pages, and an external
+ * stylesheet costs a render-blocking round trip on first paint.
+ *
+ * This block is IDENTICAL in index.html, en/index.html, impressum/index.html and
+ * datenschutz/index.html. Change one, change all four.
+ */
+
+:root {
+  /* Jungherz palette: deep navy base, teal gradient, orange accent. Deliberately not
+     Stripe's violet — the tool talks to Stripe but is not a Stripe product. */
+  --navy: #0c1a24;
+  --navy-2: #16334a;
+  --teal: #2e9e8f;
+  --teal-2: #3fb8a6;
+  --orange: #e8841a;
+  --orange-2: #ffa040;
+
+  --bg: #ffffff;
+  --bg-alt: #f5f8fa;
+  --card: #ffffff;
+  --line: #e3e9ee;
+  --text: #12242f;
+  --muted: #5b6b78;
+  --code-bg: #0c1a24;
+  --code-text: #e6edf3;
+  --code-dim: #7d94a6;
+  --shadow: 0 1px 2px rgba(12, 26, 36, .06), 0 8px 24px rgba(12, 26, 36, .06);
+  --radius: 14px;
+  --wrap: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1519;
+    --bg-alt: #111c22;
+    --card: #14212a;
+    --line: #22333d;
+    --text: #e6edf3;
+    --muted: #9db0bd;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+}
+
+/* Cross-document view transitions: the language switch and the legal pages fade instead
+   of flashing white. Browsers without support simply navigate as usual. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .26s;
+  animation-timing-function: ease-in-out;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* An explicit background keeps the transition snapshot from flashing the default white. */
+html { scroll-behavior: smooth; background: var(--bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  .btn:hover { transform: none; }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-size: 17px;
+}
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; font-weight: 750; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); }
+h3 { font-size: 19px; letter-spacing: -.01em; }
+p { color: var(--muted); }
+strong { color: var(--text); font-weight: 650; }
+
+/* ---------- Navigation ---------- */
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  view-transition-name: site-header;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; gap: 20px; padding-block: 13px; }
+.brand {
+  display: flex; align-items: center; gap: 9px;
+  font-weight: 800; font-size: 18px; letter-spacing: -.03em;
+  color: var(--text); text-decoration: none; margin-right: auto;
+}
+.brand svg { flex: none; }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 550; }
+.nav-links a:hover { color: var(--text); }
+.lang { font-variant: small-caps; letter-spacing: .04em; }
+@media (max-width: 760px) { .nav-links .hide-s { display: none; } }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: 10px;
+  font-weight: 650; font-size: 15px; text-decoration: none;
+  border: 1px solid transparent; white-space: nowrap;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--orange); color: #16110a; box-shadow: 0 6px 18px rgba(232, 132, 26, .28); }
+.btn-primary:hover { background: var(--orange-2); }
+.btn-ghost { border-color: rgba(255, 255, 255, .28); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, .1); }
+.btn-quiet { border-color: var(--line); color: var(--text); background: var(--card); }
+.btn-quiet:hover { border-color: var(--muted); }
+
+/* ---------- Hero ---------- */
+
+header {
+  background:
+    radial-gradient(1100px 520px at 78% -12%, rgba(63, 184, 166, .38), transparent 62%),
+    radial-gradient(760px 420px at 8% 0%, rgba(232, 132, 26, .20), transparent 58%),
+    linear-gradient(158deg, var(--navy) 0%, var(--navy-2) 58%, #1b4c5e 100%);
+  color: #fff;
+  padding: 84px 0 96px;
+  position: relative; overflow: hidden;
+}
+/* Fine grid, the way infrastructure products tend to signal precision. */
+header::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .7), transparent 72%);
+}
+header .wrap { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px;
+  padding: 6px 14px; margin-bottom: 26px;
+}
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-2); }
+header h1 { font-size: clamp(34px, 5.4vw, 56px); max-width: 17ch; margin-bottom: 22px; }
+header h1 .grad {
+  background: linear-gradient(96deg, var(--teal-2), #8fe3d3 55%, var(--orange-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede { font-size: clamp(17px, 2vw, 20px); color: rgba(255, 255, 255, .82); max-width: 62ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-note { margin-top: 22px; font-size: 14px; color: rgba(255, 255, 255, .6); }
+.hero-note a { color: rgba(255, 255, 255, .85); }
+
+.terminal {
+  margin-top: 38px; max-width: 640px;
+  background: var(--code-bg); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 12px; overflow: hidden;
+}
+/* Inside the hero the panel is translucent so the gradient shows through; on a light
+   section it needs to be solid, otherwise the chrome washes out. */
+header .terminal { background: rgba(4, 12, 18, .62); backdrop-filter: blur(4px); }
+.terminal .bar { display: flex; gap: 6px; padding: 11px 14px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.terminal .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .2); }
+.terminal pre {
+  padding: 16px 18px; overflow-x: auto;
+  font: 14px/1.75 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--code-text);
+}
+.terminal .p { color: var(--teal-2); }
+.terminal .c { color: var(--code-dim); }
+
+/* ---------- Sections ---------- */
+
+section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+section.alt { background: var(--bg-alt); }
+.kicker {
+  font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 14px;
+}
+.section-head { max-width: 68ch; margin-bottom: 46px; }
+.section-head p { margin-top: 16px; font-size: 18px; }
+
+.prose > p + p { margin-top: 18px; }
+.prose { max-width: 68ch; }
+
+/* ---------- Cards ---------- */
+
+.grid { display: grid; gap: 20px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; box-shadow: var(--shadow);
+}
+.card h3 { margin-bottom: 10px; }
+.card p { font-size: 15.5px; }
+.icon {
+  width: 40px; height: 40px; border-radius: 10px; margin-bottom: 18px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, rgba(46, 158, 143, .16), rgba(232, 132, 26, .14));
+  color: var(--teal);
+}
+@media (prefers-color-scheme: dark) { .icon { color: var(--teal-2); } }
+
+/* ---------- Numbered steps ---------- */
+
+.steps { counter-reset: step; }
+.step { position: relative; padding-left: 60px; }
+.step::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: #fff; font-weight: 700; font-size: 16px;
+}
+@media (prefers-color-scheme: dark) { .step::before { background: var(--teal); color: #06231f; } }
+.step h3 { margin-bottom: 8px; }
+.step pre { margin-top: 14px; }
+
+/* ---------- Code ---------- */
+
+pre.code {
+  background: var(--code-bg); color: var(--code-text);
+  border-radius: 11px; padding: 16px 18px; overflow-x: auto;
+  font: 14px/1.7 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+pre.code .p { color: var(--teal-2); }
+pre.code .c { color: var(--code-dim); }
+code.inline {
+  background: var(--bg-alt); border: 1px solid var(--line); border-radius: 5px;
+  padding: 1px 6px; font: 90%/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text);
+}
+
+/* ---------- File tree ---------- */
+
+.tree {
+  background: var(--code-bg); color: var(--code-text); border-radius: var(--radius);
+  padding: 24px 26px; overflow-x: auto; white-space: pre;
+  font: 14px/2 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+.tree .name { color: #fff; }
+.tree .desc { color: var(--code-dim); }
+.tree .zip { color: var(--orange-2); }
+
+/* ---------- Facts ---------- */
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 42px; }
+.fact { border-left: 3px solid var(--teal); padding-left: 18px; }
+.fact b { display: block; font-size: 27px; letter-spacing: -.02em; }
+.fact span { font-size: 14.5px; color: var(--muted); }
+
+/* ---------- Checklist ---------- */
+
+.check { list-style: none; display: grid; gap: 13px; }
+.check li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 16px; }
+.check svg { flex: none; margin-top: 4px; color: var(--teal); }
+
+/* ---------- Footer ---------- */
+
+footer { background: var(--navy); color: rgba(255, 255, 255, .68); padding: 56px 0 40px; font-size: 15px; }
+footer a { color: rgba(255, 255, 255, .86); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.foot-top { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-start; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.foot-bottom {
+  margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .13);
+  font-size: 13.5px; color: rgba(255, 255, 255, .5); display: grid; gap: 8px;
+}
+
+/* ---------- Legal pages ---------- */
+
+.legal { padding: 64px 0 80px; max-width: 74ch; }
+.legal h1 { font-size: 34px; margin-bottom: 32px; }
+.legal h2 { font-size: 20px; margin: 34px 0 10px; }
+.legal p, .legal li { color: var(--muted); }
+.legal ul { margin-left: 20px; }
+.legal .back { display: inline-block; margin-top: 44px; color: var(--teal); text-decoration: none; font-weight: 600; }
+.legal address { font-style: normal; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect width="26" height="26" rx="7" fill="url(#lg)"/><path d="M8 9.5h9M8 13h9M8 16.5h5.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="26" y2="26"><stop stop-color="#16334a"/><stop offset=".55" stop-color="#2e9e8f"/><stop offset="1" stop-color="#e8841a"/></linearGradient></defs></svg>
+      StripeJack
+    </a>
+    <div class="nav-links">
+      <a href="/">Startseite</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap legal">
+  <h1>Impressum</h1>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <address>
+    Jungherz GmbH<br>
+    Duvenkamp 21<br>
+    46282 Dorsten<br>
+    Deutschland
+  </address>
+
+  <h2>Vertreten durch</h2>
+  <p>Vertretungsberechtigter Geschäftsführer: Marcel Karas</p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: +49 (2362) 98 38 191<br>
+    E-Mail: <a href="mailto:kontakt@jungherz.com">kontakt@jungherz.com</a>
+  </p>
+
+  <h2>Registereintrag</h2>
+  <p>
+    Registergericht: Amtsgericht Gelsenkirchen<br>
+    Registernummer: HRB 13149<br>
+    USt-IdNr.: DE 302 039 501
+  </p>
+
+  <h2>Inhaltlich verantwortlich</h2>
+  <p>Jungherz GmbH</p>
+
+  <h2>Markenhinweis</h2>
+  <p>StripeJack steht in keiner Verbindung zu Stripe, Inc. oder DATEV eG und ist kein offizielles Produkt dieser Unternehmen. „Stripe“ ist eine Marke der Stripe, Inc., „DATEV“ eine Marke der DATEV eG. Die Nennung dient ausschließlich der Beschreibung der Schnittstellen, die diese Software bedient.</p>
+
+  <h2>Haftung für Inhalte und Links</h2>
+  <p>Die Inhalte dieser Seiten wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Diese Website verlinkt auf externe Angebote (etwa GitHub und npm). Für deren Inhalte sind ausschließlich die jeweiligen Anbieter verantwortlich; zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.</p>
+
+  <h2>Kein Ersatz für steuerliche Beratung</h2>
+  <p>Die auf dieser Website beschriebene Software erzeugt Importdateien für die Finanzbuchführung. Sie ersetzt keine steuerliche Beratung. Die Prüfung der erzeugten Buchungen obliegt dem Anwender und seiner steuerlichen Vertretung.</p>
+
+  <a class="back" href="/">← Zurück zur Startseite</a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>Ein Werkzeug der <a href="https://www.jungherz.com">Jungherz GmbH</a>.</div>
+      <div class="foot-links">
+        <a href="/">Startseite</a>
+        <a href="/en/">English</a>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><div>© 2026 Jungherz GmbH · MIT-Lizenz</div></div>
+  </div>
+</footer>
+</body>
+</html>

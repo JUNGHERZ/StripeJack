@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StripeJack – Export Stripe transactions to DATEV (EXTF booking batch)</title>
+<meta name="description" content="StripeJack turns a Stripe account into a complete DATEV export: EXTF booking batch, invoice documents as a BEDI archive and a deferred-revenue schedule. Open source, runs locally, no third-party service.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c1a24">
+<meta name="author" content="Jungherz GmbH">
+<link rel="canonical" href="https://stripe-jack.jungherz.com/en/">
+<link rel="alternate" hreflang="de" href="https://stripe-jack.jungherz.com/">
+<link rel="alternate" hreflang="en" href="https://stripe-jack.jungherz.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://stripe-jack.jungherz.com/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StripeJack">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:title" content="StripeJack – Export Stripe transactions to DATEV">
+<meta property="og:description" content="EXTF booking batch, document archive and deferred revenue from a Stripe account. Open source, runs locally.">
+<meta property="og:url" content="https://stripe-jack.jungherz.com/en/">
+<meta property="og:image" content="https://stripe-jack.jungherz.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StripeJack – Export Stripe transactions to DATEV">
+<meta name="twitter:description" content="EXTF booking batch, document archive and deferred revenue from a Stripe account. Open source, runs locally.">
+<meta name="twitter:image" content="https://stripe-jack.jungherz.com/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "StripeJack",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Accounting",
+  "operatingSystem": "Linux, macOS, Windows",
+  "url": "https://stripe-jack.jungherz.com/en/",
+  "downloadUrl": "https://www.npmjs.com/package/@jungherz-de/stripe-jack",
+  "codeRepository": "https://github.com/JUNGHERZ/StripeJack",
+  "license": "https://opensource.org/licenses/MIT",
+  "inLanguage": "en",
+  "description": "StripeJack exports Stripe transactions to DATEV: EXTF booking batches in format 700, invoice documents as a BEDI archive, deferred revenue and revenue reporting per product.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jungherz GmbH",
+    "url": "https://www.jungherz.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I export Stripe transactions to DATEV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "StripeJack reads a period's transactions and invoices through the Stripe API and produces an EXTF booking batch in format 700, a BEDI document archive containing the invoice PDFs, and reports on deferred revenue. The result is a ZIP file that can be uploaded to DATEV Unternehmen online."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does StripeJack support SKR 03 and SKR 04?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every account is configured rather than hard-coded. The guided setup pre-fills them with the conventional values of the chosen chart of accounts; the letter from your tax firm always takes precedence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is payment data sent to a third-party service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. StripeJack runs locally on your own machine or server. Outbound connections go only to the Stripe API and, if explicitly enabled, to your own mail server. There is no telemetry and no service operated by the publisher, so no processing agreement under Art. 28 GDPR is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which permissions does the Stripe key need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read access only. A restricted key covering balance transactions, charges, payouts, customers, invoices, credit notes, prices and account is sufficient; with Stripe Connect also transfers and application fees. Write access is never needed."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/*
+ * StripeJack site styles.
+ *
+ * Inlined into every page rather than linked: these are landing pages, and an external
+ * stylesheet costs a render-blocking round trip on first paint.
+ *
+ * This block is IDENTICAL in index.html, en/index.html, impressum/index.html and
+ * datenschutz/index.html. Change one, change all four.
+ */
+
+:root {
+  /* Jungherz palette: deep navy base, teal gradient, orange accent. Deliberately not
+     Stripe's violet — the tool talks to Stripe but is not a Stripe product. */
+  --navy: #0c1a24;
+  --navy-2: #16334a;
+  --teal: #2e9e8f;
+  --teal-2: #3fb8a6;
+  --orange: #e8841a;
+  --orange-2: #ffa040;
+
+  --bg: #ffffff;
+  --bg-alt: #f5f8fa;
+  --card: #ffffff;
+  --line: #e3e9ee;
+  --text: #12242f;
+  --muted: #5b6b78;
+  --code-bg: #0c1a24;
+  --code-text: #e6edf3;
+  --code-dim: #7d94a6;
+  --shadow: 0 1px 2px rgba(12, 26, 36, .06), 0 8px 24px rgba(12, 26, 36, .06);
+  --radius: 14px;
+  --wrap: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1519;
+    --bg-alt: #111c22;
+    --card: #14212a;
+    --line: #22333d;
+    --text: #e6edf3;
+    --muted: #9db0bd;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+}
+
+/* Cross-document view transitions: the language switch and the legal pages fade instead
+   of flashing white. Browsers without support simply navigate as usual. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .26s;
+  animation-timing-function: ease-in-out;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* An explicit background keeps the transition snapshot from flashing the default white. */
+html { scroll-behavior: smooth; background: var(--bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  .btn:hover { transform: none; }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-size: 17px;
+}
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; font-weight: 750; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); }
+h3 { font-size: 19px; letter-spacing: -.01em; }
+p { color: var(--muted); }
+strong { color: var(--text); font-weight: 650; }
+
+/* ---------- Navigation ---------- */
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  view-transition-name: site-header;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; gap: 20px; padding-block: 13px; }
+.brand {
+  display: flex; align-items: center; gap: 9px;
+  font-weight: 800; font-size: 18px; letter-spacing: -.03em;
+  color: var(--text); text-decoration: none; margin-right: auto;
+}
+.brand svg { flex: none; }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 550; }
+.nav-links a:hover { color: var(--text); }
+.lang { font-variant: small-caps; letter-spacing: .04em; }
+@media (max-width: 760px) { .nav-links .hide-s { display: none; } }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: 10px;
+  font-weight: 650; font-size: 15px; text-decoration: none;
+  border: 1px solid transparent; white-space: nowrap;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--orange); color: #16110a; box-shadow: 0 6px 18px rgba(232, 132, 26, .28); }
+.btn-primary:hover { background: var(--orange-2); }
+.btn-ghost { border-color: rgba(255, 255, 255, .28); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, .1); }
+.btn-quiet { border-color: var(--line); color: var(--text); background: var(--card); }
+.btn-quiet:hover { border-color: var(--muted); }
+
+/* ---------- Hero ---------- */
+
+header {
+  background:
+    radial-gradient(1100px 520px at 78% -12%, rgba(63, 184, 166, .38), transparent 62%),
+    radial-gradient(760px 420px at 8% 0%, rgba(232, 132, 26, .20), transparent 58%),
+    linear-gradient(158deg, var(--navy) 0%, var(--navy-2) 58%, #1b4c5e 100%);
+  color: #fff;
+  padding: 84px 0 96px;
+  position: relative; overflow: hidden;
+}
+/* Fine grid, the way infrastructure products tend to signal precision. */
+header::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .7), transparent 72%);
+}
+header .wrap { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px;
+  padding: 6px 14px; margin-bottom: 26px;
+}
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-2); }
+header h1 { font-size: clamp(34px, 5.4vw, 56px); max-width: 17ch; margin-bottom: 22px; }
+header h1 .grad {
+  background: linear-gradient(96deg, var(--teal-2), #8fe3d3 55%, var(--orange-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede { font-size: clamp(17px, 2vw, 20px); color: rgba(255, 255, 255, .82); max-width: 62ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-note { margin-top: 22px; font-size: 14px; color: rgba(255, 255, 255, .6); }
+.hero-note a { color: rgba(255, 255, 255, .85); }
+
+.terminal {
+  margin-top: 38px; max-width: 640px;
+  background: var(--code-bg); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 12px; overflow: hidden;
+}
+/* Inside the hero the panel is translucent so the gradient shows through; on a light
+   section it needs to be solid, otherwise the chrome washes out. */
+header .terminal { background: rgba(4, 12, 18, .62); backdrop-filter: blur(4px); }
+.terminal .bar { display: flex; gap: 6px; padding: 11px 14px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.terminal .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .2); }
+.terminal pre {
+  padding: 16px 18px; overflow-x: auto;
+  font: 14px/1.75 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--code-text);
+}
+.terminal .p { color: var(--teal-2); }
+.terminal .c { color: var(--code-dim); }
+
+/* ---------- Sections ---------- */
+
+section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+section.alt { background: var(--bg-alt); }
+.kicker {
+  font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 14px;
+}
+.section-head { max-width: 68ch; margin-bottom: 46px; }
+.section-head p { margin-top: 16px; font-size: 18px; }
+
+.prose > p + p { margin-top: 18px; }
+.prose { max-width: 68ch; }
+
+/* ---------- Cards ---------- */
+
+.grid { display: grid; gap: 20px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; box-shadow: var(--shadow);
+}
+.card h3 { margin-bottom: 10px; }
+.card p { font-size: 15.5px; }
+.icon {
+  width: 40px; height: 40px; border-radius: 10px; margin-bottom: 18px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, rgba(46, 158, 143, .16), rgba(232, 132, 26, .14));
+  color: var(--teal);
+}
+@media (prefers-color-scheme: dark) { .icon { color: var(--teal-2); } }
+
+/* ---------- Numbered steps ---------- */
+
+.steps { counter-reset: step; }
+.step { position: relative; padding-left: 60px; }
+.step::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: #fff; font-weight: 700; font-size: 16px;
+}
+@media (prefers-color-scheme: dark) { .step::before { background: var(--teal); color: #06231f; } }
+.step h3 { margin-bottom: 8px; }
+.step pre { margin-top: 14px; }
+
+/* ---------- Code ---------- */
+
+pre.code {
+  background: var(--code-bg); color: var(--code-text);
+  border-radius: 11px; padding: 16px 18px; overflow-x: auto;
+  font: 14px/1.7 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+pre.code .p { color: var(--teal-2); }
+pre.code .c { color: var(--code-dim); }
+code.inline {
+  background: var(--bg-alt); border: 1px solid var(--line); border-radius: 5px;
+  padding: 1px 6px; font: 90%/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text);
+}
+
+/* ---------- File tree ---------- */
+
+.tree {
+  background: var(--code-bg); color: var(--code-text); border-radius: var(--radius);
+  padding: 24px 26px; overflow-x: auto; white-space: pre;
+  font: 14px/2 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+.tree .name { color: #fff; }
+.tree .desc { color: var(--code-dim); }
+.tree .zip { color: var(--orange-2); }
+
+/* ---------- Facts ---------- */
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 42px; }
+.fact { border-left: 3px solid var(--teal); padding-left: 18px; }
+.fact b { display: block; font-size: 27px; letter-spacing: -.02em; }
+.fact span { font-size: 14.5px; color: var(--muted); }
+
+/* ---------- Checklist ---------- */
+
+.check { list-style: none; display: grid; gap: 13px; }
+.check li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 16px; }
+.check svg { flex: none; margin-top: 4px; color: var(--teal); }
+
+/* ---------- Footer ---------- */
+
+footer { background: var(--navy); color: rgba(255, 255, 255, .68); padding: 56px 0 40px; font-size: 15px; }
+footer a { color: rgba(255, 255, 255, .86); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.foot-top { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-start; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.foot-bottom {
+  margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .13);
+  font-size: 13.5px; color: rgba(255, 255, 255, .5); display: grid; gap: 8px;
+}
+
+/* ---------- Legal pages ---------- */
+
+.legal { padding: 64px 0 80px; max-width: 74ch; }
+.legal h1 { font-size: 34px; margin-bottom: 32px; }
+.legal h2 { font-size: 20px; margin: 34px 0 10px; }
+.legal p, .legal li { color: var(--muted); }
+.legal ul { margin-left: 20px; }
+.legal .back { display: inline-block; margin-top: 44px; color: var(--teal); text-decoration: none; font-weight: 600; }
+.legal address { font-style: normal; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/en/">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect width="26" height="26" rx="7" fill="url(#lg)"/><path d="M8 9.5h9M8 13h9M8 16.5h5.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="26" y2="26"><stop stop-color="#16334a"/><stop offset=".55" stop-color="#2e9e8f"/><stop offset="1" stop-color="#e8841a"/></linearGradient></defs></svg>
+      StripeJack
+    </a>
+    <div class="nav-links">
+      <a class="hide-s" href="#problem">Problem</a>
+      <a class="hide-s" href="#output">Output</a>
+      <a class="hide-s" href="#privacy">Privacy</a>
+      <a href="https://github.com/JUNGHERZ/StripeJack">GitHub</a>
+      <a class="lang" href="/" hreflang="de">DE</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Open Source · MIT · Jungherz GmbH</span>
+    <h1>Stripe revenue into <span class="grad">DATEV</span> — in one command.</h1>
+    <p class="lede">StripeJack turns a Stripe account into the package German bookkeeping expects: an EXTF booking batch, the invoice PDFs as a BEDI document archive, and a deferred-revenue schedule for subscriptions. It runs on your own machine — no intermediary service, no sign-up, no third party that gets to see your payment data.</p>
+
+    <div class="terminal">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <pre><span class="c"># Set up, then export the last completed month</span>
+<span class="p">$</span> npx @jungherz-de/stripe-jack init
+<span class="p">$</span> npx @jungherz-de/stripe-jack export
+
+<span class="c">→ out/DATEV_Stripe_…_2026-07.zip  (58 transactions, 7 documents)</span></pre>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://github.com/JUNGHERZ/StripeJack">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        Source on GitHub
+      </a>
+      <a class="btn btn-ghost" href="https://www.npmjs.com/package/@jungherz-de/stripe-jack">Package on npm</a>
+      <a class="btn btn-ghost" href="https://github.com/JUNGHERZ/StripeJack#readme">Documentation</a>
+    </div>
+
+    <p class="hero-note">Node.js 20 or newer · MIT licence · SKR 03 and SKR 04 · runs as a cron job</p>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">The problem</div>
+      <h2>Stripe knows nothing about debtors. DATEV knows nothing about Stripe.</h2>
+    </div>
+    <div class="prose">
+      <p>Anyone taking payments through Stripe while keeping books in Germany knows the monthly chore. Stripe credits the amount <strong>net of fees</strong>, but the invoice is for the gross. The payout lands in the bank account days later and bundles several payments together. Subscriptions run across month boundaries and have to be deferred. And depending on where the customer sits and whether they hold a VAT identification number, the revenue belongs on a different account.</p>
+      <p>A CSV export from the Stripe dashboard solves none of that. It knows neither receivable accounts nor posting keys, attaches no documents, and has no notion of money in transit or deferred revenue. What DATEV expects is an <strong>EXTF booking batch</strong> in format 700 — field by field, with document dates, debit/credit markers and linked documents.</p>
+      <p>StripeJack closes exactly that gap. It reads a period's transactions and invoices from the Stripe API, turns them into complete booking records, and attaches the invoice PDFs as documents. One command, one archive, ready to upload to DATEV Unternehmen online.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>1 command</b><span>instead of an hour of manual work a month</span></div>
+      <div class="fact"><b>EXTF 700</b><span>the booking batch DATEV expects</span></div>
+      <div class="fact"><b>SKR 03/04</b><span>both charts of accounts, fully configurable</span></div>
+      <div class="fact"><b>0 services</b><span>nobody sits between you and Stripe</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="output" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">The output</div>
+      <h2>An archive your tax firm accepts as is.</h2>
+      <p>One ZIP per account and period — plus a manifest with counts, totals and checksums as a record of what was delivered.</p>
+    </div>
+
+    <div class="tree">
+<span class="zip">DATEV_Stripe_…_2026-07.zip</span>
+├── <span class="name">EXTF_Stripe_Zahlungen_….csv</span>     <span class="desc">booking batch: payments, fees, payouts</span>
+├── <span class="name">EXTF_Stripe_Rechnungen_….csv</span>    <span class="desc">booking batch: invoices and credit notes</span>
+├── <span class="name">Stripe_PRAP_….xlsx</span>              <span class="desc">deferred revenue per subscription invoice</span>
+├── <span class="name">Income_By_Product_….xlsx</span>        <span class="desc">net revenue per product — weekly, monthly, yearly</span>
+└── <span class="name">documents.zip</span>                   <span class="desc">invoice PDFs + BEDI index</span>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:34px">
+      <div class="card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+        <h3>Complete booking records</h3>
+        <p>Payments clear receivables, fees become an expense, payouts move through a money-in-transit account. Refunds reverse the same account pair, so tax automation on the revenue accounts keeps working.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></div>
+        <h3>Documents included</h3>
+        <p>The invoice PDFs ship as a BEDI archive and are linked to their booking through <code class="inline">Beleglink</code>. A payment settling an invoice from an earlier month still finds its document.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>VAT derived, not configured</h3>
+        <p>Domestic standard and reduced rates, intra-community reverse charge, One-Stop-Shop, third countries — all follow from the customer's country, their VAT id and the rate that was actually charged.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it goes</div>
+      <h2>Set up, export, upload.</h2>
+    </div>
+
+    <div class="grid grid-3 steps">
+      <div class="step">
+        <h3>Set up once</h3>
+        <p>The guided prompt asks for your Stripe key and the numbers from your tax firm, then defaults every account from the chart of accounts you pick. It validates before writing.</p>
+        <pre class="code"><span class="p">$</span> stripe-jack init</pre>
+      </div>
+      <div class="step">
+        <h3>Export monthly</h3>
+        <p>With no arguments StripeJack takes the last completed month — exactly what a cron job needs. Periods can be given explicitly.</p>
+        <pre class="code"><span class="p">$</span> stripe-jack export
+<span class="p">$</span> stripe-jack export --month 2026-07</pre>
+      </div>
+      <div class="step">
+        <h3>Upload to DATEV</h3>
+        <p>The archive waits in your output directory, ready for DATEV Unternehmen online. If you prefer, StripeJack mails it to your tax firm.</p>
+        <pre class="code"><span class="c"># optional, off by default</span>
+MAIL_ENABLED=true</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">With AI assistants</div>
+      <h2>Drivable by Claude Code — without reading the docs.</h2>
+      <p>The package ships a <code class="inline">SKILL.md</code>: a machine-readable guide that teaches agents like Claude Code the commands, what the exit codes mean, and the order in which to set things up.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div>
+        <div class="prose">
+          <p>In practice that means you describe what you want in plain language instead of assembling account numbers in a <code class="inline">.env</code>. The assistant first checks whether any configuration exists at all, then asks for the values it cannot guess — consultant number, client number, chart of accounts — and knows which account numbers belong to SKR 03 and SKR 04.</p>
+          <p>It also knows where care is needed: that a receivable account must sit between 10000 and 69999, because otherwise DATEV books it as a general-ledger account and every payment silently loses its customer. And that when in doubt, the suspense account is the right answer — never a plausible guess.</p>
+          <p>None of this requires an assistant: <code class="inline">stripe-jack init</code> performs the same setup on its own.</p>
+        </div>
+      </div>
+      <div>
+        <div class="terminal" style="margin-top:0;max-width:none">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <pre><span class="c">You</span>
+Set up StripeJack for my Stripe account
+and export last month.
+
+<span class="c">Claude Code</span>
+Checking the configuration first …
+<span class="p">$</span> stripe-jack accounts
+<span class="c">→ no .env found</span>
+
+I need three values from the letter of
+your tax firm:
+  1. Beraternummer (consultant number)
+  2. Mandantennummer (client number)
+  3. Chart of accounts — SKR 03 or 04?</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Confidence</div>
+      <h2>Why you can trust the figures.</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="prose">
+        <p>StripeJack was not guessed from the format specification. It is verified against a <strong>real, DATEV-accepted export</strong> of the same month — field by field, line by line. That comparison runs as an automated test on every change and is reproducible from the repository.</p>
+        <p>The built-in <code class="inline">stripe-jack verify</code> does the same with your own data: it produces the export for a month and holds it against an existing reference file. If you are migrating from another tool, you see before the switch whether anything changes.</p>
+      </div>
+      <div>
+        <ul class="check">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>Never guesses.</strong> Anything that cannot be classified with confidence goes to the suspense account — with a warning in the log and the manifest.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>Nothing falls through.</strong> Even transaction types it has never seen are booked rather than skipped.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>Audit trail.</strong> Every archive comes with a manifest listing period, counts, totals and SHA-256 checksums.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>Repeatable.</strong> An already exported period is not silently overwritten, and concurrent runs lock each other out.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>Open to inspection.</strong> Every booking rule exists as source code and as documentation in the repository.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Privacy</div>
+      <h2>Payment data stays between you, Stripe and your tax firm.</h2>
+      <p>StripeJack is a tool, not a service. There is nothing to sign up for, and no server of ours that ever sees anything.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="prose">
+        <p>An export carries personal data: customer names, addresses, invoice amounts and the documents themselves. With a SaaS product for the same job, that data additionally flows through a third party's systems — with everything that entails: a processing agreement under Art. 28 GDPR, an entry in your record of processing activities, an assessment of the server location.</p>
+        <p>Because StripeJack runs locally, <strong>all of that falls away</strong>. The parties involved are your own company, Stripe — which already holds the data — and the tax firm you hand your bookkeeping to anyway. No additional provider is introduced.</p>
+      </div>
+      <div>
+        <ul class="check">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>Two outbound connections</strong>, both from your own machine: to the Stripe API and — only when explicitly switched on — to your own mail server.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>No telemetry</strong>, no usage reporting, no update check. Verifiable in the open source.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>Read-only access.</strong> A restricted Stripe key with read permissions is enough; the tool never writes.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span><strong>No data retention.</strong> Nothing is stored beyond the archive in your own output directory — no database, no cache.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Get started</div>
+      <h2>Install it and export last month.</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div>
+        <pre class="code"><span class="c"># install globally</span>
+<span class="p">$</span> npm install -g @jungherz-de/stripe-jack
+
+<span class="c"># or try it without installing</span>
+<span class="p">$</span> npx @jungherz-de/stripe-jack export --month 2026-07 --dry-run</pre>
+        <p style="margin-top:20px;font-size:15.5px">Requires Node.js 20 or newer. <code class="inline">--dry-run</code> fetches the same data as a real run but writes nothing — a good way to check the permissions on your Stripe key.</p>
+      </div>
+      <div class="card">
+        <h3>Read on</h3>
+        <p style="margin-bottom:16px">The full documentation lives in the repository. It is written in German, because the domain is.</p>
+        <ul class="check">
+          <li><a href="https://github.com/JUNGHERZ/StripeJack/blob/main/docs/configuration.md">Configuration and minimal Stripe permissions</a></li>
+          <li><a href="https://github.com/JUNGHERZ/StripeJack/blob/main/docs/booking-rules.md">Booking rules and revenue-account logic</a></li>
+          <li><a href="https://github.com/JUNGHERZ/StripeJack/blob/main/docs/datev-format.md">The DATEV export format in detail</a></li>
+          <li><a href="https://github.com/JUNGHERZ/StripeJack/blob/main/docs/cron.md">Unattended operation via cron or systemd</a></li>
+          <li><a href="https://github.com/JUNGHERZ/StripeJack/blob/main/docs/datenschutz.md">Privacy and self-hosting</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div style="font-weight:800;font-size:17px;color:#fff;letter-spacing:-.02em">StripeJack</div>
+        <div style="margin-top:6px">Stripe revenue into DATEV. A tool by <a href="https://www.jungherz.com">Jungherz GmbH</a>.</div>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/JUNGHERZ/StripeJack">GitHub</a>
+        <a href="https://www.npmjs.com/package/@jungherz-de/stripe-jack">npm</a>
+        <a href="/" hreflang="de">Deutsch</a>
+        <a href="/impressum/">Imprint</a>
+        <a href="/datenschutz/">Privacy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>StripeJack is not affiliated with Stripe, Inc. or DATEV eG and is not an official product of either. "Stripe" and "DATEV" are trademarks of their respective owners.</div>
+      <div>This page is not tax advice. Verifying the resulting bookings remains your and your tax advisor's responsibility.</div>
+      <div>© 2026 Jungherz GmbH · MIT licence</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

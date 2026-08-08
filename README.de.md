@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <a href="https://stripe-jack.jungherz.com/">stripe-jack.jungherz.com</a>
+</p>
+
+<p align="center">
   <strong>Stripe-Transaktionen nach DATEV exportieren.</strong><br>
   EXTF-Buchungsstapel · BEDI-Belegarchiv · Rechnungsabgrenzung · cronfähig · mehrkontenfähig
 </p>

@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <a href="https://stripe-jack.jungherz.com/en/">stripe-jack.jungherz.com</a>
+</p>
+
+<p align="center">
   <strong>Export Stripe transactions to DATEV.</strong><br>
   EXTF booking batches · BEDI document archive · deferred revenue · cron-ready · multi-account
 </p>
