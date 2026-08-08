@@ -6,13 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Added
+## [1.0.0] - 2026-08-08
 
-- Project website at https://stripe-jack.jungherz.com, in German and English, deployed from `site/` to GitHub Pages.
-
-## [0.1.0] - 2026-08-08
-
-Initial release.
+First public release.
 
 ### Added
 
@@ -30,7 +26,8 @@ Initial release.
 - Per-run manifest with counts, totals and SHA-256 checksums.
 - Locking, idempotent output, structured logging with secret redaction, and documented exit codes for unattended runs.
 - `compat` profile following the conventions of older export tools, for a seamless switch-over month. See `docs/compatibility.md`.
+- Project website at https://stripe-jack.jungherz.com, in German and English.
 - `stripe-jack init` for a guided setup: asks for the values that cannot be guessed, defaults the rest from the chosen chart of accounts (SKR 03 or 04), and validates before writing.
 
-[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/JUNGHERZ/StripeJack/releases/tag/v0.1.0
+[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JUNGHERZ/StripeJack/releases/tag/v1.0.0
