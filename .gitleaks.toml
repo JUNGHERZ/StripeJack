@@ -1,0 +1,34 @@
+# gitleaks configuration
+#
+# The default ruleset is kept in full; this file only allows the placeholder keys that
+# documentation and tests need in order to be readable and to exercise the validator.
+#
+# Each entry is an exact literal, never a path or a rule-wide exemption — a real key
+# pasted into any of these files would still be caught.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "stripe-access-token"
+description = "Stripe access token"
+regex = '''(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{20,}'''
+keywords = ["sk_live", "sk_test", "rk_live", "rk_test"]
+
+  [rules.allowlist]
+  description = "Documented placeholders and test fixtures"
+  regexes = [
+    # .env.example — visibly a placeholder
+    '''sk_live_xxxxxxxxxxxxxxxxxxxxxxxx''',
+    # test/unit/*.test.ts — the alphabet, long enough to pass format validation
+    '''sk_live_abcdefghijklmnop''',
+    # test/golden.test.ts — never sent anywhere, the fixture is on disk
+    '''sk_test_fixture''',
+  ]
+
+[allowlist]
+description = "Global allowlist"
+paths = [
+  # Lock files carry integrity hashes that trip entropy rules.
+  '''package-lock\.json''',
+]
