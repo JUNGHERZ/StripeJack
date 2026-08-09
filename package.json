@@ -1,7 +1,7 @@
 {
   "name": "@jungherz-de/stripe-jack",
-  "version": "1.0.0",
-  "description": "Export Stripe transactions to DATEV (EXTF Buchungsstapel, BEDI documents, PRAP) \u2014 German accounting, cron-ready.",
+  "version": "1.1.0",
+  "description": "Export Stripe transactions to DATEV (EXTF Buchungsstapel, BEDI documents, PRAP) — German accounting, cron-ready.",
   "type": "module",
   "bin": {
     "stripe-jack": "dist/cli.js"
