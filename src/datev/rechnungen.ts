@@ -38,13 +38,17 @@ export interface MappedInvoices {
 }
 
 /**
- * Invoice statuses that represent a finalised document. Drafts carry no legal number and
- * voided invoices never became receivables, so neither is booked.
+ * Invoice statuses that represent a finalised document.
+ *
+ * A draft carries no legal number and is not booked. A voided invoice is: finalising it
+ * consumed a number, and the sequence has to stay gapless, so the invoice is booked and
+ * immediately reversed. Only the reversal makes the receivable disappear again.
  */
 const BOOKABLE_STATUSES: ReadonlySet<Stripe.Invoice.Status> = new Set([
   'open',
   'paid',
   'uncollectible',
+  'void',
 ]);
 
 export function mapInvoices(
@@ -62,9 +66,20 @@ export function mapInvoices(
     if (mapped.row) rows.push(mapped.row);
     warnings.push(...mapped.warnings);
     if (invoice.id && mapped.revenue) revenueAccounts.set(invoice.id, mapped.revenue);
+
+    // The reversal follows its invoice directly rather than sorting by date, so the two
+    // rows stay together in the batch.
+    if (invoice.status === 'void' && mapped.row) {
+      rows.push(voidReversal(invoice, mapped.row, context));
+      warnings.push(
+        `Invoice ${invoice.number ?? invoice.id} was voided — booked and reversed to keep the number sequence gapless.`,
+      );
+    }
   }
 
-  for (const note of creditNotes) {
+  // C16: a credit note reduces a receivable that the batch has already booked. Without it
+  // the debtor keeps an open item that no payment will ever clear.
+  for (const note of context.quirks.omitCreditNotes ? [] : creditNotes) {
     const mapped = mapCreditNote(note, context, revenueAccounts);
     if (mapped.row) rows.push(mapped.row);
     warnings.push(...mapped.warnings);
@@ -100,7 +115,9 @@ function mapInvoice(
     Konto: context.accounts.debitor,
     'Gegenkonto (ohne BU-Schlüssel)': revenue.account,
     Belegdatum: formatBelegdatum(fromUnix(invoice.created)),
-    Buchungstext: invoiceText(invoice, country),
+    // C12: the reference export names the merchant's country on every row, whoever the
+    // customer is. A row reading "DE" for an Austrian customer invites the wrong conclusion.
+    Buchungstext: invoiceText(invoice, context.quirks.merchantCountryInText ? context.merchantCountry : country),
     Festschreibung: '0',
     'Zusatzinformation - Art 1': 'Invoice-ID',
     'Zusatzinformation - Inhalt 1': invoice.id ?? '',
@@ -120,6 +137,47 @@ function mapInvoice(
   applyCurrency(row, invoice.total, invoice.currency, invoice.id, context, warnings);
 
   return { row, warnings, revenue };
+}
+
+/**
+ * Cancels a voided invoice, dated at the moment Stripe voided it.
+ *
+ * Two ways lead to the same net effect. Keeping the account pair and flipping Soll to Haben
+ * leaves the revenue account in the position DATEV expects, so its tax automation still
+ * applies and the reversal shows up as a revenue reduction — the same treatment credit notes
+ * get here. Swapping `Konto` and `Gegenkonto` instead (C10) also nets to zero, but moves the
+ * automatic account into the other field.
+ */
+function voidReversal(
+  invoice: Stripe.Invoice,
+  original: BookingRow,
+  context: RechnungenContext,
+): BookingRow {
+  const voidedAt = invoice.status_transitions?.voided_at ?? invoice.created;
+  const swap = context.quirks.reverseVoidBySwappingAccounts;
+
+  const row: BookingRow = {
+    ...original,
+    'Soll-/Haben-Kennzeichen': swap
+      ? original['Soll-/Haben-Kennzeichen']
+      : original['Soll-/Haben-Kennzeichen'] === 'S'
+        ? 'H'
+        : 'S',
+    Konto: swap ? original['Gegenkonto (ohne BU-Schlüssel)']! : original.Konto,
+    'Gegenkonto (ohne BU-Schlüssel)': swap ? original.Konto : original['Gegenkonto (ohne BU-Schlüssel)'],
+    Belegdatum: formatBelegdatum(fromUnix(voidedAt)),
+    // The doubled space is what the reference export writes.
+    Buchungstext: buchungstext(`Storno von ${swap ? ' ' : ''}${original.Buchungstext ?? ''}`),
+  };
+
+  delete row.Fälligkeit;
+
+  const guid = invoice.id
+    ? (context.documentGuids.get(`${invoice.id}#void`) ?? context.documentGuids.get(invoice.id))
+    : undefined;
+  if (guid) row.Beleglink = `BEDI "${guid}"`;
+
+  return row;
 }
 
 function mapCreditNote(

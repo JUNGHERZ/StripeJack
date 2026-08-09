@@ -87,12 +87,35 @@ function rows(workbook: ExcelJS.Workbook, sheet: string, nameColumn: number, amo
 describe('strict aggregation', () => {
   it('keeps price variants apart and counts unpaid invoices', async () => {
     const workbook = await build('strict');
+    // Sorted by description rather than by invoice order, so the same product reads the
+    // same way from one month to the next.
     expect(rows(workbook, 'Monthly', 2, 5)).toEqual([
-      ['Premium (at €90.00 / month)', 90],
       ['Premium (at €55.00 / month)', 55],
       ['Premium (at €65.00 / month)', 65],
       ['Premium (at €840.00 / year)', 840],
+      ['Premium (at €90.00 / month)', 90],
     ]);
+  });
+
+  it('ignores a voided invoice', async () => {
+    const voided = invoice({
+      id: 'in_void',
+      day: 20,
+      description: 'Premium (at €90.00 / month)',
+      amount: 9000,
+      status: 'void',
+    });
+    const buffer = await writeIncomeWorkbook({
+      invoices: [voided],
+      creditNotes: [],
+      prices: new Map(),
+      invoicesById: new Map(),
+      period: PERIOD,
+      quirks: quirksFor('strict'),
+    });
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
+    expect(rows(workbook, 'Monthly', 2, 5)).toEqual([]);
   });
 });
 

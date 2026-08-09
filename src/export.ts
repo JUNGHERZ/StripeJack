@@ -78,7 +78,7 @@ export async function buildExport(input: BuildInput): Promise<ExportResult> {
   }
 
   const bookableInvoices = data.invoices.filter(
-    (invoice) => invoice.status && invoice.status !== 'draft' && invoice.status !== 'void',
+    (invoice) => Boolean(invoice.status) && invoice.status !== 'draft',
   );
 
   const documents = await buildDocuments({
@@ -124,6 +124,7 @@ export async function buildExport(input: BuildInput): Promise<ExportResult> {
     revenueAccounts: invoices.revenueAccounts,
     accounts: account.accounts,
     period,
+    quirks: config.quirks,
   });
   const prapXlsx = await writePrapWorkbook(prapRows);
 

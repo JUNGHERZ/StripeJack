@@ -24,12 +24,30 @@ export interface QuirkFlags {
   omitPaymentBeleglink: boolean;
   /** C5: leave the invoice due date out of the `Fälligkeit` column. */
   omitInvoiceDueDate: boolean;
-  /** C6: debit the fee account even when Stripe refunds a fee. */
-  feeRowsAlwaysDebit: boolean;
+  /** C6: write every payment record on the debit side, whichever way the money moved. */
+  alwaysDebit: boolean;
   /** C7: aggregate income by product id alone, labelled with the first line seen. */
   incomeGroupsByProductId: boolean;
   /** C8: count only paid invoices as income, ignoring finalised but open ones. */
   incomePaidInvoicesOnly: boolean;
+  /** C9: leave transfers to connected accounts out of the batch entirely. */
+  omitConnectTransfers: boolean;
+  /** C10: reverse a voided invoice by swapping the accounts instead of flipping Soll/Haben. */
+  reverseVoidBySwappingAccounts: boolean;
+  /** C11: drop refunds from the batch instead of booking them. */
+  omitRefunds: boolean;
+  /** C12: name the merchant's own country in the posting text, never the customer's. */
+  merchantCountryInText: boolean;
+  /** C13: reduce a deferral that has fully unwound to a single figure in its first month. */
+  collapseClosedDeferrals: boolean;
+  /** C14: count only positive amounts as income, ignoring credits of every kind. */
+  incomeIgnoresCredits: boolean;
+  /** C15: leave the fee of an instant payout unbooked. */
+  omitPayoutFees: boolean;
+  /** C16: leave credit notes out of the invoice batch. */
+  omitCreditNotes: boolean;
+  /** C17: drop a payment that cannot be matched to an invoice instead of booking it. */
+  omitUnmatchedPayments: boolean;
 }
 
 /** Chart-of-accounts settings, taken from the letter of the tax firm. */

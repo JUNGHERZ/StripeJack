@@ -17,7 +17,7 @@ Der Kompatibilitätsmodus ist für den Umstieg gedacht. Wer bisher ein anderes W
 stripe-jack verify --month 2026-07 --profile compat --against referenz-export.zip
 ```
 
-Danach ist `strict` der richtige Modus. Die folgenden acht Schalter sind der ganze Unterschied.
+Danach ist `strict` der richtige Modus. Die folgenden siebzehn Schalter sind der ganze Unterschied. Sie sind aus sechs Referenzexporten zweier Stripe-Konten abgeleitet, von einem einzelnen Monat bis zu einem vollen Geschäftsjahr.
 
 ---
 
@@ -37,11 +37,11 @@ Das entsteht, wenn ein nicht gesetzter Buchungsschlüssel zu Text gemacht wird, 
 
 ## C2 — Erlöskonto nur aus der Rechnungsadresse
 
-**`compat`:** Das Erlöskonto wird ausschließlich aus `invoice.customer_address.country` abgeleitet. Fehlt die Rechnungsadresse, fällt die Rechnung auf das EU-OSS-Konto.
+**`compat`:** Das Land kommt ausschließlich aus `invoice.customer_address.country`. Fehlt die Rechnungsadresse, fällt die Rechnung auf das EU-OSS-Konto. Und es zählt nur eine Steuer, die Stripe selbst eingestuft hat (`standard_rated` oder `reduced_rated`) — bei jeder anderen Einstufung geht die Rechnung aufs Klärungskonto, ebenso jeder Umsatz außerhalb der EU. Reverse Charge wird erkannt.
 
-Das trifft mehr Fälle als man erwartet: Rechnungen aus Checkout oder dem Customer Portal tragen häufig nur eine Lieferadresse, und Kartenzahlungen führen das Land ohnehin am Charge. Eine Inlandsrechnung mit 19 % Umsatzsteuer landet dann auf dem OSS-Konto und erscheint in der Umsatzsteuervoranmeldung als Umsatz im Bestimmungsland.
+Zwei Folgen sind unangenehm. Rechnungen aus Checkout oder dem Customer Portal tragen häufig nur eine Lieferadresse, und Kartenzahlungen führen das Land ohnehin am Charge: eine Inlandsrechnung mit 19 % Umsatzsteuer landet dann auf dem OSS-Konto und erscheint in der Umsatzsteuervoranmeldung als Umsatz im Bestimmungsland. Und ein von Hand gesetzter Steuersatz meldet `not_available`, sodass eine gewöhnliche deutsche Rechnung mit 19 % auf dem Klärungskonto landet, obwohl an ihr nichts unklar ist.
 
-**`strict`:** Ermittlungskette `customer_address` → `customer_shipping.address` → `charge.billing_details.address`, danach der Entscheidungsbaum aus [booking-rules.md](booking-rules.md#erlöskonto-ermittlung). Ist gar kein Land ermittelbar, geht die Rechnung auf das Klärungskonto — nie auf ein geratenes Erlöskonto.
+**`strict`:** Ermittlungskette `customer_address` → `customer_shipping.address` → `charge.billing_details.address`, danach der Entscheidungsbaum aus [booking-rules.md](booking-rules.md#erlöskonto-ermittlung). Der Steuersatz wird aus Betrag und Bemessungsgrundlage gerechnet, gleich wer ihn gesetzt hat. Ist gar kein Land ermittelbar, geht die Rechnung auf das Klärungskonto — nie auf ein geratenes Erlöskonto.
 
 ---
 
@@ -102,6 +102,118 @@ Das ist in sich widersprüchlich: dieselbe Rechnung steht sehr wohl im Buchungss
 **`strict`:** Jede festgeschriebene Rechnung zählt, unabhängig davon, ob sie bereits bezahlt ist. Das entspricht der Soll-Versteuerung und deckt sich mit den übrigen Dateien des Exports.
 
 ---
+
+## C9 — Connect-Transfers fehlen
+
+**`compat`:** Eine Überweisung an ein verbundenes Konto (`transfer`) wird gar nicht gebucht.
+
+Das Geld verlässt das Stripe-Guthaben endgültig. Fehlt die Buchung, ist der Stapel um genau diesen Betrag zu kurz und das Guthabenkonto lässt sich nicht mehr mit Stripe abstimmen — im geprüften Dezember 2025 waren das 124,95 € in einem einzigen Vorgang.
+
+**`strict`:** Gebucht gegen `*_KONTO_TRANSFER`. Ist das Konto nicht gesetzt, geht der Vorgang mit Warnung aufs Klärungskonto — sichtbar statt verschwunden.
+
+---
+
+## C10 — Storno durch Kontentausch
+
+**`compat`:** Eine stornierte Rechnung wird zweimal gebucht: die Rechnung selbst, direkt gefolgt vom Storno zum Datum der Stornierung. Der Storno tauscht `Konto` und `Gegenkonto` und bleibt im Soll:
+
+```
+107,10;"S";…;10003;4401;…;1012;"RE2026XX-0148";…;"R.Nr. RE2026XX-0148 - DE - Musterhaus"
+107,10;"S";…;4401;10003;…;1112;"RE2026XX-0148";…;"Storno von  R.Nr. RE2026XX-0148 - DE - Musterhaus"
+```
+
+Beachte das doppelte Leerzeichen nach „Storno von".
+
+**`strict`:** Gleiches Kontenpaar, `S` wird zu `H`. Das Erlöskonto bleibt damit in der Position, in der DATEV seine Steuerautomatik erwartet, und der Storno erscheint als Erlösminderung — dieselbe Behandlung wie bei einer Gutschrift.
+
+Dass die Rechnung überhaupt gebucht wird, ist in beiden Profilen gleich und beabsichtigt: mit dem Festschreiben ist die Nummer vergeben, und der Nummernkreis muss lückenlos bleiben.
+
+---
+
+## C11 — Erstattungen fehlen
+
+**`compat`:** Rückerstattungen an Kunden werden nicht gebucht.
+
+In den geprüften Referenzdateien taucht keine einzige auf — auch nicht die 445,42 € vom 3. März 2025. Erlös und Stripe-Guthaben sind dadurch beide zu hoch ausgewiesen.
+
+**`strict`:** Die Erstattung kehrt die ursprüngliche Zahlung um.
+
+---
+
+## C12 — Immer das eigene Land im Buchungstext
+
+**`compat`:** Im Buchungstext einer Rechnung steht stets das Land des Mandanten, nie das des Kunden:
+
+```
+R.Nr. RE2026XX-0138 - DE - Reinhard Riedler     ← Kunde sitzt in Österreich
+R.Nr. RE2026XX-0101 - DE - Thomas Lingg Anstalt ← Kunde sitzt in Liechtenstein
+```
+
+Über fünf Referenzdateien hinweg lautet der Ländercode in **allen 155 Rechnungszeilen** `DE`. Wer den Stapel liest, hält jeden Auslandsumsatz für einen Inlandsumsatz — das Erlöskonto sagt zwar etwas anderes, der Text widerspricht ihm aber.
+
+**`strict`:** Das ermittelte Kundenland.
+
+---
+
+## C13 — Abgelaufene Abgrenzungen zusammengefasst
+
+**`compat`:** Endet die Laufzeit einer Rechnung noch innerhalb des Exportzeitraums, zeigt `Stripe_PRAP.xlsx` keine Monatsverteilung mehr, sondern eine einzige Zahl im Rechnungsmonat: den Betrag, der damals abzugrenzen war. `Rest` ist 0.
+
+Das fällt nur bei mehrmonatigen Exporten auf. Bei einem Monatsexport endet die Laufzeit immer erst im Folgemonat, sodass dieser Fall nicht eintritt.
+
+**`strict`:** Die Monatsverteilung bleibt stehen. In einer Jahresübersicht ist damit weiterhin ablesbar, in welchem Monat der Erlös realisiert wurde.
+
+---
+
+## C14 — Erlösauswertung ohne Gutschriften
+
+**`compat`:** `Income_By_Product.xlsx` zählt ausschließlich positive Beträge. Gutschriften fallen heraus, ebenso die negativen Positionen, die Stripe bei einem Tarifwechsel für die nicht genutzte Zeit erzeugt.
+
+Im geprüften Jahr 2024 waren das 415,46 € bei einem einzigen Produkt — die Auswertung weist mehr Erlös aus, als der Buchungsstapel und die Rechnungen hergeben.
+
+**`strict`:** Gutschriften und Minderungen werden abgezogen.
+
+---
+
+## C15 — Gebühr der Sofortauszahlung nicht gebucht
+
+**`compat`:** Bei einer Sofortauszahlung wird nur der Betrag gebucht, der auf dem Bankkonto ankommt. Die Gebühr, die Stripe für die vorzeitige Auszahlung einbehält, erscheint nirgends.
+
+Eine solche Auszahlung meldet Stripe mit `amount` = 507,78 €, `fee` = 5,08 € und `net` = 512,86 €. Aus dem Guthaben gehen 512,86 € ab, auf dem Bankkonto kommen 507,78 € an. Bleibt die Gebühr ungebucht, ist das Guthabenkonto dauerhaft zu hoch.
+
+**`strict`:** Zwei Zeilen — der Auszahlungsbetrag aufs Geldtransitkonto, die Gebühr aufs Gebührenkonto. Beide Seiten stimmen dann.
+
+---
+
+## C16 — Gutschriften fehlen im Stapel
+
+**`compat`:** Gutschriften werden weder gebucht noch ins Belegarchiv gelegt.
+
+Eine Gutschrift mindert eine Forderung, die der Stapel bereits gebucht hat. Fehlt sie, bleibt beim Debitor ein offener Posten stehen, den nie eine Zahlung ausgleicht.
+
+**`strict`:** Gebucht als Umkehr des ursprünglichen Kontenpaars, mit Beleg.
+
+---
+
+## C17 — Zahlungen ohne Rechnungsbezug fehlen
+
+**`compat`:** Lässt sich zu einer Zahlung keine Rechnung finden, wird sie samt Gebührenzeile weggelassen.
+
+Das Geld ist trotzdem im Stripe-Guthaben eingegangen. Ohne die Buchung fehlt es im Stapel, und die Abstimmung geht nicht auf.
+
+**`strict`:** Die Zahlung wird gegen das Klärungskonto gebucht und in den Warnungen genannt — dort lässt sie sich zuordnen.
+
+---
+
+## Nicht schaltbar: was `strict` grundsätzlich anders macht
+
+Drei Punkte sind keine Profilschalter, weil das Altverhalten nachweislich falsch ist und niemand es reproduzieren will:
+
+**Stornierte Rechnungen werden gebucht.** Früher fielen sie ganz heraus, was eine Lücke im Nummernkreis hinterließ.
+
+**Der Startmonat einer Abgrenzung zählt seine echten Tage.** Eine Laufzeit ab dem 25. Februar umfasst 27 Tage, nicht 29 — der Februar kann keine Tage beisteuern, die er nicht hat. Bei allen anderen Monaten ändert sich dadurch nichts.
+
+**Nullbeträge.** Eine Rücklagenbewegung über 0,00 € wird übersprungen; eine Auszahlung über 0,00 € bleibt stehen, weil sie einen tatsächlichen Auszahlungslauf dokumentiert.
 
 ## Der Kontenrahmen ist kein Schalter
 

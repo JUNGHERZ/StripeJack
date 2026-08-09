@@ -49,16 +49,26 @@ describe('monthly allocation', () => {
     expect([...allocation.keys()].at(-1)).toBe('07.2027');
   });
 
-  it('skips a leading month the term does not actually reach into', () => {
+  it('lists the invoice month even when it earns nothing', () => {
     // Invoiced on the 30th: no chargeable day is left in that month under 30-day months.
+    // The month is still part of the term and appears with a zero — the reference export
+    // writes 0,00000 there, while a month outside the term gets a plain 0.
     const allocation = allocate(300, new Date('2026-07-30T00:00:00Z'), new Date('2026-08-30T00:00:00Z'), 1);
-    expect(allocation.has('07.2026')).toBe(false);
+    expect(allocation.get('07.2026')).toBe(0);
     // The daily rate is rounded to five decimals before it is multiplied out, so the sum
     // drifts from the net by a fraction of a cent. The reference export behaves the same
     // way — its 149 EUR row lists 128,44828 as the remainder but 128,44825 for August.
     expect(allocation.get('08.2026')).toBeCloseTo(300, 3);
   });
 });
+
+  it('counts the days February actually has in the invoice month', () => {
+    // 25 February to 25 March spans 3 + 24 = 27 chargeable days, not 29: the invoice month
+    // cannot contribute days it does not have. The daily rate follows from that.
+    const allocation = allocate(89, new Date('2025-02-25T00:00:00Z'), new Date('2025-03-25T00:00:00Z'), 1);
+    expect(allocation.get('02.2025')).toBeCloseTo(3 * 3.2963, 4);
+    expect(allocation.get('03.2025')).toBeCloseTo(79.1112, 4);
+  });
 
 describe('formatSheetMonth', () => {
   it('is MM.YYYY', () => {

@@ -39,5 +39,7 @@ const CONTROL_CHARS = /[\u0000-\u001f\u007f]/g;
  * by the writer, so both survive the round trip. Newlines would not, which is why they go.
  */
 export function sanitize(value: string): string {
-  return value.replace(CONTROL_CHARS, ' ').replace(/\s+/g, ' ').trim();
+  // Runs of spaces are left as they are: they occur inside customer names, and collapsing
+  // them would silently change what the document says.
+  return value.replace(CONTROL_CHARS, ' ').trim();
 }

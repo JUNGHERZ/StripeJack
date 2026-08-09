@@ -76,9 +76,21 @@ export async function buildDocuments(input: BediInput): Promise<BediResult> {
       keyword: invoice.number ?? invoice.id,
       linkable: true,
     });
+
+    // A voided invoice is booked twice, once as the invoice and once as its reversal. C3
+    // gives the second booking its own copy of the same PDF; otherwise both share one.
+    if (invoice.status === 'void' && quirks.duplicateInvoiceDocuments) {
+      sources.push({
+        objectId: `${invoice.id}#void`,
+        url: invoice.invoice_pdf,
+        keyword: invoice.number ?? invoice.id,
+        linkable: true,
+      });
+    }
   }
 
-  for (const note of creditNotes) {
+  // C16 leaves credit notes out of the batch; their documents go with them.
+  for (const note of quirks.omitCreditNotes ? [] : creditNotes) {
     if (!note.pdf) {
       warnings.push(`Credit note ${note.number} has no PDF — no document attached.`);
       continue;

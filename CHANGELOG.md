@@ -8,19 +8,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [1.1.0] - 2026-08-09
 
-Verified against a second Stripe account and its reference export. Every finding below came out of that comparison, which now reports no differences for either account.
+Derived from six reference archives across two Stripe accounts — single months, ten months and a full financial year. Four of the six now reproduce exactly; the remainder is described at the end.
 
 ### Fixed
 
-- PRAP sheet: a value with fewer than five decimals is padded rather than trimmed (`83,79310`, not `83,7931`), and months outside an invoice's term carry a zero instead of an empty cell. Both match the reference format; only whole numbers stay without decimals.
+- The first month of a deferral counts the days its calendar month actually has, capped at 30. A term starting 25 February spans 27 days, not 29, and the daily rate follows from that. No other month is affected.
+- An instant payout is split into two records: the amount reaching the bank goes to money-in-transit, the fee Stripe keeps goes to the fee account. Booking `net` against money-in-transit carried the fee into an account that has to reconcile against the bank statement.
+- A voided invoice is booked and immediately reversed instead of being dropped, so the invoice number sequence stays gapless. It stays out of the deferral sheet and the income report, having earned nothing.
+- `advance` and `advance_funding` records belonging to a payout are skipped: they move the same money from pending to available and back, and only the payout is a real movement. Stripe Capital financing uses the same two types but a different source object and still goes to the suspense account with a warning.
+- A reserve hold and its release, which Stripe reports as adjustments over 0,00, no longer produce a booking and a warning.
+- The deferral sheet formats its columns as the reference does: `Netto` drops trailing zeros while an amount keeps five decimals, so one row can read `29` next to `29,00000`. Months outside a term carry a plain zero, the invoice month is listed even when it earns nothing.
+- `sanitize()` no longer collapses runs of spaces. They occur inside customer names, and collapsing them changed what the document said.
+- Income rows are sorted by product name, so the same product reads the same from one month to the next.
 - `src/reports/income-by-product.ts` carried two raw NUL bytes as key separators instead of the escape sequence. They worked at runtime but made the file binary to some tooling.
 
 ### Added
 
-- `*_DATEV_WJ_BEGINN` accepts a full `YYYYMMDD` alongside `DDMM`. `DDMM` still pairs with the year of the exported period; a full date is written to header field 13 unchanged, which is needed when a reference export pins its fiscal year.
-- C6: a refunded fee (Stripe credits one back as a positive amount) is booked to the credit side of the fee account under `strict`, lowering the expense. `compat` debits it like any other fee, which raises the expense by twice the refund.
-- C7: `Income_By_Product.xlsx` groups by description and product id under `strict`, keeping price variants of one product apart. `compat` groups by product id alone and labels the row with the first description it sees.
-- C8: an invoice that is finalised but unpaid counts as income under `strict`, matching the booking batch and the deferral sheet. `compat` counts only paid invoices.
+- `*_DATEV_WJ_BEGINN` accepts a full `YYYYMMDD` alongside `DDMM`. `DDMM` still pairs with the year of the exported period; a full date reaches header field 13 unchanged, which is needed when a reference export pins its fiscal year.
+- `verify` accepts `--from` / `--to`. A reference archive does not always cover the period its file name suggests — read fields 15 and 16 of its header line.
+- Twelve further compatibility switches, C6 to C17, each documented with what it costs to get it wrong: every payment written on the debit side whichever way the money moved, income aggregated by product id, income counting only paid invoices, Connect transfers omitted, reversals by swapping accounts instead of flipping Soll/Haben, refunds omitted, the merchant's own country in every posting text, closed deferrals collapsed to a single figure, income ignoring credits, unbooked instant-payout fees, credit notes omitted, and payments without an invoice dropped. See `docs/compatibility.md`.
+- The compatibility revenue-account path now models the predecessor properly: it recognises reverse charge, and it requires a tax rate Stripe classified itself — a manually applied rate reports `not_available` and lands on the suspense account, as does any sale outside the EU.
+
+### Known deviations
+
+Two of the six archives still differ, both year-to-date exports and both only in the deferral sheet and the income report. The predecessor derives the term of a deferral from the service period of the first invoice line and truncates the net amount to whole euros; StripeJack uses the billing interval and the exact amount. It shows on invoices with a plan change or a proration — four rows in a full year of 2024 data. The booking batches and the document archives match.
 
 ## [1.0.0] - 2026-08-08
 

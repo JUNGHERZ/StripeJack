@@ -84,8 +84,10 @@ describe('text handling', () => {
     expect(truncate('abc', 10)).toBe('abc');
   });
 
-  it('collapses whitespace and strips control characters', () => {
-    expect(sanitize('Meier\nGmbH\t  & Co')).toBe('Meier GmbH & Co');
+  it('turns control characters into spaces but leaves the spacing alone', () => {
+    // A run of spaces can be part of a customer name, and the reference export keeps it.
+    expect(sanitize('Meier\nGmbH\t  & Co')).toBe('Meier GmbH   & Co');
+    expect(sanitize('  Meier GmbH  ')).toBe('Meier GmbH');
   });
 
   it('keeps semicolons and quotes, which the writer handles', () => {

@@ -60,16 +60,22 @@ export function formatKurs(rate: number): string {
 }
 
 /**
- * Formats a number the way the PRAP sheet does: exactly five decimals with a comma
- * separator, unless the value is whole, in which case the decimals are dropped entirely
- * (`149`, `0`, `83,79310`).
- *
- * Note that a value such as 83.7931 keeps its fifth place as a zero — only an all-zero
- * fraction is removed, never individual trailing digits.
+ * Formats the `Netto` column of the PRAP sheet: up to five decimals, comma separator,
+ * trailing zeros and a trailing separator removed (`149`, `29`, `128,44828`).
  */
 export function formatDecimal5(value: number): string {
-  const fixed = value.toFixed(5);
-  return fixed.replace(/\.0{5}$/, '').replace('.', ',');
+  return stripTrailingZeros(value.toFixed(5)).replace('.', ',');
+}
+
+/**
+ * Formats a deferred amount — the `Rest` column and the monthly allocations.
+ *
+ * Always five decimals, even when the value is whole: the reference sheet writes `29,00000`
+ * in a month column while the very same amount appears as `29` under `Netto`. The two
+ * columns really are formatted differently.
+ */
+export function formatDeferral(value: number): string {
+  return value.toFixed(5).replace('.', ',');
 }
 
 /**

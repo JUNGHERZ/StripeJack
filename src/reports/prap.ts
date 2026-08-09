@@ -14,10 +14,10 @@
 import ExcelJS from 'exceljs';
 import type Stripe from 'stripe';
 import type { RevenueAccount } from '../datev/accounts.js';
-import type { AccountsConfig } from '../config/types.js';
+import type { AccountsConfig, QuirkFlags } from '../config/types.js';
 import { addMonths, fromUnix, toExcelSerial } from '../util/date.js';
 import type { Period } from '../util/date.js';
-import { formatDecimal5, round, toMajorUnits } from '../util/money.js';
+import { formatDecimal5, formatDeferral, round, toMajorUnits } from '../util/money.js';
 import { readInvoiceLines } from './lines.js';
 
 export interface PrapRow {
@@ -46,6 +46,7 @@ export interface PrapInput {
   revenueAccounts: Map<string, RevenueAccount>;
   accounts: AccountsConfig;
   period: Period;
+  quirks: QuirkFlags;
 }
 
 export function buildPrapRows(input: PrapInput): PrapRow[] {
@@ -53,6 +54,9 @@ export function buildPrapRows(input: PrapInput): PrapRow[] {
 
   for (const invoice of input.invoices) {
     if (!invoice.id) continue;
+    // A voided invoice is booked and reversed in the batch, but it earns nothing, so there
+    // is no revenue to spread across the months it would have covered.
+    if (invoice.status === 'void') continue;
 
     const lines = readInvoiceLines(invoice, input.prices).filter(
       (line) => line.intervalMonths !== null && line.netAmount !== 0,
@@ -66,10 +70,29 @@ export function buildPrapRows(input: PrapInput): PrapRow[] {
 
     const startDate = fromUnix(invoice.created);
     const endDate = addMonths(startDate, termMonths);
-    const allocation = allocate(net, startDate, endDate, termMonths);
+    let allocation = allocate(net, startDate, endDate, termMonths);
 
-    const exportMonth = formatSheetMonth(input.period.from);
-    const earnedInPeriod = allocation.get(exportMonth) ?? 0;
+    // Everything the invoice has earned by the end of the exported period. For a single
+    // month that is one figure; over a longer range the earlier months add up.
+    const lastMonth = formatSheetMonth(input.period.to);
+    let earnedInPeriod = 0;
+    for (const [month, value] of allocation) {
+      if (compareSheetMonths(month, lastMonth) <= 0) earnedInPeriod = round(earnedInPeriod + value, 5);
+    }
+
+    // C13: once the term ends inside the exported period the deferral has fully unwound,
+    // and the reference sheet stops showing the monthly split. What is left is a single
+    // figure in the invoice month — the amount that had to be carried forward back then.
+    // The months it was carried into are no longer shown, which is why this is not the
+    // default: a year-to-date sheet then says nothing about when the revenue was earned.
+    if (input.quirks.collapseClosedDeferrals && endDate.getTime() <= input.period.to.getTime()) {
+      const entries = [...allocation];
+      const deferred = entries
+        .slice(1)
+        .reduce((sum, [, value]) => round(sum + value, 5), 0);
+      allocation = new Map(entries.length > 0 ? [[entries[0]![0], deferred]] : []);
+      earnedInPeriod = net;
+    }
 
     rows.push({
       invoiceNumber: invoice.number ?? invoice.id,
@@ -83,7 +106,9 @@ export function buildPrapRows(input: PrapInput): PrapRow[] {
       endDate,
       termMonths,
       net,
-      remainder: round(net - earnedInPeriod, 5),
+      // Rounding the daily rate can push the allocation a hundredth of a cent past the net
+      // amount in the final month; a negative remainder would only be noise.
+      remainder: Math.max(0, round(net - earnedInPeriod, 5)),
       byMonth: allocation,
     });
   }
@@ -94,9 +119,11 @@ export function buildPrapRows(input: PrapInput): PrapRow[] {
 /**
  * Splits `net` across the months the term covers.
  *
- * Day counts follow 30-day months: the first month contributes `30 - startDay` days, the
- * last one `endDay - 1`, and any month in between a full 30. Because start and end fall on
- * the same day of month, a term of n months always totals `30n - 1` days.
+ * Months in the middle of a term count 30 days, the last one `endDay - 1`. The first is the
+ * exception: it contributes the days actually left in that calendar month, capped at 30. For
+ * every month but February the cap makes that `30 - startDay`, which is why the difference
+ * only surfaces on an invoice dated in February — a term starting 25 February spans 27 days,
+ * not 29, and the daily rate changes with it.
  */
 export function allocate(
   net: number,
@@ -104,27 +131,36 @@ export function allocate(
   end: Date,
   termMonths: number,
 ): Map<string, number> {
-  const totalDays = 30 * termMonths - 1;
+  const startDay = start.getUTCDate();
+  const endDay = end.getUTCDate();
+  const firstMonthDays = Math.max(0, Math.min(daysInMonth(start), 30) - startDay);
+  const totalDays = firstMonthDays + 30 * Math.max(0, termMonths - 1) + (endDay - 1);
   const dailyRate = round(net / totalDays, 5);
 
   const allocation = new Map<string, number>();
-  const startDay = start.getUTCDate();
-  const endDay = end.getUTCDate();
 
   for (let index = 0; index <= termMonths; index++) {
     const month = addMonths(new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1)), index);
     const key = formatSheetMonth(month);
 
     let days: number;
-    if (index === 0) days = 30 - startDay;
+    if (index === 0) days = firstMonthDays;
     else if (index === termMonths) days = endDay - 1;
     else days = 30;
 
-    if (days <= 0) continue;
+    // An invoice dated on the 30th earns nothing in its own month, but that month is still
+    // part of the term and is listed with a zero. A trailing month that contributes nothing
+    // — an invoice dated on the 1st, whose term ends on the 1st — is not part of it.
+    if (index > 0 && days <= 0) continue;
     allocation.set(key, round(dailyRate * days, 5));
   }
 
   return allocation;
+}
+
+/** Calendar length of the month a date falls in. */
+function daysInMonth(date: Date): number {
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
 }
 
 /** Month heading used by the sheet: `MM.YYYY`. */
@@ -171,10 +207,13 @@ export async function writePrapWorkbook(rows: PrapRow[]): Promise<Buffer> {
       // Amounts are written as German-formatted text, matching the reference export —
       // the sheet is read by people, not by a formula.
       formatDecimal5(row.net),
-      formatDecimal5(row.remainder),
-      // Months outside this invoice's term carry a zero rather than an empty cell, so a
-      // column can be summed without special-casing gaps.
-      ...months.map((month) => formatDecimal5(row.byMonth.get(month) ?? 0)),
+      // A remainder of nothing is written as a plain zero, not as 0,00000 — the same filler
+      // the months outside the term get.
+      row.remainder > 0 ? formatDeferral(row.remainder) : '0',
+      ...months.map((month) => {
+        const value = row.byMonth.get(month);
+        return value === undefined ? '0' : formatDeferral(value);
+      }),
     ]);
   }
 

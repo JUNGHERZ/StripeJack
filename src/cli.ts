@@ -76,6 +76,8 @@ program
   .description('Compare a produced export against a reference archive, field by field.')
   .requiredOption('--against <zip>', 'reference archive to compare with')
   .option('--month <YYYY-MM>', 'period to produce for the comparison')
+  .option('--from <YYYY-MM-DD>', 'start of the period, when it is not a whole month')
+  .option('--to <YYYY-MM-DD>', 'end of the period, inclusive')
   .option('--account <name>', 'account to export')
   .option('--profile <name>', 'strict | compat', 'compat')
   .option('--env-file <path>', 'path to the .env file')
@@ -282,6 +284,8 @@ async function runAccountsCommand(options: { envFile?: string }): Promise<number
 async function runVerifyCommand(options: {
   against: string;
   month?: string;
+  from?: string;
+  to?: string;
   account?: string;
   profile?: string;
   envFile?: string;
@@ -294,7 +298,7 @@ async function runVerifyCommand(options: {
       noMail: true,
       envFile: options.envFile,
     });
-    const period = resolvePeriod({ month: options.month });
+    const period = resolvePeriod({ month: options.month, from: options.from, to: options.to });
     const log = new Logger({ level: config.logLevel, format: config.logFormat });
     const account = config.accounts[0];
     if (!account) {

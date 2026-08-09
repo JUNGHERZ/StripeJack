@@ -16,9 +16,18 @@ const STRICT: QuirkFlags = {
   duplicateInvoiceDocuments: false,
   omitPaymentBeleglink: false,
   omitInvoiceDueDate: false,
-  feeRowsAlwaysDebit: false,
+  alwaysDebit: false,
   incomeGroupsByProductId: false,
   incomePaidInvoicesOnly: false,
+  omitConnectTransfers: false,
+  reverseVoidBySwappingAccounts: false,
+  omitRefunds: false,
+  merchantCountryInText: false,
+  collapseClosedDeferrals: false,
+  incomeIgnoresCredits: false,
+  omitPayoutFees: false,
+  omitCreditNotes: false,
+  omitUnmatchedPayments: false,
 };
 
 const COMPAT: QuirkFlags = {
@@ -27,9 +36,18 @@ const COMPAT: QuirkFlags = {
   duplicateInvoiceDocuments: true,
   omitPaymentBeleglink: true,
   omitInvoiceDueDate: true,
-  feeRowsAlwaysDebit: true,
+  alwaysDebit: true,
   incomeGroupsByProductId: true,
   incomePaidInvoicesOnly: true,
+  omitConnectTransfers: true,
+  reverseVoidBySwappingAccounts: true,
+  omitRefunds: true,
+  merchantCountryInText: true,
+  collapseClosedDeferrals: true,
+  incomeIgnoresCredits: true,
+  omitPayoutFees: true,
+  omitCreditNotes: true,
+  omitUnmatchedPayments: true,
 };
 
 export function quirksFor(profile: ExportProfile): QuirkFlags {

@@ -68,6 +68,7 @@ stripe-jack export --account shop --out ./exports --no-mail
 stripe-jack export --month 2026-07 --dry-run         # report only, write nothing
 stripe-jack export --month 2026-07 --force           # replace an existing export
 stripe-jack verify --month 2026-07 --against old-export.zip
+stripe-jack verify --from 2025-01-01 --to 2025-10-31 --against old-export.zip
 ```
 
 Exit codes: `0` ok · `1` config · `2` Stripe/network · `3` data · `4` mail (archive is still on disk) · `5` lock held.
@@ -98,6 +99,7 @@ No write access, and no access to payment intents, subscriptions, disputes, Rada
 - Mailing is off by default and separate from producing the archive, so a failing SMTP server never costs an export.
 - Multiple Stripe accounts: set `STRIPE_ACCOUNTS=main,shop` and prefix every variable with `MAIN_` / `SHOP_`.
 - Migrating from another export tool: run the switch-over month with `--profile compat`, compare against the old file with `verify`, then move to `strict`.
+- A reference archive does not always cover the period its file name suggests. Read `Datum von` and `Datum bis` — fields 15 and 16 of the first header line — and pass that range to `verify` with `--from` and `--to`.
 - No data leaves the machine except to Stripe and, if enabled, the user's own SMTP server. No third-party processor is involved.
 
 ## Documentation

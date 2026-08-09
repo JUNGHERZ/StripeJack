@@ -120,20 +120,57 @@ function strictSelect(context: RevenueContext): RevenueAccount {
   return pick(accounts.erloesDrittland, '', 'third-country', accounts);
 }
 
-/** Billing-address-only classification, for exports that must match an existing reference. */
+/**
+ * The compatibility classification.
+ *
+ * It follows the same idea as the strict path but reads less: the country comes from the
+ * billing address alone, and where the strict path would stop and ask, this one commits.
+ * A sale with no billing address is declared as a distance sale, and a sale outside the EU
+ * — or any sale that carried no tax — goes to the suspense account rather than to the
+ * third-country revenue account, even when one is configured.
+ */
 function compatSelect(context: RevenueContext): RevenueAccount {
   const { accounts, invoice, merchantCountry } = context;
-  const country = resolveBillingCountry(invoice);
-  if (country && country.toUpperCase() === merchantCountry.toUpperCase()) {
-    return { account: accounts.erloesRegel, bookingKey: accounts.buRegel, reason: 'compat-domestic' };
+  const tax = summariseTax(invoice);
+  const suspense: RevenueAccount = { account: accounts.klaerung, bookingKey: '', reason: 'unresolved' };
+  const oss: RevenueAccount = {
+    account: accounts.erloesEuOss || accounts.erloesRegel,
+    bookingKey: accounts.buEuOss,
+    reason: 'compat-eu-oss',
+  };
+
+  if (tax.reverseCharge) {
+    return accounts.erloesReverseChargeEu
+      ? { account: accounts.erloesReverseChargeEu, bookingKey: '', reason: 'eu-reverse-charge' }
+      : suspense;
   }
-  return { account: accounts.erloesEuOss || accounts.erloesRegel, bookingKey: accounts.buEuOss, reason: 'compat-eu-oss' };
+
+  const country = resolveBillingCountry(invoice);
+  // No address at all takes the One-Stop-Shop branch — this is what puts a domestic sale
+  // into the VAT return as a distance sale.
+  if (!country) return oss;
+
+  // The tax has to be one Stripe classified itself. A manually applied rate reports
+  // `not_available`, a sale outside the scheme `not_collecting` or `not_supported` — all of
+  // which land here rather than on a revenue account, however plausible the rate looks.
+  if (!tax.classified || tax.ratePercent === null) return suspense;
+
+  const upper = country.toUpperCase();
+  if (upper === merchantCountry.toUpperCase()) {
+    return isReducedRate(tax.ratePercent, upper)
+      ? { account: accounts.erloesErmaessigt || accounts.erloesRegel, bookingKey: accounts.buErmaessigt, reason: 'compat-domestic' }
+      : { account: accounts.erloesRegel, bookingKey: accounts.buRegel, reason: 'compat-domestic' };
+  }
+
+  return isEuCountry(upper) ? oss : suspense;
 }
 
 interface TaxSummary {
   /** Effective VAT rate in percent, or `null` when the invoice carries no tax data. */
   ratePercent: number | null;
   reverseCharge: boolean;
+  /** Whether Stripe itself rated the sale, rather than a rate being applied by hand. */
+  classified: boolean;
 }
 
 /**
@@ -145,15 +182,18 @@ interface TaxSummary {
 export function summariseTax(invoice: Stripe.Invoice): TaxSummary {
   const taxes = invoice.total_taxes ?? [];
   if (taxes.length === 0) {
-    return { ratePercent: invoice.total === 0 ? null : 0, reverseCharge: false };
+    return { ratePercent: invoice.total === 0 ? null : 0, reverseCharge: false, classified: false };
   }
 
   const reverseCharge = taxes.some((tax) => tax.taxability_reason === 'reverse_charge');
+  const classified = taxes.every(
+    (tax) => tax.taxability_reason === 'standard_rated' || tax.taxability_reason === 'reduced_rated',
+  );
   const taxableAmount = taxes.reduce((sum, tax) => sum + (tax.taxable_amount ?? 0), 0);
   const taxAmount = taxes.reduce((sum, tax) => sum + (tax.amount ?? 0), 0);
 
-  if (taxableAmount === 0) return { ratePercent: 0, reverseCharge };
-  return { ratePercent: (taxAmount / taxableAmount) * 100, reverseCharge };
+  if (taxableAmount === 0) return { ratePercent: 0, reverseCharge, classified };
+  return { ratePercent: (taxAmount / taxableAmount) * 100, reverseCharge, classified };
 }
 
 function hasEuVatId(invoice: Stripe.Invoice): boolean {

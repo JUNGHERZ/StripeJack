@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   currencyDecimals,
   formatDecimal5,
+  formatDeferral,
   formatKurs,
   formatUmsatz,
   formatUmsatzMajor,
@@ -51,15 +52,23 @@ describe('formatDecimal5', () => {
     expect(formatDecimal5(128.44828)).toBe('128,44828');
     expect(formatDecimal5(20.55172)).toBe('20,55172');
   });
+});
 
-  it('pads a short fraction to five places instead of trimming it', () => {
-    // 83.7931 is written as 83,79310 in the reference sheet — only an all-zero fraction
-    // disappears, never a single trailing digit.
-    expect(formatDecimal5(83.7931)).toBe('83,79310');
-    expect(formatDecimal5(70.1949)).toBe('70,19490');
-    expect(formatDecimal5(6.2069)).toBe('6,20690');
-    expect(formatDecimal5(0)).toBe('0');
-    expect(formatDecimal5(90)).toBe('90');
+describe('formatDeferral', () => {
+  it('always writes five decimals', () => {
+    // The reference sheet shows 83,79310 in a month column while the same amount appears
+    // as 83,7931 would never occur — a deferred amount keeps its fifth place.
+    expect(formatDeferral(83.7931)).toBe('83,79310');
+    expect(formatDeferral(70.1949)).toBe('70,19490');
+    expect(formatDeferral(6.2069)).toBe('6,20690');
+  });
+
+  it('keeps the decimals on a whole amount, unlike the Netto column', () => {
+    // Both appear in one row of the reference sheet: Netto "29" next to a month of
+    // "29,00000".
+    expect(formatDeferral(29)).toBe('29,00000');
+    expect(formatDeferral(0)).toBe('0,00000');
+    expect(formatDecimal5(29)).toBe('29');
   });
 });
 

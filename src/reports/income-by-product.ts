@@ -106,6 +106,8 @@ function collectEntries(input: IncomeInput): Entry[] {
   const entries: Entry[] = [];
 
   for (const invoice of input.invoices) {
+    // A voided invoice is booked and reversed in the batch; it never earned anything.
+    if (invoice.status === 'void') continue;
     // C8: an invoice that is finalised but still open has earned its revenue under accrual
     // accounting, and it appears in the booking batch and the deferral sheet either way.
     // Some tools count cash instead and leave it out here.
@@ -139,7 +141,9 @@ function collectEntries(input: IncomeInput): Entry[] {
     }
   }
 
-  return entries;
+  // C14: a refund and a downgrade both reduce what was earned. Counting only the positive
+  // side reports more income than the invoices and the booking batch do.
+  return input.quirks.incomeIgnoresCredits ? entries.filter((entry) => entry.amount > 0) : entries;
 }
 
 interface ProductTotal {
@@ -215,5 +219,17 @@ function groupEntries(
   }
 
   const sortedKeys = [...buckets.keys()].sort();
-  return new Map(sortedKeys.map((key) => [key, [...buckets.get(key)!.values()]]));
+  return new Map(
+    sortedKeys.map((key) => [key, [...buckets.get(key)!.values()].sort(byProductName)]),
+  );
+}
+
+/**
+ * Case- and accent-insensitive, so `(at €65.00 …)` precedes `(Sponsored) …` and `Ärzte`
+ * sorts with `A`. The product id breaks a tie between two products of the same name.
+ */
+const NAME_ORDER = new Intl.Collator('de', { sensitivity: 'base' });
+
+function byProductName(a: ProductTotal, b: ProductTotal): number {
+  return NAME_ORDER.compare(a.productName, b.productName) || a.productId.localeCompare(b.productId);
 }

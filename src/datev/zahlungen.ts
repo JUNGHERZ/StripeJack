@@ -30,6 +30,26 @@ export const IGNORED_TRANSACTION_TYPES: ReadonlySet<string> = new Set([
   'payment_network_reserve_release',
 ]);
 
+/**
+ * Recognises the funding mechanics Stripe emits around a payout that draws on the pending
+ * balance.
+ *
+ * Such a payout arrives as a cluster of four records sharing one `po_` source: an `advance`
+ * moving the amount from pending to available, one or more `advance_funding` records taking
+ * the same total out of pending again, and the `payout` itself. The first three net to zero
+ * and move no money in or out — only the payout does, and it is booked on its own.
+ *
+ * The source is what makes this safe to skip. Stripe uses the same two types for Capital
+ * financing, where money genuinely arrives and is repaid; those records point at a different
+ * object and keep going to the suspense account with a warning.
+ */
+function isPayoutFunding(transaction: ExpandedBalanceTransaction): boolean {
+  if (transaction.type !== 'advance' && transaction.type !== 'advance_funding') return false;
+  const source = transaction.source;
+  if (typeof source === 'string') return source.startsWith('po_');
+  return source?.object === 'payout';
+}
+
 export interface ZahlungenContext {
   accounts: AccountsConfig;
   quirks: QuirkFlags;
@@ -56,6 +76,19 @@ export function mapBalanceTransactions(
 
   for (const transaction of transactions) {
     if (IGNORED_TRANSACTION_TYPES.has(transaction.type)) continue;
+    if (isPayoutFunding(transaction)) continue;
+    // Stripe records a reserve hold and its release as adjustments over nothing. Booking
+    // those would put a 0,00 row on the suspense account and raise a warning about a
+    // movement that never happened. Zero amounts of other types stay — a payout of 0,00
+    // does occur and still marks a payout run.
+    if (
+      transaction.type === 'adjustment' &&
+      transaction.amount === 0 &&
+      transaction.net === 0 &&
+      transaction.fee === 0
+    ) {
+      continue;
+    }
     const mapped = mapTransaction(transaction, context);
     rows.push(...mapped.rows);
     warnings.push(...mapped.warnings);
@@ -73,23 +106,22 @@ function mapTransaction(
   switch (transaction.type) {
     case 'payment':
     case 'charge':
+      return mapPayment(transaction, context);
+
     case 'payment_refund':
     case 'payment_reversal':
     case 'refund':
     case 'refund_failure':
     case 'payment_failure_refund':
+      // C11: money handed back to a customer is a real movement. Leaving it out overstates
+      // both the revenue and the Stripe balance.
+      if (quirks.omitRefunds) return { rows: [], warnings: [] };
       return mapPayment(transaction, context);
 
     case 'payout':
     case 'payout_cancel':
     case 'payout_failure':
-      return single(transaction, context, {
-        konto: accounts.geldtransit,
-        gegenkonto: accounts.guthaben,
-        // A payout leaves the balance, so `net` is negative in the ordinary case.
-        canonicalSign: -1,
-        text: payoutText(transaction),
-      });
+      return mapPayout(transaction, context);
 
     case 'topup':
     case 'topup_reversal':
@@ -105,6 +137,9 @@ function mapTransaction(
     case 'transfer_failure':
     case 'transfer_refund':
     case 'connect_collection_transfer':
+      // C9: money paid out to a connected account leaves the balance for good. Dropping it
+      // leaves the batch short and the Stripe balance unreconcilable.
+      if (quirks.omitConnectTransfers) return { rows: [], warnings: [] };
       return mapTransfer(transaction, context);
 
     case 'application_fee':
@@ -141,10 +176,6 @@ function mapTransaction(
         konto: accounts.gebuehren,
         gegenkonto: accounts.guthaben,
         canonicalSign: -1,
-        // C6: Stripe occasionally credits a fee back, which arrives as a positive amount
-        // and belongs on the credit side. Some tools debit the fee account regardless,
-        // overstating the expense by twice the refund.
-        forceSollHaben: quirks.feeRowsAlwaysDebit ? 'S' : undefined,
         text: buchungstext(transaction.description ?? 'Stripe fee'),
       });
 
@@ -194,8 +225,6 @@ interface SingleBooking {
   gegenkonto: string;
   /** Sign of `net` in the ordinary case; the opposite sign flips Soll to Haben. */
   canonicalSign: 1 | -1;
-  /** Overrides the derived marker regardless of the amount's sign. */
-  forceSollHaben?: 'S' | 'H';
   text: string;
   bookingKey?: string;
   belegfeld1?: string;
@@ -204,13 +233,14 @@ interface SingleBooking {
 
 function single(
   transaction: ExpandedBalanceTransaction,
-  _context: ZahlungenContext,
+  context: ZahlungenContext,
   booking: SingleBooking,
 ): MappedTransaction {
   const row = baseRow(transaction);
   row.Umsatz = formatUmsatz(transaction.net, transaction.currency);
-  row['Soll-/Haben-Kennzeichen'] =
-    booking.forceSollHaben ?? sollHaben(transaction.net, booking.canonicalSign);
+  row['Soll-/Haben-Kennzeichen'] = context.quirks.alwaysDebit
+    ? 'S'
+    : sollHaben(transaction.net, booking.canonicalSign);
   row.Konto = booking.konto;
   row['Gegenkonto (ohne BU-Schlüssel)'] = booking.gegenkonto;
   row.Buchungstext = booking.text;
@@ -218,6 +248,48 @@ function single(
   if (booking.belegfeld1) row['Belegfeld 1'] = booking.belegfeld1;
   if (booking.beleglink) row.Beleglink = booking.beleglink;
   return { rows: [row], warnings: [] };
+}
+
+/**
+ * A payout moves two different amounts, and only an instant payout makes them differ.
+ *
+ * `amount` is what reaches the bank account, `fee` is what Stripe keeps for paying out
+ * early, and `net` is the sum of the two — the amount that actually leaves the Stripe
+ * balance. Booking `net` against money-in-transit would carry the fee into an account that
+ * has to reconcile against the bank statement, and the statement will only ever show
+ * `amount`. So the fee is split off as an expense, which leaves both sides right.
+ */
+function mapPayout(
+  transaction: ExpandedBalanceTransaction,
+  context: ZahlungenContext,
+): MappedTransaction {
+  const { accounts, quirks } = context;
+  const rows: BookingRow[] = [];
+
+  const transitRow = baseRow(transaction);
+  transitRow.Umsatz = formatUmsatz(transaction.amount, transaction.currency);
+  transitRow['Soll-/Haben-Kennzeichen'] = quirks.alwaysDebit
+    ? 'S'
+    : sollHaben(transaction.amount, -1);
+  transitRow.Konto = accounts.geldtransit;
+  transitRow['Gegenkonto (ohne BU-Schlüssel)'] = accounts.guthaben;
+  transitRow.Buchungstext = payoutText(transaction);
+  rows.push(transitRow);
+
+  // C15: without this row the fee never reaches the books and the Stripe balance stays
+  // overstated by it.
+  if (transaction.fee !== 0 && !quirks.omitPayoutFees) {
+    const feeRow = baseRow(transaction);
+    feeRow.Umsatz = formatUmsatz(transaction.fee, transaction.currency);
+    feeRow['Soll-/Haben-Kennzeichen'] = quirks.alwaysDebit ? 'S' : sollHaben(transaction.fee, 1);
+    feeRow.Konto = accounts.gebuehren;
+    feeRow['Gegenkonto (ohne BU-Schlüssel)'] = accounts.guthaben;
+    if (accounts.buGebuehren) feeRow['BU-Schlüssel'] = accounts.buGebuehren;
+    feeRow.Buchungstext = buchungstext(`${feeLabel(transaction)} zu Auszahlung (${transaction.id})`);
+    rows.push(feeRow);
+  }
+
+  return { rows, warnings: [] };
 }
 
 /**
@@ -237,6 +309,10 @@ function mapPayment(
   const invoiceNumber = invoiceId ? invoiceNumbers.get(invoiceId) : undefined;
   const belegfeld1 = invoiceNumber ? truncate(sanitize(invoiceNumber), BELEGFELD1_MAX) : undefined;
 
+  // C17: a payment with no invoice still moved money into the balance. Dropping it leaves
+  // the Stripe balance short by that amount and hides the payment from the books entirely.
+  if (!invoiceNumber && quirks.omitUnmatchedPayments) return { rows: [], warnings: [] };
+
   // Without an invoice we cannot tell which receivable is being settled, so the amount
   // goes to the suspense account instead of an arbitrary debtor.
   const counterAccount = invoiceNumber ? accounts.debitor : accounts.klaerung;
@@ -254,7 +330,7 @@ function mapPayment(
   if (transaction.fee !== 0) {
     const feeRow = baseRow(transaction);
     feeRow.Umsatz = formatUmsatz(transaction.fee, transaction.currency);
-    feeRow['Soll-/Haben-Kennzeichen'] = sollHaben(transaction.fee, 1);
+    feeRow['Soll-/Haben-Kennzeichen'] = quirks.alwaysDebit ? 'S' : sollHaben(transaction.fee, 1);
     feeRow.Konto = accounts.gebuehren;
     feeRow['Gegenkonto (ohne BU-Schlüssel)'] = accounts.guthaben;
     feeRow.Buchungstext = buchungstext(`${feeLabel(transaction)} zu Zahlung (${transaction.id})`);
@@ -267,7 +343,7 @@ function mapPayment(
 
   const paymentRow = baseRow(transaction);
   paymentRow.Umsatz = formatUmsatz(transaction.amount, transaction.currency);
-  paymentRow['Soll-/Haben-Kennzeichen'] = sollHaben(transaction.amount, 1);
+  paymentRow['Soll-/Haben-Kennzeichen'] = quirks.alwaysDebit ? 'S' : sollHaben(transaction.amount, 1);
   paymentRow.Konto = accounts.guthaben;
   paymentRow['Gegenkonto (ohne BU-Schlüssel)'] = counterAccount;
   paymentRow.Buchungstext = buchungstext(`${paymentLabel(transaction)} (${transaction.id})`);
