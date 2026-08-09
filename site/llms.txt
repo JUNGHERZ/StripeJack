@@ -1,0 +1,38 @@
+# StripeJack
+
+> Command-line tool that turns a Stripe account into a DATEV upload package for a given period: an EXTF booking batch (format 700, version 12), invoice PDFs as a BEDI document archive, a deferred-revenue schedule (PRAP) and an income-by-product report. It runs locally, reads its configuration from a `.env` file, and is meant to be driven by cron. Published by Jungherz GmbH under the MIT licence.
+
+StripeJack exists to replace a hosted export service. Payment data moves between the company, its customers and Stripe only — no third-party processor sits in between, which is what makes the tool usable without an additional data-processing agreement. It reads from Stripe and never writes.
+
+The tool is aimed at German bookkeeping: SKR 03 and SKR 04 charts of accounts, Soll/Haben markers rather than signed amounts, VAT treatment covering domestic standard and reduced rates, intra-community reverse charge, One-Stop-Shop and third countries. Anything it cannot classify goes to a suspense account with a warning rather than to a plausible guess.
+
+Two profiles exist. `strict` is the default and books according to German accounting practice. `compat` reproduces the conventions of older export tools so a switch-over month looks unchanged to the tax firm; the `verify` command diffs a generated export against an existing reference archive field by field.
+
+- Install: `npm install -g @jungherz-de/stripe-jack`, then `stripe-jack init` for a guided setup
+- Package: https://www.npmjs.com/package/@jungherz-de/stripe-jack
+- Source: https://github.com/JUNGHERZ/StripeJack
+- Node.js 20 or newer, TypeScript, ESM
+
+## Docs
+
+- [Website, German](https://stripe-jack.jungherz.com/): what the tool produces, how a monthly run looks, privacy and self-hosting
+- [Website, English](https://stripe-jack.jungherz.com/en/): the same page in English
+- [README (English)](https://github.com/JUNGHERZ/StripeJack/blob/main/README.md): installation, quick start, CLI reference, cron, multi-account, mail delivery
+- [README (German)](https://github.com/JUNGHERZ/StripeJack/blob/main/README.de.md): the same, with a fuller section for tax advisors
+- [SKILL.md](https://github.com/JUNGHERZ/StripeJack/blob/main/SKILL.md): instructions for AI coding agents — how to check whether the tool is configured, how to collect the `.env` values in conversation, and what to tell the user after a run
+- [CHANGELOG](https://github.com/JUNGHERZ/StripeJack/blob/main/CHANGELOG.md): released versions, Keep a Changelog format
+
+## Reference (German)
+
+- [DATEV format](https://github.com/JUNGHERZ/StripeJack/blob/main/docs/datev-format.md): the EXTF header, the 124 columns, encoding and quoting rules, the BEDI `document.xml`
+- [Booking rules](https://github.com/JUNGHERZ/StripeJack/blob/main/docs/booking-rules.md): the balance-transaction type matrix, the revenue-account decision tree, credit notes, foreign currency
+- [Compatibility](https://github.com/JUNGHERZ/StripeJack/blob/main/docs/compatibility.md): every difference between `strict` and `compat`, with the reasoning behind each
+- [Configuration](https://github.com/JUNGHERZ/StripeJack/blob/main/docs/configuration.md): the complete `.env` reference, including the minimal Stripe key permissions
+- [Cron](https://github.com/JUNGHERZ/StripeJack/blob/main/docs/cron.md): unattended runs, exit codes, locking, logging
+- [Multi-account](https://github.com/JUNGHERZ/StripeJack/blob/main/docs/multi-account.md): several Stripe accounts through prefixed variables
+- [Data protection](https://github.com/JUNGHERZ/StripeJack/blob/main/docs/datenschutz.md): what data is read, where it stays, and why no third party is involved
+
+## Optional
+
+- [Imprint](https://stripe-jack.jungherz.com/impressum/)
+- [Privacy policy](https://stripe-jack.jungherz.com/datenschutz/)
