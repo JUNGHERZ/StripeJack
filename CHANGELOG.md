@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-08-09
+
+### Security
+
+- `nodemailer` raised to 9.x, clearing six advisories rated high — among them SMTP command injection through the transport name and through `envelope.size`, CRLF injection in `List-*` headers, and missing TLS certificate validation when fetching an OAuth2 token. None was reachable the way StripeJack calls the library, which only ever passes values from the configuration, but shipping them was unnecessary.
+- CI now runs `npm audit --audit-level=high`, so the next such advisory surfaces on its own.
+
+One moderate advisory remains and is accepted: `exceljs` depends on `uuid` 8, whose v3/v5/v6 generators miss a bounds check when the caller supplies a buffer. `exceljs` calls `uuid.v4()` without one, so the code path cannot be reached. There is no newer `exceljs`.
+
 ## [1.1.1] - 2026-08-09
 
 ### Added
@@ -67,7 +76,8 @@ First public release.
 - Project website at https://stripe-jack.jungherz.com, in German and English.
 - `stripe-jack init` for a guided setup: asks for the values that cannot be guessed, defaults the rest from the chosen chart of accounts (SKR 03 or 04), and validates before writing.
 
-[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JUNGHERZ/StripeJack/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JUNGHERZ/StripeJack/releases/tag/v1.0.0

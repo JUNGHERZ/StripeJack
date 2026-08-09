@@ -24,3 +24,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Fails on high and critical only. A moderate advisory in a transitive dependency
+      # without an upstream fix would otherwise keep the build permanently red without
+      # anyone being able to act on it.
+      - run: npm audit --audit-level=high
