@@ -30,6 +30,16 @@ describe('header', () => {
         '"StripeJack Stripe to DATEV";"SJ";1;0;0;"EUR";;"";;;"04";;;"";"StripeJack"',
     );
   });
+
+  it('takes a full fiscal-year date verbatim instead of pairing it with the period', () => {
+    const header = buildHeader({
+      datev: { ...DATEV, wirtschaftsjahrBeginn: '20250101' },
+      period: periodFromMonth('2026-07'),
+      currency: 'eur',
+      generatedAt: new Date('2026-08-04T00:14:50.794Z'),
+    });
+    expect(header.split(';')[12]).toBe('20250101');
+  });
 });
 
 describe('column header', () => {

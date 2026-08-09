@@ -172,10 +172,9 @@ export async function writePrapWorkbook(rows: PrapRow[]): Promise<Buffer> {
       // the sheet is read by people, not by a formula.
       formatDecimal5(row.net),
       formatDecimal5(row.remainder),
-      ...months.map((month) => {
-        const value = row.byMonth.get(month);
-        return value === undefined ? '' : formatDecimal5(value);
-      }),
+      // Months outside this invoice's term carry a zero rather than an empty cell, so a
+      // column can be summed without special-casing gaps.
+      ...months.map((month) => formatDecimal5(row.byMonth.get(month) ?? 0)),
     ]);
   }
 

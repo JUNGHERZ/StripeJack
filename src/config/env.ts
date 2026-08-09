@@ -174,7 +174,9 @@ const datevSchema = z.object({
   berater: z.string().regex(/^\d{1,7}$/, 'must be a number with up to 7 digits'),
   mandant: z.string().regex(/^\d{1,5}$/, 'must be a number with up to 5 digits'),
   sachkontenlaenge: z.number().int().min(4).max(9),
-  wirtschaftsjahrBeginn: z.string().regex(/^\d{4}$/, 'must be DDMM'),
+  wirtschaftsjahrBeginn: z
+    .string()
+    .regex(/^(\d{4}|\d{8})$/, 'must be DDMM, or YYYYMMDD to pin a fixed date'),
   skr: z.string().regex(/^\d{2}$/, 'must be two digits, e.g. 03 or 04'),
   bezeichnung: z.string().min(1).max(30),
   diktat: z.string().max(2),

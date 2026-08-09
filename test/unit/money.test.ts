@@ -51,6 +51,16 @@ describe('formatDecimal5', () => {
     expect(formatDecimal5(128.44828)).toBe('128,44828');
     expect(formatDecimal5(20.55172)).toBe('20,55172');
   });
+
+  it('pads a short fraction to five places instead of trimming it', () => {
+    // 83.7931 is written as 83,79310 in the reference sheet — only an all-zero fraction
+    // disappears, never a single trailing digit.
+    expect(formatDecimal5(83.7931)).toBe('83,79310');
+    expect(formatDecimal5(70.1949)).toBe('70,19490');
+    expect(formatDecimal5(6.2069)).toBe('6,20690');
+    expect(formatDecimal5(0)).toBe('0');
+    expect(formatDecimal5(90)).toBe('90');
+  });
 });
 
 describe('round', () => {

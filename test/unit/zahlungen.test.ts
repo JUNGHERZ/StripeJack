@@ -230,3 +230,35 @@ describe('the compatibility posting-key switch', () => {
     expect(strict.rows[0]?.['BU-Schlüssel']).toBeUndefined();
   });
 });
+
+describe('a refunded fee', () => {
+  // Stripe credits a fee back as a positive amount, e.g. when a Radar or Connect billing
+  // period is corrected. Booking it to the debit side would raise the expense instead of
+  // lowering it.
+  const refundedFee = transaction({
+    type: 'stripe_fee',
+    amount: 2,
+    net: 2,
+    description: 'Radar (2026-06-01 - 2026-07-20): Radar for Fraud Teams',
+  });
+
+  it('lands on the credit side of the fee account under strict', () => {
+    const result = mapBalanceTransactions([refundedFee], context());
+    expect(result.rows[0]?.Konto).toBe('6855');
+    expect(result.rows[0]?.['Soll-/Haben-Kennzeichen']).toBe('H');
+    expect(result.rows[0]?.Umsatz).toBe('0,02');
+  });
+
+  it('is debited like any other fee under compat', () => {
+    const result = mapBalanceTransactions([refundedFee], context({ quirks: quirksFor('compat') }));
+    expect(result.rows[0]?.['Soll-/Haben-Kennzeichen']).toBe('S');
+  });
+
+  it('leaves an ordinary fee on the debit side in both profiles', () => {
+    const charged = transaction({ type: 'stripe_fee', amount: -54, net: -54 });
+    for (const profile of ['strict', 'compat'] as const) {
+      const result = mapBalanceTransactions([charged], context({ quirks: quirksFor(profile) }));
+      expect(result.rows[0]?.['Soll-/Haben-Kennzeichen']).toBe('S');
+    }
+  });
+});

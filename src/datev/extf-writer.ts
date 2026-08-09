@@ -73,7 +73,13 @@ export interface HeaderOptions {
  */
 export function buildHeader(options: HeaderOptions): string {
   const { datev, period, currency, generatedAt } = options;
-  const fiscalYearStart = `${period.from.getUTCFullYear()}${datev.wirtschaftsjahrBeginn}`;
+  // `DDMM` pairs the configured day with the year the period falls into. A full `YYYYMMDD`
+  // is taken verbatim instead, which is how an existing reference export can be matched
+  // when its fiscal year was pinned to a fixed date.
+  const fiscalYearStart =
+    datev.wirtschaftsjahrBeginn.length === 8
+      ? datev.wirtschaftsjahrBeginn
+      : `${period.from.getUTCFullYear()}${datev.wirtschaftsjahrBeginn}`;
 
   const fields: (string | number | null)[] = [
     q('EXTF'),                                  //  1 format marker

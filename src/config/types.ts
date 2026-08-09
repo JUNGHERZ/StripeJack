@@ -24,6 +24,12 @@ export interface QuirkFlags {
   omitPaymentBeleglink: boolean;
   /** C5: leave the invoice due date out of the `Fälligkeit` column. */
   omitInvoiceDueDate: boolean;
+  /** C6: debit the fee account even when Stripe refunds a fee. */
+  feeRowsAlwaysDebit: boolean;
+  /** C7: aggregate income by product id alone, labelled with the first line seen. */
+  incomeGroupsByProductId: boolean;
+  /** C8: count only paid invoices as income, ignoring finalised but open ones. */
+  incomePaidInvoicesOnly: boolean;
 }
 
 /** Chart-of-accounts settings, taken from the letter of the tax firm. */
@@ -69,7 +75,7 @@ export interface DatevConfig {
   mandant: string;
   /** Length of the general-ledger account numbers (4 in the reference export). */
   sachkontenlaenge: number;
-  /** Start of the fiscal year as `DDMM`. */
+  /** Start of the fiscal year: `DDMM` paired with the period's year, or a fixed `YYYYMMDD`. */
   wirtschaftsjahrBeginn: string;
   /** Chart of accounts identifier written into header field 27. */
   skr: string;

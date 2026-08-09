@@ -133,6 +133,7 @@ export async function buildExport(input: BuildInput): Promise<ExportResult> {
     prices: data.pricesById,
     invoicesById: data.invoicesById,
     period,
+    quirks: config.quirks,
   });
 
   const from = formatCompactDate(period.from);

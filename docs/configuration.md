@@ -77,7 +77,7 @@ Diese Werte stehen im Schreiben der Kanzlei.
 | `DATEV_BERATER` | ja | | Beraternummer |
 | `DATEV_MANDANT` | ja | | Mandantennummer |
 | `DATEV_SACHKONTENLAENGE` | nein | `4` | Länge der Sachkontonummern |
-| `DATEV_WJ_BEGINN` | nein | `0101` | Beginn des Wirtschaftsjahres als `DDMM` |
+| `DATEV_WJ_BEGINN` | nein | `0101` | Beginn des Wirtschaftsjahres als `DDMM`, kombiniert mit dem Jahr des Zeitraums. Ein vollständiges `YYYYMMDD` wird unverändert übernommen |
 | `EXTF_SKR` | nein | `04` | Kontenrahmen, `03` oder `04` |
 | `EXTF_BEZEICHNUNG` | nein | `StripeJack Stripe to DATEV` | Bezeichnung des Buchungsstapels |
 | `EXTF_DIKTAT` | nein | `SJ` | Diktatkürzel, max. 2 Zeichen |

@@ -17,7 +17,7 @@ Der Kompatibilitätsmodus ist für den Umstieg gedacht. Wer bisher ein anderes W
 stripe-jack verify --month 2026-07 --profile compat --against referenz-export.zip
 ```
 
-Danach ist `strict` der richtige Modus. Die folgenden fünf Schalter sind der ganze Unterschied.
+Danach ist `strict` der richtige Modus. Die folgenden acht Schalter sind der ganze Unterschied.
 
 ---
 
@@ -69,9 +69,45 @@ Das trifft mehr Fälle als man erwartet: Rechnungen aus Checkout oder dem Custom
 
 ---
 
+## C6 — Gebührenzeilen immer im Soll
+
+**`compat`:** Eine Gebührenzeile wird stets im Soll gebucht, unabhängig vom Vorzeichen des Betrags:
+
+```
+0,02;"S";"";;;"";6855;1801;"";2107;"";"";;"Radar (2026-06-01 - 2026-07-20): Radar for Fraud Teams";…
+```
+
+Stripe erstattet gelegentlich eine Gebühr — etwa bei einer Abrechnungskorrektur für Radar oder Connect. Eine solche Buchung kommt mit positivem Betrag herein und gehört ins Haben. Wird sie trotzdem ins Soll gebucht, erhöht sie den Gebührenaufwand, statt ihn zu mindern: der Aufwand ist am Ende um den doppelten Erstattungsbetrag zu hoch.
+
+**`strict`:** Das Vorzeichen entscheidet. Eine erstattete Gebühr steht im Haben auf demselben Konto und mindert den Aufwand.
+
+---
+
+## C7 — Erlöse je Produkt-ID statt je Position
+
+**`compat`:** `Income_By_Product.xlsx` fasst alle Positionen einer Produkt-ID zusammen und beschriftet die Zeile mit der Bezeichnung der ersten Position, die im Zeitraum auftaucht.
+
+Stripe schreibt den Preis in die Positionsbezeichnung (`1 × Das Premium-Paket (at €90.00 / month)`). Nutzt ein Produkt mehrere Preise, steht in der Auswertung dann eine Summe über alle Preisvarianten — unter der Bezeichnung genau einer davon. Die Zeile `1 × Das Premium-Paket (at €90.00 / month) · 1.085,00 €` enthält im Beispielmonat auch einen Jahresplan zu 840 €. Die Summe stimmt, die Beschriftung führt in die Irre.
+
+**`strict`:** Gruppiert wird nach Bezeichnung und Produkt-ID. Preisvarianten bleiben getrennt und tragen jeweils ihre eigene Bezeichnung; die Gesamtsumme ist dieselbe.
+
+---
+
+## C8 — Nur bezahlte Rechnungen als Erlös
+
+**`compat`:** In `Income_By_Product.xlsx` zählen ausschließlich Rechnungen mit Status `paid`. Eine festgeschriebene, aber noch offene Rechnung fehlt.
+
+Das ist in sich widersprüchlich: dieselbe Rechnung steht sehr wohl im Buchungsstapel und in der Rechnungsabgrenzung — nur die Produktauswertung lässt sie aus. Die drei Dateien eines Exports sagen dann Unterschiedliches über denselben Monat.
+
+**`strict`:** Jede festgeschriebene Rechnung zählt, unabhängig davon, ob sie bereits bezahlt ist. Das entspricht der Soll-Versteuerung und deckt sich mit den übrigen Dateien des Exports.
+
+---
+
 ## Der Kontenrahmen ist kein Schalter
 
 Ein weiterer Unterschied zu manchem Altbestand betrifft Kopffeld 27, den Sachkontenrahmen. Er gehört nicht zum Profil, sondern kommt aus `*_EXTF_SKR` und muss zu den tatsächlich verwendeten Kontonummern passen. Wenn eine vorhandene Referenzdatei dort `03` führt, obwohl SKR-04-Konten gebucht werden, setzt man für den Vergleich `EXTF_SKR=03` und korrigiert es danach.
+
+Dasselbe gilt für Kopffeld 13, den Beginn des Wirtschaftsjahres. StripeJack setzt ihn aus `*_DATEV_WJ_BEGINN` (`DDMM`) und dem Jahr des Exportzeitraums zusammen. Führt eine Referenzdatei dort ein festes Datum, das nicht zum Zeitraum passt, gibt man für den Vergleich das vollständige Datum an — `*_DATEV_WJ_BEGINN=20250101` wird unverändert übernommen.
 
 ## Bezeichnungen
 
@@ -86,4 +122,4 @@ BEDI_MANDANT=…
 
 ## Nachvollziehen
 
-Der automatisierte Gegenbeweis liegt in [`test/golden.test.ts`](../test/golden.test.ts): der Test spielt eine aufgezeichnete Stripe-Antwort ab, vergleicht das Ergebnis im `compat`-Profil mit einer Referenzdatei desselben Monats und prüft anschließend, dass `strict` genau um C1–C5 davon abweicht. Er läuft ohne Netzwerk.
+Der automatisierte Gegenbeweis liegt in [`test/golden.test.ts`](../test/golden.test.ts): der Test spielt eine aufgezeichnete Stripe-Antwort ab, vergleicht das Ergebnis im `compat`-Profil mit einer Referenzdatei desselben Monats und prüft anschließend, dass `strict` genau um die dokumentierten Punkte davon abweicht. Er läuft ohne Netzwerk.

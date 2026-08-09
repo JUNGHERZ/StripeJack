@@ -60,11 +60,16 @@ export function formatKurs(rate: number): string {
 }
 
 /**
- * Formats a number the way the PRAP sheet does: up to five decimals, comma separator,
- * trailing zeros and a trailing separator removed (`149`, `128,44828`).
+ * Formats a number the way the PRAP sheet does: exactly five decimals with a comma
+ * separator, unless the value is whole, in which case the decimals are dropped entirely
+ * (`149`, `0`, `83,79310`).
+ *
+ * Note that a value such as 83.7931 keeps its fifth place as a zero — only an all-zero
+ * fraction is removed, never individual trailing digits.
  */
 export function formatDecimal5(value: number): string {
-  return stripTrailingZeros(value.toFixed(5)).replace('.', ',');
+  const fixed = value.toFixed(5);
+  return fixed.replace(/\.0{5}$/, '').replace('.', ',');
 }
 
 /**

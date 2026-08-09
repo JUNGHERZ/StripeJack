@@ -68,7 +68,7 @@ function mapTransaction(
   transaction: ExpandedBalanceTransaction,
   context: ZahlungenContext,
 ): MappedTransaction {
-  const { accounts } = context;
+  const { accounts, quirks } = context;
 
   switch (transaction.type) {
     case 'payment':
@@ -141,6 +141,10 @@ function mapTransaction(
         konto: accounts.gebuehren,
         gegenkonto: accounts.guthaben,
         canonicalSign: -1,
+        // C6: Stripe occasionally credits a fee back, which arrives as a positive amount
+        // and belongs on the credit side. Some tools debit the fee account regardless,
+        // overstating the expense by twice the refund.
+        forceSollHaben: quirks.feeRowsAlwaysDebit ? 'S' : undefined,
         text: buchungstext(transaction.description ?? 'Stripe fee'),
       });
 
@@ -190,6 +194,8 @@ interface SingleBooking {
   gegenkonto: string;
   /** Sign of `net` in the ordinary case; the opposite sign flips Soll to Haben. */
   canonicalSign: 1 | -1;
+  /** Overrides the derived marker regardless of the amount's sign. */
+  forceSollHaben?: 'S' | 'H';
   text: string;
   bookingKey?: string;
   belegfeld1?: string;
@@ -203,7 +209,8 @@ function single(
 ): MappedTransaction {
   const row = baseRow(transaction);
   row.Umsatz = formatUmsatz(transaction.net, transaction.currency);
-  row['Soll-/Haben-Kennzeichen'] = sollHaben(transaction.net, booking.canonicalSign);
+  row['Soll-/Haben-Kennzeichen'] =
+    booking.forceSollHaben ?? sollHaben(transaction.net, booking.canonicalSign);
   row.Konto = booking.konto;
   row['Gegenkonto (ohne BU-Schlüssel)'] = booking.gegenkonto;
   row.Buchungstext = booking.text;
