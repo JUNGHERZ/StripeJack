@@ -149,9 +149,12 @@ Gilt für alle Konten gemeinsam.
 | `MAIL_SMTP_HOST` | | SMTP-Server (Pflicht, wenn aktiviert) |
 | `MAIL_SMTP_PORT` | `587` | Port |
 | `MAIL_SMTP_SECURE` | aus Port | `true` bei Port 465 (implizites TLS), sonst STARTTLS |
+| `MAIL_SMTP_REQUIRE_TLS` | `true` | Auf Ports, die im Klartext starten, die STARTTLS-Hochstufung erzwingen. Nur für ein Relay auf demselben Rechner abschalten |
 | `MAIL_SMTP_USER` / `MAIL_SMTP_PASS` | | Zugangsdaten, optional |
 | `MAIL_FROM` | | Absender (Pflicht, wenn aktiviert) |
 | `MAIL_SUBJECT_TEMPLATE` | `DATEV-Export {account} {month}` | Platzhalter `{account}`, `{month}` |
+
+Port 465 ist die ruhigste Wahl: dort ist die Verbindung von der ersten Sekunde an verschlüsselt. Auf 587 oder 2525 beginnt sie im Klartext und wird per STARTTLS hochgestuft — StripeJack besteht auf dieser Hochstufung, sodass ein Server ohne TLS einen Fehler bekommt statt der Zugangsdaten.
 
 Der Versand ist bewusst vom Erzeugen getrennt: das Archiv liegt fertig auf der Platte, bevor das erste Byte hinausgeht. Ein nicht erreichbarer SMTP-Server kostet nie den Export — der Lauf endet dann mit Exit-Code `4`, die Datei ist trotzdem da.
 
@@ -159,9 +162,23 @@ Der Versand ist bewusst vom Erzeugen getrennt: das Archiv liegt fertig auf der P
 
 StripeJack liest ausschließlich — es legt nichts an, ändert nichts und löscht nichts. Statt eines vollwertigen Secret Keys (`sk_live_…`) gehört deshalb ein **eingeschränkter Schlüssel** (Restricted Key, `rk_live_…`) in die `.env`. Geht er verloren, kann damit weder Geld bewegt noch eine Rechnung verändert werden.
 
-### Anlegen
+### Anlegen — der kurze Weg
 
-Stripe Dashboard → **Developers → API keys → Restricted keys → Create restricted key**. Alle Rechte stehen dort standardmäßig auf *None*; nur die folgenden auf **Read** setzen:
+Stripe Dashboard → **Entwickler/innen → API-Schlüssel → Eingeschränkte Schlüssel → Schlüssel erstellen**. Stripe bietet dabei Berechtigungsvorlagen an; die passende heißt **„Berichterstattung, Analysen und Buchhaltung"** (im englischen Dashboard die Vorlage für schreibgeschützten Zugriff für Buchhaltungsintegrationen). Sie vergibt ausschließlich Leserechte und deckt alles ab, was StripeJack abruft.
+
+Eine Berechtigung fehlt darin allerdings, weil sie unter den Kontodaten liegt und nicht unter Reporting:
+
+> **Basic Business Contact Information** — auf **Read** setzen (`accounts_kyc_basic_read`)
+
+Daran hängt mehr, als der Name vermuten lässt: StripeJack liest darüber das Sitzland des Unternehmens, und das entscheidet über Inland, EU oder Drittland — also über jedes Erlöskonto. Ohne das Recht bricht der Export sofort ab.
+
+Bei Stripe Connect zusätzlich **Transfers** auf *Read*.
+
+Dieser Weg ist an zwei produktiven Stripe-Konten geprüft: Der Export mit dem eingeschränkten Schlüssel ist Feld für Feld identisch mit dem, den ein Schlüssel mit Vollzugriff erzeugt.
+
+### Anlegen — die vollständige Liste
+
+Wer die Rechte einzeln setzen will, statt eine Vorlage zu nehmen: Alle stehen standardmäßig auf *None*; nur die folgenden auf **Read** setzen:
 
 | Ressource | Recht | Wofür |
 |---|---|---|

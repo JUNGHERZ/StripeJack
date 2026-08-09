@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-08-09
+
+### Added
+
+- `MAIL_SMTP_REQUIRE_TLS`, default `true`. On a port that opens unencrypted, StripeJack now insists on the STARTTLS upgrade. Without it a server that does not offer STARTTLS would have received the credentials and the export in the clear. Turn it off only for a relay on the same machine.
+- Two accounts configured with the same Stripe key are refused. That mistake is otherwise silent: the export succeeds and books one Stripe account's transactions onto the other's ledger accounts, under the other's file name.
+
+### Changed
+
+- The documentation now names Stripe's permission template for read-only accounting access as the quickest way to create a restricted key, and calls out the one permission it does not cover — `accounts_kyc_basic_read`, which carries the merchant's country and therefore every revenue account. Verified on two production accounts: a restricted key produces a byte-identical export.
+
 ## [1.1.0] - 2026-08-09
 
 Derived from six reference archives across two Stripe accounts — single months, ten months and a full financial year. Four of the six now reproduce exactly; the remainder is described at the end.
@@ -56,6 +67,7 @@ First public release.
 - Project website at https://stripe-jack.jungherz.com, in German and English.
 - `stripe-jack init` for a guided setup: asks for the values that cannot be guessed, defaults the rest from the chosen chart of accounts (SKR 03 or 04), and validates before writing.
 
-[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JUNGHERZ/StripeJack/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/JUNGHERZ/StripeJack/releases/tag/v1.0.0

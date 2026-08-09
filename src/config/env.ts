@@ -68,6 +68,22 @@ export function loadConfig(options: LoadOptions = {}): Config {
     );
   }
 
+  // Two accounts sharing a key is a copy-paste slip, and a quiet one: the export would
+  // succeed and book one Stripe account's transactions onto the other's ledger accounts,
+  // under the other's file name.
+  const byKey = new Map<string, string[]>();
+  for (const account of accounts) {
+    byKey.set(account.apiKey, [...(byKey.get(account.apiKey) ?? []), account.name]);
+  }
+  for (const [, names] of byKey) {
+    if (names.length > 1) {
+      throw new ConfigError(
+        `Accounts ${names.join(' and ')} are configured with the same Stripe key. ` +
+          'Each account needs the key of its own Stripe account.',
+      );
+    }
+  }
+
   return {
     accounts,
     outDir: options.outDir ?? env.EXPORT_OUT_DIR ?? './out',
@@ -232,6 +248,9 @@ function readMail(env: NodeJS.ProcessEnv, forceOff: boolean): MailConfig {
     port: Number.isFinite(port) ? port : 587,
     // Port 465 is implicit TLS; everything else starts plain and upgrades via STARTTLS.
     secure: parseBoolean(env.MAIL_SMTP_SECURE, port === 465),
+    // Without this a server that does not offer STARTTLS would receive the credentials and
+    // the export in the clear. Turn it off only for a relay on the same machine.
+    requireTls: parseBoolean(env.MAIL_SMTP_REQUIRE_TLS, true),
     user: env.MAIL_SMTP_USER || null,
     pass: env.MAIL_SMTP_PASS || null,
     from: env.MAIL_FROM ?? '',

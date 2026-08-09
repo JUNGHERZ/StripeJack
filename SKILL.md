@@ -85,13 +85,17 @@ Quote the manifest's figures when reporting what was exported rather than re-der
 
 ## Minimal permissions
 
-The tool only ever reads. A restricted key (`rk_live_…`) with **read** access to these resources is enough, and nothing else should be granted:
+The tool only ever reads, so a restricted key (`rk_live_…`) is enough.
 
-Balance transactions · Charges · Payouts · Customers · Invoices · Credit notes · Prices · Account
+The quickest route is Stripe's own permission template for read-only accounting access — in the German dashboard **„Berichterstattung, Analysen und Buchhaltung"**. It covers everything the tool calls except one permission, which sits under the account settings rather than under reporting:
 
-With Stripe Connect additionally: Transfers · Application fees.
+> **Basic Business Contact Information** → Read (`accounts_kyc_basic_read`)
 
-No write access, and no access to payment intents, subscriptions, disputes, Radar or webhooks.
+That one is not optional: it is how the merchant's country is read, and the country decides every revenue account. Without it the export fails on the first call.
+
+Set individually instead, the full set is read access to: Balance transactions · Charges · Payouts · Refunds · Customers · Invoices · Credit notes · Prices · Account. With Stripe Connect additionally Transfers and Application fees.
+
+No write access, and no access to payment intents, subscriptions, disputes, Radar or webhooks. Verify with `stripe-jack export --month <YYYY-MM> --dry-run`: a missing permission is named by Stripe in the error, together with a link to the key's edit page.
 
 ## Things worth telling the user
 

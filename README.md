@@ -94,7 +94,7 @@ KONTO_KLAERUNG=1370        # suspense account
 ERLOES_REGEL=4400          # standard-rate revenue
 ```
 
-StripeJack only ever reads, so a **restricted key** (`rk_live_…`) belongs here rather than a full secret key. It needs read access to balance transactions, charges, payouts, customers, invoices, credit notes, prices and account — nothing else, and no write access at all. Step-by-step list: [docs/configuration.md](docs/configuration.md#stripe-schlüssel-und-minimale-rechte).
+StripeJack only ever reads, so a **restricted key** (`rk_live_…`) belongs here rather than a full secret key. The quickest route is Stripe’s permission template for read-only accounting access; only **Basic Business Contact Information** has to be added as *Read* on top — that is how the merchant’s country is read, and the country decides every revenue account. No write access is needed at all. Full list: [docs/configuration.md](docs/configuration.md#stripe-schlüssel-und-minimale-rechte).
 
 ## CLI
 

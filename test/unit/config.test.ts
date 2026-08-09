@@ -31,7 +31,12 @@ describe('multiple accounts', () => {
   const env = {
     STRIPE_ACCOUNTS: 'main, shop',
     ...prefixed('MAIN_', BASE),
-    ...prefixed('SHOP_', { ...BASE, KONTO_DEBITOR: '10005', DATEV_MANDANT: '40921' }),
+    ...prefixed('SHOP_', {
+      ...BASE,
+      KONTO_DEBITOR: '10005',
+      DATEV_MANDANT: '40921',
+      STRIPE_API_SEC_KEY: 'sk_test_second_account',
+    }),
   };
 
   it('resolves one configuration per prefix', () => {
@@ -43,6 +48,13 @@ describe('multiple accounts', () => {
   it('can be narrowed to one account', () => {
     expect(loadConfig({ env, account: 'shop' }).accounts).toHaveLength(1);
     expect(() => loadConfig({ env, account: 'nope' })).toThrow(ConfigError);
+  });
+
+  it('refuses two accounts sharing one key', () => {
+    // Left unchecked this exports one Stripe account onto the other's ledger accounts,
+    // and nothing about the result looks wrong.
+    const shared = { ...env, ...prefixed('SHOP_', { ...BASE, KONTO_DEBITOR: '10005' }) };
+    expect(() => loadConfig({ env: shared })).toThrow(/same Stripe key/);
   });
 });
 

@@ -126,6 +126,8 @@ export interface MailConfig {
   host: string;
   port: number;
   secure: boolean;
+  /** Refuse to send unencrypted when the connection starts in the clear. */
+  requireTls: boolean;
   user: string | null;
   pass: string | null;
   from: string;

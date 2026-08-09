@@ -94,7 +94,7 @@ KONTO_KLAERUNG=1370        # Klärungskonto
 ERLOES_REGEL=4400          # Erlöse Regelsteuersatz
 ```
 
-StripeJack liest ausschließlich, deshalb gehört hier ein **eingeschränkter Schlüssel** (`rk_live_…`) hinein und kein vollwertiger Secret Key. Nötig sind Leserechte auf Balance transactions, Charges, Payouts, Customers, Invoices, Credit notes, Prices und Account — mehr nicht, und keinerlei Schreibrechte. Die Liste zum Abhaken steht in [docs/configuration.md](docs/configuration.md#stripe-schlüssel-und-minimale-rechte).
+StripeJack liest ausschließlich, deshalb gehört hier ein **eingeschränkter Schlüssel** (`rk_live_…`) hinein und kein vollwertiger Secret Key. Am schnellsten geht es über Stripes Berechtigungsvorlage „Berichterstattung, Analysen und Buchhaltung“; einzig **Basic Business Contact Information** muss zusätzlich auf *Read* stehen — darüber wird das Sitzland gelesen, und das bestimmt jedes Erlöskonto. Schreibrechte braucht das Werkzeug keine. Die vollständige Liste steht in [docs/configuration.md](docs/configuration.md#stripe-schlüssel-und-minimale-rechte).
 
 ### Welche Kontonummern gehören wohin?
 

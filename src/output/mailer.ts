@@ -54,6 +54,9 @@ export async function sendExport(input: MailInput): Promise<boolean> {
     host: mail.host,
     port: mail.port,
     secure: mail.secure,
+    // On 587 or 2525 the session opens unencrypted and upgrades. Demanding the upgrade
+    // means a server that cannot do it gets an error, not the credentials in plain text.
+    requireTLS: !mail.secure && mail.requireTls,
     auth: mail.user ? { user: mail.user, pass: mail.pass ?? '' } : undefined,
   });
 

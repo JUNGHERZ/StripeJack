@@ -106,6 +106,7 @@ async function runFixtureExport(profile: ExportProfile) {
       host: '',
       port: 587,
       secure: false,
+    requireTls: true,
       user: null,
       pass: null,
       from: '',
