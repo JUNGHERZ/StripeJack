@@ -206,6 +206,8 @@ StripeJack läuft auf der eigenen Maschine. Es gibt keinen Dienst dahinter, kein
 
 Das ist datenschutzrechtlich der entscheidende Punkt. Ein Export enthält personenbezogene Daten — Kundennamen, Anschriften, Rechnungsbeträge und die Rechnungs-PDFs. Beteiligt sind dabei nur das eigene Unternehmen, Stripe (das die Daten ohnehin hat) und die Steuerkanzlei. **Ein dritter Anbieter kommt nicht hinzu.** Damit entfällt die Auftragsverarbeitung nach Art. 28 DSGVO, es ist kein fremder Serverstandort zu bewerten und kein zusätzlicher Eintrag im Verarbeitungsverzeichnis zu führen.
 
+Wer den Export lieber gehostet betreiben lässt, findet ihn als [StripeJack Cloud](https://stripe-jack.cloud/) — denselben Kern, betrieben von der Jungherz GmbH auf einem Server in Deutschland. Dort gilt das Obige nicht: Es wird im Auftrag verarbeitet, und der Vertrag nach Art. 28 DSGVO gehört zum Abo. Die Wahl hängt daran, wer Betrieb und Datenhaltung verantworten will.
+
 Ausgehend baut das Werkzeug genau zwei Arten von Verbindungen auf, beide vom eigenen Rechner: zu `api.stripe.com`, um zu lesen, und zum eigenen SMTP-Server — aber nur, wenn der Versand ausdrücklich eingeschaltet wurde. Keine Telemetrie, keine Nutzungsstatistik, kein Update-Check. Der Quelltext ist offen, und die einzigen ausgehenden Aufrufe stehen in [`src/stripe/`](src/stripe/) und [`src/output/mailer.ts`](src/output/mailer.ts).
 
 Gespeichert wird nichts außer dem Archiv und seinem Manifest im Ausgabeverzeichnis: keine Datenbank, kein Cache, kein Zwischenspeicher.

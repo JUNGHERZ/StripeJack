@@ -75,7 +75,7 @@
       "name": "Is payment data sent to a third-party service?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. StripeJack runs locally on your own machine or server. Outbound connections go only to the Stripe API and, if explicitly enabled, to your own mail server. There is no telemetry and no service operated by the publisher, so no processing agreement under Art. 28 GDPR is required."
+        "text": "No. StripeJack runs locally on your own machine or server. Outbound connections go only to the Stripe API and, if explicitly enabled, to your own mail server. There is no telemetry, so no processing agreement under Art. 28 GDPR arises. If you would rather have the export run hosted, that exists as a separate offering called StripeJack Cloud; there Jungherz GmbH processes on your behalf and the Art. 28 GDPR agreement is part of it."
       }
     },
     {
@@ -105,8 +105,16 @@
      Stripe's violet — the tool talks to Stripe but is not a Stripe product. */
   --navy: #0c1a24;
   --navy-2: #16334a;
+  /* --teal-text ist NICHT dasselbe Teal wie --teal, und das ist der Punkt.
+     --teal färbt Flächen und Icons; als Schrift erreicht es auf Weiss nur 3,28:1 und auf
+     --bg-alt 3,07:1 — beides unter den 4,5:1, die die WCAG für Text fordert. Gemessen an
+     Kickern, Schrittzahlen und dem Zurück-Link der Rechtsseiten, also überall dort, wo es
+     bisher als Schrift stand. Der dunklere Ton ist derselbe, den StripeJack Cloud im hellen
+     Modus verwendet (5,52:1 auf Weiss, 5,17:1 auf --bg-alt) — eine Palette, zwei Rollen.
+     Im dunklen Modus ist --teal als Schrift in Ordnung (5,62:1) und bleibt unverändert. */
   --teal: #2e9e8f;
   --teal-2: #3fb8a6;
+  --teal-text: #1d756a;
   --orange: #e8841a;
   --orange-2: #ffa040;
 
@@ -133,6 +141,8 @@
     --text: #e6edf3;
     --muted: #9db0bd;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    /* Auf dunklem Grund trägt das helle Teal als Schrift (5,62:1). */
+    --teal-text: #2e9e8f;
   }
 }
 
@@ -275,7 +285,7 @@ section { padding: 84px 0; border-bottom: 1px solid var(--line); }
 section.alt { background: var(--bg-alt); }
 .kicker {
   font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--teal); margin-bottom: 14px;
+  color: var(--teal-text); margin-bottom: 14px;
 }
 .section-head { max-width: 68ch; margin-bottom: 46px; }
 .section-head p { margin-top: 16px; font-size: 18px; }
@@ -299,7 +309,7 @@ section.alt { background: var(--bg-alt); }
   width: 40px; height: 40px; border-radius: 10px; margin-bottom: 18px;
   display: grid; place-items: center;
   background: linear-gradient(140deg, rgba(46, 158, 143, .16), rgba(232, 132, 26, .14));
-  color: var(--teal);
+  color: var(--teal-text);
 }
 @media (prefers-color-scheme: dark) { .icon { color: var(--teal-2); } }
 
@@ -355,7 +365,7 @@ code.inline {
 
 .check { list-style: none; display: grid; gap: 13px; }
 .check li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 16px; }
-.check svg { flex: none; margin-top: 4px; color: var(--teal); }
+.check svg { flex: none; margin-top: 4px; color: var(--teal-text); }
 
 /* ---------- Footer ---------- */
 
@@ -376,7 +386,7 @@ footer a:hover { text-decoration: underline; }
 .legal h2 { font-size: 20px; margin: 34px 0 10px; }
 .legal p, .legal li { color: var(--muted); }
 .legal ul { margin-left: 20px; }
-.legal .back { display: inline-block; margin-top: 44px; color: var(--teal); text-decoration: none; font-weight: 600; }
+.legal .back { display: inline-block; margin-top: 44px; color: var(--teal-text); text-decoration: none; font-weight: 600; }
 .legal address { font-style: normal; }
 </style>
 </head>
@@ -389,8 +399,9 @@ footer a:hover { text-decoration: underline; }
     </a>
     <div class="nav-links">
       <a class="hide-s" href="#problem">Problem</a>
-      <a class="hide-s" href="#output">Output</a>
+      <a class="hide-s" href="#ways">Two ways</a>
       <a class="hide-s" href="#privacy">Privacy</a>
+      <a href="https://stripe-jack.cloud/">Cloud</a>
       <a href="https://github.com/JUNGHERZ/StripeJack">GitHub</a>
       <a class="lang" href="/" hreflang="de">DE</a>
     </div>
@@ -443,6 +454,49 @@ footer a:hover { text-decoration: underline; }
       <div class="fact"><b>SKR 03/04</b><span>both charts of accounts, fully configurable</span></div>
       <div class="fact"><b>0 services</b><span>nobody sits between you and Stripe</span></div>
     </div>
+  </div>
+</section>
+
+<!--
+  Two ways — deliberately early, right after the problem. Mirror of #wege on the German page;
+  change one, change the other. The tone matters: this page sells the tool, not the service,
+  so it may neither push the hosted route nor talk it down. It names both and states what
+  actually differs.
+-->
+<section id="ways">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Two ways</div>
+      <h2>The same package. Two ways to produce it.</h2>
+      <p>The output is identical — the same booking batch, the same documents, the same deferral schedule. What differs is where the export runs and who answers for it.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>StripeJack — the tool</h3>
+        <p style="margin-bottom:16px">Runs on your own machine or server, as a command or a cron job. Open source under MIT, free.</p>
+        <ul class="check">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Nobody sits between you and Stripe. <strong>No processing agreement under Art. 28 GDPR</strong>, because nobody processes on your behalf.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Node.js, a <code class="inline">.env</code> file and a cron job have to be set up — and looked after.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>If the machine is down, the export does not run. Noticing that is your job.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>StripeJack Cloud — the service</h3>
+        <p style="margin-bottom:16px">The same core, hosted: set it up once through form fields, and the export arrives every month by itself. Paid.</p>
+        <ul class="check">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>No command line, no installation, no cron job. Processing on a server in Germany.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Here Jungherz GmbH processes on your behalf. <strong>The Art. 28 GDPR agreement is therefore part of it</strong> — concluded with the subscription and included in the price.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>The stored Stripe key is read-only and kept encrypted.</span></li>
+        </ul>
+        <p style="margin-top:18px"><a class="btn btn-quiet" href="https://stripe-jack.cloud/">Look at StripeJack Cloud</a></p>
+      </div>
+    </div>
+
+    <p class="prose" style="margin-top:28px;max-width:760px">
+      The honest short version: if you want to carry the responsibility for running it and holding the data — and you can — take the tool; that is why it is open source. If you want to hand that responsibility over, take the service and get a contract that says so. A third way would be pretending the difference does not exist.
+    </p>
   </div>
 </section>
 
@@ -586,8 +640,9 @@ your tax firm:
 
     <div class="grid grid-2">
       <div class="prose">
-        <p>An export carries personal data: customer names, addresses, invoice amounts and the documents themselves. With a SaaS product for the same job, that data additionally flows through a third party's systems — with everything that entails: a processing agreement under Art. 28 GDPR, an entry in your record of processing activities, an assessment of the server location.</p>
-        <p>Because StripeJack runs locally, <strong>all of that falls away</strong>. The parties involved are your own company, Stripe — which already holds the data — and the tax firm you hand your bookkeeping to anyway. No additional provider is introduced.</p>
+        <p>An export carries personal data: customer names, addresses, invoice amounts and the documents themselves. Who processes that data decides which obligations come with it.</p>
+        <p>Because StripeJack runs locally, the parties involved are your own company, Stripe — which already holds the data — and the tax firm you hand your bookkeeping to anyway. No additional provider is introduced, and so <strong>no processing agreement under Art. 28 GDPR arises</strong>: there is nobody processing on your behalf.</p>
+        <p>With <a href="https://stripe-jack.cloud/">StripeJack Cloud</a> it is different, and that belongs in the same place: there the export runs on a Jungherz GmbH server, and therefore on your behalf. An Art. 28 GDPR agreement is then not an add-on but a precondition — it is concluded with the subscription and included in the price. That is not a drawback of one and a merit of the other; it is simply the difference between a tool and a service.</p>
       </div>
       <div>
         <ul class="check">

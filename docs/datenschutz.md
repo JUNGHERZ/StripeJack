@@ -16,9 +16,11 @@ Beim Einsatz von StripeJack sind daran beteiligt:
 | Stripe | Zahlungsdienstleister, ohnehin schon im Besitz der Daten |
 | Die Steuerkanzlei bzw. DATEV | Empfänger des Exports, wie bei jeder anderen Buchhaltungsübergabe |
 
-**Kein weiterer Anbieter kommt hinzu.** Das ist der wesentliche Unterschied zu einer SaaS-Lösung für denselben Zweck: dort fließen dieselben Zahlungs- und Kundendaten zusätzlich über die Systeme eines Dritten, für den in aller Regel ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO geschlossen, ein Verarbeitungsverzeichnis gepflegt und der Serverstandort geprüft werden muss.
+**Kein weiterer Anbieter kommt hinzu.** Das ist der Unterschied zu einem gehosteten Dienst für denselben Zweck: dort fließen dieselben Zahlungs- und Kundendaten zusätzlich über die Systeme eines Dritten, für den ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO zu schließen, ein Verarbeitungsverzeichnis zu führen und der Serverstandort zu bewerten ist.
 
 Für StripeJack entfällt das, weil es keine Auftragsverarbeitung gibt. Die Software ist ein Werkzeug, kein Dienst — vergleichbar mit einem Tabellenkalkulationsprogramm, das lokal Buchungen aufbereitet.
+
+Vollständigkeitshalber, weil es sonst wie eine Auslassung wirkte: Die Jungherz GmbH betreibt mit [StripeJack Cloud](https://stripe-jack.cloud/) selbst eine gehostete Fassung dieses Kerns. Dort trifft alles zu, was oben über einen gehosteten Dienst steht — deshalb gehört dort der Vertrag nach Art. 28 DSGVO zum Angebot und ist im Preis enthalten. Welcher Weg der richtige ist, hängt daran, wer Betrieb und Datenhaltung verantworten will; dieses Dokument beschreibt den Weg, bei dem die Antwort „ich selbst" lautet.
 
 ## Wohin Daten gehen
 

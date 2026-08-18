@@ -75,7 +75,7 @@
       "name": "Werden Zahlungsdaten an einen Drittanbieter übertragen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein. StripeJack läuft lokal auf dem eigenen Rechner oder Server. Ausgehende Verbindungen bestehen ausschließlich zur Stripe-API und, sofern ausdrücklich aktiviert, zum eigenen Mailserver. Es gibt keine Telemetrie und keinen Dienst des Herausgebers. Eine Auftragsverarbeitung nach Art. 28 DSGVO entfällt damit."
+        "text": "Nein. StripeJack läuft lokal auf dem eigenen Rechner oder Server. Ausgehende Verbindungen bestehen ausschließlich zur Stripe-API und, sofern ausdrücklich aktiviert, zum eigenen Mailserver. Es gibt keine Telemetrie. Eine Auftragsverarbeitung nach Art. 28 DSGVO entsteht dadurch nicht. Wer den Export lieber gehostet betreiben lässt, findet das als eigenständiges Angebot unter StripeJack Cloud; dort verarbeitet die Jungherz GmbH im Auftrag, und der Vertrag nach Art. 28 DSGVO gehört dazu."
       }
     },
     {
@@ -105,8 +105,16 @@
      Stripe's violet — the tool talks to Stripe but is not a Stripe product. */
   --navy: #0c1a24;
   --navy-2: #16334a;
+  /* --teal-text ist NICHT dasselbe Teal wie --teal, und das ist der Punkt.
+     --teal färbt Flächen und Icons; als Schrift erreicht es auf Weiss nur 3,28:1 und auf
+     --bg-alt 3,07:1 — beides unter den 4,5:1, die die WCAG für Text fordert. Gemessen an
+     Kickern, Schrittzahlen und dem Zurück-Link der Rechtsseiten, also überall dort, wo es
+     bisher als Schrift stand. Der dunklere Ton ist derselbe, den StripeJack Cloud im hellen
+     Modus verwendet (5,52:1 auf Weiss, 5,17:1 auf --bg-alt) — eine Palette, zwei Rollen.
+     Im dunklen Modus ist --teal als Schrift in Ordnung (5,62:1) und bleibt unverändert. */
   --teal: #2e9e8f;
   --teal-2: #3fb8a6;
+  --teal-text: #1d756a;
   --orange: #e8841a;
   --orange-2: #ffa040;
 
@@ -133,6 +141,8 @@
     --text: #e6edf3;
     --muted: #9db0bd;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    /* Auf dunklem Grund trägt das helle Teal als Schrift (5,62:1). */
+    --teal-text: #2e9e8f;
   }
 }
 
@@ -275,7 +285,7 @@ section { padding: 84px 0; border-bottom: 1px solid var(--line); }
 section.alt { background: var(--bg-alt); }
 .kicker {
   font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--teal); margin-bottom: 14px;
+  color: var(--teal-text); margin-bottom: 14px;
 }
 .section-head { max-width: 68ch; margin-bottom: 46px; }
 .section-head p { margin-top: 16px; font-size: 18px; }
@@ -299,7 +309,7 @@ section.alt { background: var(--bg-alt); }
   width: 40px; height: 40px; border-radius: 10px; margin-bottom: 18px;
   display: grid; place-items: center;
   background: linear-gradient(140deg, rgba(46, 158, 143, .16), rgba(232, 132, 26, .14));
-  color: var(--teal);
+  color: var(--teal-text);
 }
 @media (prefers-color-scheme: dark) { .icon { color: var(--teal-2); } }
 
@@ -355,7 +365,7 @@ code.inline {
 
 .check { list-style: none; display: grid; gap: 13px; }
 .check li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 16px; }
-.check svg { flex: none; margin-top: 4px; color: var(--teal); }
+.check svg { flex: none; margin-top: 4px; color: var(--teal-text); }
 
 /* ---------- Footer ---------- */
 
@@ -376,7 +386,7 @@ footer a:hover { text-decoration: underline; }
 .legal h2 { font-size: 20px; margin: 34px 0 10px; }
 .legal p, .legal li { color: var(--muted); }
 .legal ul { margin-left: 20px; }
-.legal .back { display: inline-block; margin-top: 44px; color: var(--teal); text-decoration: none; font-weight: 600; }
+.legal .back { display: inline-block; margin-top: 44px; color: var(--teal-text); text-decoration: none; font-weight: 600; }
 .legal address { font-style: normal; }
 </style>
 </head>
@@ -389,8 +399,9 @@ footer a:hover { text-decoration: underline; }
     </a>
     <div class="nav-links">
       <a class="hide-s" href="#problem">Problem</a>
-      <a class="hide-s" href="#ergebnis">Ergebnis</a>
+      <a class="hide-s" href="#wege">Zwei Wege</a>
       <a class="hide-s" href="#datenschutz">Datenschutz</a>
+      <a href="https://stripe-jack.cloud/">Cloud</a>
       <a href="https://github.com/JUNGHERZ/StripeJack">GitHub</a>
       <a class="lang" href="/en/" hreflang="en">EN</a>
     </div>
@@ -443,6 +454,55 @@ footer a:hover { text-decoration: underline; }
       <div class="fact"><b>SKR 03/04</b><span>beide Kontenrahmen, frei konfigurierbar</span></div>
       <div class="fact"><b>0 Dienste</b><span>kein Anbieter zwischen dir und Stripe</span></div>
     </div>
+  </div>
+</section>
+
+<!--
+  Zwei Wege — bewusst früh, direkt nach dem Problem.
+
+  Seit es StripeJack Cloud gibt, ist „lokal oder gehostet" eine Entscheidung, die dieser
+  Seite gehört und nicht dem Zufall. Die Sektion nimmt sie vorweg, statt den Leser erst durch
+  die halbe Seite zu schicken und ihn im Datenschutzabschnitt zu überraschen.
+
+  Der Ton ist wichtig: Diese Seite verkauft das Werkzeug, nicht den Dienst. Sie darf den
+  gehosteten Weg deshalb weder anpreisen noch schlechtreden — sie nennt beide beim Namen und
+  sagt, was den Unterschied ausmacht. Wer hier etwas ändert, prüft die Gegenseite mit:
+  stripe-jack.cloud beschreibt dieselbe Wahl aus der anderen Richtung.
+-->
+<section id="wege">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Zwei Wege</div>
+      <h2>Dasselbe Paket. Zwei Arten, es zu erzeugen.</h2>
+      <p>Die Ausgabe ist identisch — derselbe Buchungsstapel, dieselben Belege, dieselbe Abgrenzung. Verschieden ist nur, wo der Export läuft und wer dafür geradesteht.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>StripeJack — das Werkzeug</h3>
+        <p style="margin-bottom:16px">Läuft auf dem eigenen Rechner oder Server, als Befehl oder Cronjob. Quelloffen unter MIT, kostenlos.</p>
+        <ul class="check">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Kein Anbieter zwischen dir und Stripe. <strong>Keine Auftragsverarbeitung nach Art. 28 DSGVO</strong>, weil niemand in deinem Auftrag verarbeitet.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Node.js, eine <code class="inline">.env</code> und ein Cronjob sind einzurichten — und zu betreuen.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Läuft der Rechner nicht, läuft der Export nicht. Das zu merken ist deine Aufgabe.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>StripeJack Cloud — der Dienst</h3>
+        <p style="margin-bottom:16px">Derselbe Kern, nur gehostet: einmal über Formularfelder einrichten, danach kommt der Export monatlich von selbst. Kostenpflichtig.</p>
+        <ul class="check">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Keine Kommandozeile, keine Installation, kein Cronjob. Verarbeitung auf einem Server in Deutschland.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Hier verarbeitet die Jungherz GmbH in deinem Auftrag. <strong>Der Vertrag nach Art. 28 DSGVO gehört also dazu</strong> — er wird mit dem Abo geschlossen und ist im Preis enthalten.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Der hinterlegte Stripe-Schlüssel hat nur Leserechte und liegt verschlüsselt.</span></li>
+        </ul>
+        <p style="margin-top:18px"><a class="btn btn-quiet" href="https://stripe-jack.cloud/">StripeJack Cloud ansehen</a></p>
+      </div>
+    </div>
+
+    <p class="prose" style="margin-top:28px;max-width:760px">
+      Die ehrliche Kurzfassung: Wer die Verantwortung für Betrieb und Datenhaltung selbst tragen will und kann, nimmt das Werkzeug — es ist deshalb quelloffen. Wer sie abgeben will, nimmt den Dienst und bekommt dafür einen Vertrag, der genau das regelt. Ein dritter Weg wäre, so zu tun, als gäbe es diesen Unterschied nicht.
+    </p>
   </div>
 </section>
 
@@ -586,8 +646,9 @@ Schreiben deiner Kanzlei:
 
     <div class="grid grid-2">
       <div class="prose">
-        <p>Ein Export enthält personenbezogene Daten: Kundennamen, Anschriften, Rechnungsbeträge und die Belege selbst. Bei einer SaaS-Lösung für denselben Zweck fließen diese Daten zusätzlich über die Systeme eines Dritten — mit allem, was daran hängt: Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, Eintrag im Verarbeitungsverzeichnis, Prüfung des Serverstandorts.</p>
-        <p>Weil StripeJack lokal läuft, <strong>entfällt das vollständig</strong>. Beteiligt sind nur das eigene Unternehmen, Stripe — das die Daten ohnehin hat — und die Steuerkanzlei, an die man die Buchhaltung ohnehin übergibt. Ein weiterer Anbieter kommt nicht hinzu.</p>
+        <p>Ein Export enthält personenbezogene Daten: Kundennamen, Anschriften, Rechnungsbeträge und die Belege selbst. Wer diese Daten verarbeitet, entscheidet darüber, welche Pflichten daran hängen.</p>
+        <p>Weil StripeJack lokal läuft, sind nur das eigene Unternehmen, Stripe — das die Daten ohnehin hat — und die Steuerkanzlei beteiligt, an die man die Buchhaltung ohnehin übergibt. Ein weiterer Anbieter kommt nicht hinzu, und damit entsteht <strong>keine Auftragsverarbeitung nach Art. 28 DSGVO</strong>: Es gibt niemanden, der im Auftrag verarbeitet.</p>
+        <p>Bei <a href="https://stripe-jack.cloud/">StripeJack Cloud</a> ist das anders, und das gehört an dieselbe Stelle gesagt: Dort läuft der Export auf einem Server der Jungherz GmbH, also in deinem Auftrag. Ein Vertrag nach Art. 28 DSGVO ist dann nicht Beiwerk, sondern Voraussetzung — er wird mit dem Abo geschlossen und ist im Preis enthalten. Das ist kein Nachteil des einen und kein Vorzug des anderen, sondern schlicht der Unterschied zwischen einem Werkzeug und einem Dienst.</p>
       </div>
       <div>
         <ul class="check">

@@ -25,8 +25,16 @@
      Stripe's violet — the tool talks to Stripe but is not a Stripe product. */
   --navy: #0c1a24;
   --navy-2: #16334a;
+  /* --teal-text ist NICHT dasselbe Teal wie --teal, und das ist der Punkt.
+     --teal färbt Flächen und Icons; als Schrift erreicht es auf Weiss nur 3,28:1 und auf
+     --bg-alt 3,07:1 — beides unter den 4,5:1, die die WCAG für Text fordert. Gemessen an
+     Kickern, Schrittzahlen und dem Zurück-Link der Rechtsseiten, also überall dort, wo es
+     bisher als Schrift stand. Der dunklere Ton ist derselbe, den StripeJack Cloud im hellen
+     Modus verwendet (5,52:1 auf Weiss, 5,17:1 auf --bg-alt) — eine Palette, zwei Rollen.
+     Im dunklen Modus ist --teal als Schrift in Ordnung (5,62:1) und bleibt unverändert. */
   --teal: #2e9e8f;
   --teal-2: #3fb8a6;
+  --teal-text: #1d756a;
   --orange: #e8841a;
   --orange-2: #ffa040;
 
@@ -53,6 +61,8 @@
     --text: #e6edf3;
     --muted: #9db0bd;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    /* Auf dunklem Grund trägt das helle Teal als Schrift (5,62:1). */
+    --teal-text: #2e9e8f;
   }
 }
 
@@ -195,7 +205,7 @@ section { padding: 84px 0; border-bottom: 1px solid var(--line); }
 section.alt { background: var(--bg-alt); }
 .kicker {
   font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--teal); margin-bottom: 14px;
+  color: var(--teal-text); margin-bottom: 14px;
 }
 .section-head { max-width: 68ch; margin-bottom: 46px; }
 .section-head p { margin-top: 16px; font-size: 18px; }
@@ -219,7 +229,7 @@ section.alt { background: var(--bg-alt); }
   width: 40px; height: 40px; border-radius: 10px; margin-bottom: 18px;
   display: grid; place-items: center;
   background: linear-gradient(140deg, rgba(46, 158, 143, .16), rgba(232, 132, 26, .14));
-  color: var(--teal);
+  color: var(--teal-text);
 }
 @media (prefers-color-scheme: dark) { .icon { color: var(--teal-2); } }
 
@@ -275,7 +285,7 @@ code.inline {
 
 .check { list-style: none; display: grid; gap: 13px; }
 .check li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 16px; }
-.check svg { flex: none; margin-top: 4px; color: var(--teal); }
+.check svg { flex: none; margin-top: 4px; color: var(--teal-text); }
 
 /* ---------- Footer ---------- */
 
@@ -296,7 +306,7 @@ footer a:hover { text-decoration: underline; }
 .legal h2 { font-size: 20px; margin: 34px 0 10px; }
 .legal p, .legal li { color: var(--muted); }
 .legal ul { margin-left: 20px; }
-.legal .back { display: inline-block; margin-top: 44px; color: var(--teal); text-decoration: none; font-weight: 600; }
+.legal .back { display: inline-block; margin-top: 44px; color: var(--teal-text); text-decoration: none; font-weight: 600; }
 .legal address { font-style: normal; }
 </style>
 </head>

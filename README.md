@@ -188,6 +188,8 @@ StripeJack runs on your machine. There is no service behind it, no account, no s
 
 That matters for GDPR. An export carries personal data — customer names, addresses, invoice amounts and the invoice PDFs. With StripeJack the parties to that data are your company, Stripe (which already holds it) and your tax firm. **No additional provider is introduced**, so there is no processor to contract under Art. 28 GDPR, no third-party server location to assess, and no extra entry in your record of processing activities.
 
+If you would rather have the export run for you, [StripeJack Cloud](https://stripe-jack.cloud/) is the hosted sibling — the same core, operated by Jungherz GmbH on a server in Germany. There the paragraph above does not apply: processing happens on your behalf, and the Art. 28 agreement is part of the subscription. Which one fits depends on who should carry operation and data storage.
+
 The tool opens exactly two kinds of outbound connection, both from your own machine: to `api.stripe.com` to read, and to your own SMTP server if — and only if — you switch mailing on. There is no telemetry, no usage reporting and no update check. The source is open, and every outbound call lives in [`src/stripe/`](src/stripe/) and [`src/output/mailer.ts`](src/output/mailer.ts).
 
 Nothing is stored beyond the archive and its manifest in your output directory: no database, no cache, no temporary spool.
