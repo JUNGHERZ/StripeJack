@@ -6,15 +6,16 @@
  * their `<keywords>` entry, which carries the invoice number.
  */
 
-import archiver from 'archiver';
 import { randomUUID } from 'node:crypto';
 import type Stripe from 'stripe';
 import type { DatevConfig, QuirkFlags } from '../config/types.js';
+import { buildZip } from '../output/zip.js';
 import { downloadPdf } from '../stripe/fetch.js';
 import type { ExpandedBalanceTransaction } from '../stripe/fetch.js';
 import { formatBediTimestamp, formatMonth } from '../util/date.js';
 import type { Period } from '../util/date.js';
 import type { Logger } from '../util/logger.js';
+import { escapeXml } from '../util/text.js';
 
 /** How many PDFs to download at once — enough to be quick, gentle enough on the API. */
 const DOWNLOAD_CONCURRENCY = 6;
@@ -140,7 +141,7 @@ export async function buildDocuments(input: BediInput): Promise<BediResult> {
     input.generatedAt,
   );
 
-  const archive = await zipDocuments(
+  const archive = zipDocuments(
     documents.map(({ document }) => document),
     xml,
   );
@@ -228,29 +229,9 @@ ${entries}
 `;
 }
 
-async function zipDocuments(documents: BediDocument[], xml: string): Promise<Buffer> {
-  const archive = archiver('zip', { zlib: { level: 9 } });
-  const chunks: Buffer[] = [];
-  archive.on('data', (chunk: Buffer) => chunks.push(chunk));
-
-  const done = new Promise<void>((resolve, reject) => {
-    archive.on('end', () => resolve());
-    archive.on('error', reject);
-  });
-
-  for (const document of documents) archive.append(document.content, { name: document.fileName });
-  archive.append(Buffer.from(xml, 'utf8'), { name: 'document.xml' });
-  await archive.finalize();
-  await done;
-
-  return Buffer.concat(chunks);
-}
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+function zipDocuments(documents: BediDocument[], xml: string): Buffer {
+  return buildZip([
+    ...documents.map((document) => ({ name: document.fileName, content: document.content })),
+    { name: 'document.xml', content: Buffer.from(xml, 'utf8') },
+  ]);
 }

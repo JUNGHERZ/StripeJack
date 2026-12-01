@@ -8,7 +8,7 @@
 
 import AdmZip from 'adm-zip';
 import { readFile } from 'node:fs/promises';
-import ExcelJS from 'exceljs';
+import { readXlsx } from './output/xlsx.js';
 import type { ZipEntry } from './output/zip.js';
 
 /** Header field 6 is a generation timestamp; blanking it makes the header comparable. */
@@ -37,7 +37,7 @@ export async function compareWithReference(
     if (entry.name.endsWith('.csv')) {
       differences.push(...compareCsv(entry.name, entry.content, referenceContent));
     } else if (entry.name.endsWith('.xlsx')) {
-      differences.push(...(await compareXlsx(entry.name, entry.content, referenceContent)));
+      differences.push(...compareXlsx(entry.name, entry.content, referenceContent));
     } else if (entry.name === 'documents.zip') {
       differences.push(...compareDocuments(entry.content, referenceContent));
     }
@@ -90,10 +90,10 @@ function compareCsv(name: string, actual: Buffer, expected: Buffer): string[] {
   return differences;
 }
 
-async function compareXlsx(name: string, actual: Buffer, expected: Buffer): Promise<string[]> {
+function compareXlsx(name: string, actual: Buffer, expected: Buffer): string[] {
   const differences: string[] = [];
-  const actualSheets = await readSheets(actual);
-  const expectedSheets = await readSheets(expected);
+  const actualSheets = readXlsx(actual);
+  const expectedSheets = readXlsx(expected);
 
   for (const [sheetName, expectedRows] of expectedSheets) {
     const actualRows = actualSheets.get(sheetName);
@@ -118,26 +118,6 @@ async function compareXlsx(name: string, actual: Buffer, expected: Buffer): Prom
   }
 
   return differences;
-}
-
-async function readSheets(content: Buffer): Promise<Map<string, string[][]>> {
-  const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.load(content as unknown as ArrayBuffer);
-  const sheets = new Map<string, string[][]>();
-
-  workbook.eachSheet((sheet) => {
-    const rows: string[][] = [];
-    sheet.eachRow({ includeEmpty: true }, (row) => {
-      const values: string[] = [];
-      row.eachCell({ includeEmpty: true }, (cell) => {
-        values.push(cell.value === null || cell.value === undefined ? '' : String(cell.value));
-      });
-      rows.push(values);
-    });
-    sheets.set(sheet.name, rows);
-  });
-
-  return sheets;
 }
 
 /**

@@ -4,8 +4,8 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import ExcelJS from 'exceljs';
 import type Stripe from 'stripe';
+import { readXlsxValues, type CellValue } from '../../src/output/xlsx.js';
 import { writeIncomeWorkbook } from '../../src/reports/income-by-product.js';
 import { quirksFor } from '../../src/config/profiles.js';
 import type { ExportProfile } from '../../src/config/types.js';
@@ -57,36 +57,38 @@ const INVOICES = [
   invoice({ id: 'in_1', day: 1, description: 'Premium (at €840.00 / year)', amount: 84000, status: 'paid' }),
 ];
 
-async function build(profile: ExportProfile) {
-  const buffer = await writeIncomeWorkbook({
-    invoices: INVOICES,
-    creditNotes: [],
-    prices: new Map(),
-    invoicesById: new Map(),
-    period: PERIOD,
-    quirks: quirksFor(profile),
-  });
+type Workbook = Map<string, CellValue[][]>;
 
-  const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
-  return workbook;
+function build(profile: ExportProfile): Workbook {
+  return readXlsxValues(
+    writeIncomeWorkbook({
+      invoices: INVOICES,
+      creditNotes: [],
+      prices: new Map(),
+      invoicesById: new Map(),
+      period: PERIOD,
+      quirks: quirksFor(profile),
+    }),
+  );
 }
 
-/** `[name, amount]` of every data row in a sheet, skipping the heading. */
-function rows(workbook: ExcelJS.Workbook, sheet: string, nameColumn: number, amountColumn: number) {
-  const worksheet = workbook.getWorksheet(sheet)!;
+/**
+ * `[name, amount]` of every data row in a sheet, skipping the heading. Only numeric amount
+ * cells count: the column is summed in a spreadsheet, so text there would be a defect.
+ */
+function rows(workbook: Workbook, sheet: string, nameColumn: number, amountColumn: number) {
   const out: [string, number][] = [];
-  for (let index = 2; index <= worksheet.rowCount; index++) {
-    const name = worksheet.getRow(index).getCell(nameColumn).value;
-    const amount = worksheet.getRow(index).getCell(amountColumn).value;
+  for (const row of (workbook.get(sheet) ?? []).slice(1)) {
+    const name = row[nameColumn - 1];
+    const amount = row[amountColumn - 1];
     if (typeof name === 'string' && typeof amount === 'number') out.push([name, amount]);
   }
   return out;
 }
 
 describe('strict aggregation', () => {
-  it('keeps price variants apart and counts unpaid invoices', async () => {
-    const workbook = await build('strict');
+  it('keeps price variants apart and counts unpaid invoices', () => {
+    const workbook = build('strict');
     // Sorted by description rather than by invoice order, so the same product reads the
     // same way from one month to the next.
     expect(rows(workbook, 'Monthly', 2, 5)).toEqual([
@@ -97,7 +99,7 @@ describe('strict aggregation', () => {
     ]);
   });
 
-  it('ignores a voided invoice', async () => {
+  it('ignores a voided invoice', () => {
     const voided = invoice({
       id: 'in_void',
       day: 20,
@@ -105,29 +107,29 @@ describe('strict aggregation', () => {
       amount: 9000,
       status: 'void',
     });
-    const buffer = await writeIncomeWorkbook({
-      invoices: [voided],
-      creditNotes: [],
-      prices: new Map(),
-      invoicesById: new Map(),
-      period: PERIOD,
-      quirks: quirksFor('strict'),
-    });
-    const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
+    const workbook = readXlsxValues(
+      writeIncomeWorkbook({
+        invoices: [voided],
+        creditNotes: [],
+        prices: new Map(),
+        invoicesById: new Map(),
+        period: PERIOD,
+        quirks: quirksFor('strict'),
+      }),
+    );
     expect(rows(workbook, 'Monthly', 2, 5)).toEqual([]);
   });
 });
 
 describe('compat aggregation', () => {
-  it('collapses the product into one row and drops the unpaid invoice', async () => {
-    const workbook = await build('compat');
+  it('collapses the product into one row and drops the unpaid invoice', () => {
+    const workbook = build('compat');
     // 90 + 65 + 840; the open invoice over 55 is left out.
     expect(rows(workbook, 'Monthly', 2, 5)).toEqual([['Premium (at €90.00 / month)', 995]]);
   });
 
-  it('labels every time bucket with the same description', async () => {
-    const workbook = await build('compat');
+  it('labels every time bucket with the same description', () => {
+    const workbook = build('compat');
     // The first week holds only the yearly plan, yet it carries the label chosen across
     // all entries — picking a label per bucket would show the yearly description here.
     const weekly = rows(workbook, 'Weekly', 4, 7);

@@ -43,3 +43,13 @@ export function sanitize(value: string): string {
   // them would silently change what the document says.
   return value.replace(CONTROL_CHARS, ' ').trim();
 }
+
+/** Escapes text for XML content and attribute values alike. */
+export function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}

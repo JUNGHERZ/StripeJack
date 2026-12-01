@@ -11,8 +11,8 @@
  * decimals, and each month is that rate times its day count.
  */
 
-import ExcelJS from 'exceljs';
 import type Stripe from 'stripe';
+import { writeXlsx, type Cell } from '../output/xlsx.js';
 import type { RevenueAccount } from '../datev/accounts.js';
 import type { AccountsConfig, QuirkFlags } from '../config/types.js';
 import { addMonths, fromUnix, toExcelSerial } from '../util/date.js';
@@ -169,14 +169,12 @@ export function formatSheetMonth(date: Date): string {
 }
 
 /** Renders the rows into an XLSX workbook. */
-export async function writePrapWorkbook(rows: PrapRow[]): Promise<Buffer> {
-  const workbook = new ExcelJS.Workbook();
-  const sheet = workbook.addWorksheet('Sheet1');
-
+export function writePrapWorkbook(rows: PrapRow[]): Buffer {
   // Month columns are the union of all rows, in chronological order.
   const months = [...new Set(rows.flatMap((row) => [...row.byMonth.keys()]))].sort(compareSheetMonths);
 
-  sheet.addRow([
+  const sheet: Cell[][] = [];
+  sheet.push([
     'Rechnungsnummer',
     'Rechnungsstatus',
     'Erlöskonto',
@@ -193,7 +191,7 @@ export async function writePrapWorkbook(rows: PrapRow[]): Promise<Buffer> {
   ]);
 
   for (const row of rows) {
-    sheet.addRow([
+    sheet.push([
       row.invoiceNumber,
       row.status,
       row.revenueAccount,
@@ -217,7 +215,7 @@ export async function writePrapWorkbook(rows: PrapRow[]): Promise<Buffer> {
     ]);
   }
 
-  return Buffer.from(await workbook.xlsx.writeBuffer());
+  return writeXlsx([{ name: 'Sheet1', rows: sheet }]);
 }
 
 function compareSheetMonths(a: string, b: string): number {

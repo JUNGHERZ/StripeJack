@@ -6,8 +6,8 @@
  * what was actually earned.
  */
 
-import ExcelJS from 'exceljs';
 import type Stripe from 'stripe';
+import { writeXlsx, type Cell } from '../output/xlsx.js';
 import type { QuirkFlags } from '../config/types.js';
 import {
   formatIsoDate,
@@ -39,39 +39,37 @@ export interface IncomeInput {
   quirks: QuirkFlags;
 }
 
-export async function writeIncomeWorkbook(input: IncomeInput): Promise<Buffer> {
+export function writeIncomeWorkbook(input: IncomeInput): Buffer {
   const entries = collectEntries(input);
   const labels = input.quirks.incomeGroupsByProductId ? collectProductLabels(entries) : null;
   const groupBy = (rows: Entry[], keyOf: (entry: Entry) => string): Map<string, ProductTotal[]> =>
     groupEntries(rows, keyOf, labels);
 
-  const workbook = new ExcelJS.Workbook();
-
-  const summary = workbook.addWorksheet('Summary');
-  summary.addRow(['Export Period Start', formatIsoDate(input.period.from)]);
-  summary.addRow(['Export Period End', formatIsoDate(input.period.to)]);
-  summary.addRow([]);
-  summary.addRow(['Product Name', 'Product ID', 'Currency', 'Amount']);
+  const summary: Cell[][] = [];
+  summary.push(['Export Period Start', formatIsoDate(input.period.from)]);
+  summary.push(['Export Period End', formatIsoDate(input.period.to)]);
+  summary.push([]);
+  summary.push(['Product Name', 'Product ID', 'Currency', 'Amount']);
 
   const totals = groupBy(entries, () => '');
   let grandTotal = 0;
   let currency = 'EUR';
   for (const group of totals.values()) {
     for (const product of group) {
-      summary.addRow([product.productName, product.productId, product.currency, product.amount]);
+      summary.push([product.productName, product.productId, product.currency, product.amount]);
       grandTotal = round(grandTotal + product.amount, 2);
       currency = product.currency;
     }
   }
-  summary.addRow([]);
-  summary.addRow(['Total', '', currency, grandTotal]);
+  summary.push([]);
+  summary.push(['Total', '', currency, grandTotal]);
 
-  const weekly = workbook.addWorksheet('Weekly');
-  weekly.addRow(['Week', 'Week Start', 'Week End', 'Product Name', 'Product ID', 'Currency', 'Amount']);
+  const weekly: Cell[][] = [];
+  weekly.push(['Week', 'Week Start', 'Week End', 'Product Name', 'Product ID', 'Currency', 'Amount']);
   for (const [key, products] of groupBy(entries, (entry) => formatIsoWeek(entry.date))) {
     for (const product of products) {
       const anyDate = product.sampleDate;
-      weekly.addRow([
+      weekly.push([
         key,
         formatIsoDate(isoWeekStart(anyDate)),
         formatIsoDate(isoWeekEnd(anyDate)),
@@ -83,23 +81,28 @@ export async function writeIncomeWorkbook(input: IncomeInput): Promise<Buffer> {
     }
   }
 
-  const monthly = workbook.addWorksheet('Monthly');
-  monthly.addRow(['Month', 'Product Name', 'Product ID', 'Currency', 'Amount']);
+  const monthly: Cell[][] = [];
+  monthly.push(['Month', 'Product Name', 'Product ID', 'Currency', 'Amount']);
   for (const [key, products] of groupBy(entries, (entry) => formatMonth(entry.date))) {
     for (const product of products) {
-      monthly.addRow([key, product.productName, product.productId, product.currency, product.amount]);
+      monthly.push([key, product.productName, product.productId, product.currency, product.amount]);
     }
   }
 
-  const yearly = workbook.addWorksheet('Yearly');
-  yearly.addRow(['Year', 'Product Name', 'Product ID', 'Currency', 'Amount']);
+  const yearly: Cell[][] = [];
+  yearly.push(['Year', 'Product Name', 'Product ID', 'Currency', 'Amount']);
   for (const [key, products] of groupBy(entries, (entry) => formatYear(entry.date))) {
     for (const product of products) {
-      yearly.addRow([key, product.productName, product.productId, product.currency, product.amount]);
+      yearly.push([key, product.productName, product.productId, product.currency, product.amount]);
     }
   }
 
-  return Buffer.from(await workbook.xlsx.writeBuffer());
+  return writeXlsx([
+    { name: 'Summary', rows: summary },
+    { name: 'Weekly', rows: weekly },
+    { name: 'Monthly', rows: monthly },
+    { name: 'Yearly', rows: yearly },
+  ]);
 }
 
 function collectEntries(input: IncomeInput): Entry[] {

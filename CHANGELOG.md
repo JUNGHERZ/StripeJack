@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-01
+
+A dependency release. The command line, the files it writes and the exit codes are unchanged. Installed on its own, the package now reports no known advisory: `npm audit --omit=dev` finds none, down from nine (one high, eight moderate), and an installation pulls in 27 packages instead of 274.
+
+### Security
+
+- `nodemailer` raised to 10.x (`^10.6.2`). This clears the remaining advisories in its address parser and SMTP client: quadratic-time parsing that a crafted address, a large folded header or a hostile server could turn into a denial of service; comments, quoted strings and `;` or `>` characters that ended an address early and turned display text into a recipient; and a process-wide DNS cache that reused the TLS server name across transports. Version 10 is a TypeScript rewrite whose only breaking change is requiring Node.js 20, which StripeJack already did. It ships its own type definitions, so `@types/nodemailer` is gone.
+- `archiver` replaced by `fflate`. Through `archiver-utils`, `glob` and `minimatch`, archiver carried two advisories that archiver 8 does not clear either: it still pins a `readdir-glob` that requires `minimatch` 10, and only 11.0.1 is fixed. fflate has no dependencies and builds an archive from buffers, which is all StripeJack ever did with archiver.
+- `exceljs` replaced by a writer and reader for the two spreadsheets (`src/output/xlsx.ts`). exceljs has seen no release since 2023 and pins `uuid` 8, so the advisory accepted in 1.1.2 could never have been fixed. Both reports are plain tables of text and numbers; writing one takes a handful of short XML parts.
+- Lower bounds raised to the fixed releases, so an existing lockfile cannot hold on to an affected version: `adm-zip` `^0.6.1` (decompression limits, symlinks and permission bits on extraction, duplicate entry names) and `zod` `^4.6.6` (memory use when validating oversized collections).
+
+### Changed
+
+- The spreadsheets keep their sheets, rows, cell values and cell types: text in the shared-string table, numbers as plain values, as before. This was checked with exceljs itself, which reads the new files exactly as it read the old ones, on the October 2026 exports of both production accounts in both profiles. `verify` reads every workbook as before, the predecessor's own reference files included; all six reference comparisons produce the same result as with 1.1.2. What changed is what nobody reads: the files no longer carry an Office theme or claim to have been made by "Microsoft Excel", and they are about half the size.
+- ZIP archives record each entry's size and checksum in its local header instead of a trailing data descriptor — the most widely readable form of the format.
+
+### Development
+
+- vitest 4, which no longer uses `tinypool`, the worker pool behind a critical advisory in vitest 3. vitest 5 would have dropped Node.js 20. Also typescript-eslint 8.74 and vite 7.3.8, the latter pinned on purpose.
+- npm 10 cannot resolve this dependency tree from scratch, because of a bug in its handling of optional peer dependencies. `npm ci` and `npm install` against the lockfile work; changing dependencies needs npm 11. See `CONTRIBUTING.md`.
+
 ## [1.1.2] - 2026-08-09
 
 ### Security
@@ -76,7 +97,8 @@ First public release.
 - Project website at https://stripe-jack.jungherz.com, in German and English.
 - `stripe-jack init` for a guided setup: asks for the values that cannot be guessed, defaults the rest from the chosen chart of accounts (SKR 03 or 04), and validates before writing.
 
-[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/JUNGHERZ/StripeJack/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/JUNGHERZ/StripeJack/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JUNGHERZ/StripeJack/compare/v1.0.0...v1.1.0

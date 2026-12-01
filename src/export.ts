@@ -126,9 +126,9 @@ export async function buildExport(input: BuildInput): Promise<ExportResult> {
     period,
     quirks: config.quirks,
   });
-  const prapXlsx = await writePrapWorkbook(prapRows);
+  const prapXlsx = writePrapWorkbook(prapRows);
 
-  const incomeXlsx = await writeIncomeWorkbook({
+  const incomeXlsx = writeIncomeWorkbook({
     invoices: bookableInvoices,
     creditNotes: data.creditNotes,
     prices: data.pricesById,
@@ -147,7 +147,7 @@ export async function buildExport(input: BuildInput): Promise<ExportResult> {
   ];
   if (documents.archive) entries.push({ name: 'documents.zip', content: documents.archive });
 
-  const zip = await buildZip(entries);
+  const zip = buildZip(entries);
   const fileName = `DATEV_Stripe_${clientId}_${crypto.randomUUID()}_${formatMonth(period.from)}.zip`;
 
   const warnings = [...documents.warnings, ...payments.warnings, ...invoices.warnings];
